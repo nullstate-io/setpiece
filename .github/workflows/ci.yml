@@ -20,6 +20,8 @@ jobs:
         run: bash tests/run_all.sh --quick
       - name: MCP server test
         run: SETPIECE_THREADS=2 python3 tests/mcp_client_test.py
+      - name: Fetch the two large showcase models (the cookbook uses them)
+        run: sh scripts/fetch_models.sh
       - name: Documentation commands
         run: python3 tests/ux_docs_commands.py
       - name: Feature audit (every shot, stage, rig, environment, look, effect and set)
