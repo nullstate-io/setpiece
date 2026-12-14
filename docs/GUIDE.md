@@ -22,7 +22,7 @@ Contents: [Install](#1-install) · [First render](#2-first-render) · [The scene
 You need Linux on x86-64, a C compiler (`gcc` or `clang`), `make` and Python 3.9 or newer.
 
 ```sh
-git clone https://github.com/nullstate-io/setpiece.git
+git clone --depth 1 https://github.com/nullstate-io/setpiece.git
 cd setpiece
 ./install.sh
 ```
@@ -49,7 +49,8 @@ Each of these is optional: without one, the feature it serves is switched off an
 `SETPIECE_OPTIONAL=0` or `SETPIECE_OIDN=0` to skip them, `SETPIECE_VENV=.venv` to install into a virtual environment.
 More in [`INSTALL.md`](INSTALL.md).
 
-Two of the showcase models are too large for the repository. Fetch them when you want to render the marble busts:
+`--depth 1` fetches the `main` branch only (about 30 MB). Two of the showcase models are too large for it and live on
+the `models` branch. Fetch them when you want to render the marble busts:
 
 ```sh
 sh scripts/fetch_models.sh

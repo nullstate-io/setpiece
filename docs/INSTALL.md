@@ -18,7 +18,7 @@ packages. No GPU, no display, no network at run time.
 ## Install
 
 ```sh
-git clone https://github.com/nullstate-io/setpiece.git
+git clone --depth 1 https://github.com/nullstate-io/setpiece.git
 cd setpiece
 ./install.sh
 ```
@@ -60,8 +60,8 @@ python3 -m setpiece doctor    # JSON on stdout, readable summary on stderr
 ### Showcase models
 
 The repository carries the sample models (`models/samples/`), the M16A1 display model and the rangefinder camera with
-its lens, each with its generator script and manifest. The two marble busts are 40 to 50 MB each and are attached to
-the GitHub release instead:
+its lens, each with its generator script and manifest. The two marble busts are 40 to 50 MB each and are kept on
+the `models` branch, which a `--depth 1` clone does not download:
 
 ```sh
 sh scripts/fetch_models.sh        # downloads models/bust_a/bust_a.glb and models/bust_b/bust_b.glb

@@ -28,7 +28,7 @@ Everything on this page was rendered by Setpiece on two CPU cores.
 Linux x86-64, a C compiler, `make` and Python 3.9 or newer.
 
 ```sh
-git clone https://github.com/nullstate-io/setpiece.git
+git clone --depth 1 https://github.com/nullstate-io/setpiece.git
 cd setpiece
 ./install.sh                                                     # builds the core, installs the Python packages, self-checks
 python3 -m setpiece quick models/samples/m1911.glb --out out/first.png
@@ -139,8 +139,8 @@ The tool documents itself: `python3 -m setpiece spec` and `python3 -m setpiece s
 ## Showcase models
 
 `models/` holds the models used on this page, each with the script that generated it: an M16A1 display model in 100
-parts, an original rangefinder camera with a nine-element lens, and sample objects. The two marble busts are release
-downloads (`sh scripts/fetch_models.sh`). The camera is an original design under an invented name; the rifle is a
+parts, an original rangefinder camera with a nine-element lens, and sample objects. The two marble busts are 40 to 50 MB each and live on
+the `models` branch; `sh scripts/fetch_models.sh` downloads them. The camera is an original design under an invented name; the rifle is a
 display model without internal mechanism. See [`NOTICE.md`](NOTICE.md).
 
 ## Tests

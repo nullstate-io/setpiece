@@ -41,7 +41,7 @@ The project is renamed from Limn to **Setpiece**: the package, the `setpiece` co
 - `scripts/audit.py` renders every shot, stage, rig, environment, look, tone mapper, effect, set and material preset
   once and checks each: 507 features, with one contact sheet per family.
 - `docs/GUIDE.md`, `docs/FEATURE_AUDIT.md`, `docs/KNOWN_ISSUES.md`, `NOTICE.md`, a CI workflow, and
-  `scripts/fetch_models.sh` for the two large bust models.
+  `scripts/fetch_models.sh` for the two large bust models, which live on the `models` branch.
 - The installer adds the rendering extras (QA, YAML, 3D sets, denoiser) by default.
 
 ### Changed behaviour to be aware of
