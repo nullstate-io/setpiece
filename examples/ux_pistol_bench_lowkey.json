@@ -1,0 +1,16 @@
+// Worn parkerized pistol with oiled walnut grips lying on a dark bench, low-key light.
+// Material rules are regexes on the GLB material names (see `setpiece info`); the last rule gives the small
+// unmatched steel parts the same finish (copied from warnings[materials_unmatched].fix).
+{
+  "subject": "models/samples/m1911.glb",
+  "shot": "bench_flatlay",
+  "stage": "bench_dark",
+  "lighting": "product_dark",
+  "look": "product_dark",
+  "materials": {"parkerized.*": "parkerized_worn", "walnut": "walnut_oiled",
+                "^(bushing|extractor|fp_stop|grip_safety|hammer|loop|mag_catch|housing|plug|plunger|slide_stop|thumb_safety|trigger)$": "parkerized_worn"},
+  "quality": "draft",
+  "size": [1000, 667],
+  "keep_aovs": true,
+  "output": "out/ux_pistol_bench_lowkey.png"
+}

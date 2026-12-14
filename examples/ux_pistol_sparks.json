@@ -1,0 +1,13 @@
+// Spark shower: a directional grinder shower starting at the subject, bouncing on the bench. The sparks light
+// the scene through proxy lights; QA knows the warm cast and the bright specks are intended.
+{
+  "subject": "models/samples/m1911.glb",
+  "shot": "hero",
+  "stage": "bench_dark",
+  "lighting": "product_dark",
+  "look": "product_dark",
+  "effects": [{"type": "grinder_sparks"}],
+  "quality": "draft",
+  "size": [1000, 667],
+  "output": "out/ux_pistol_sparks.png"
+}

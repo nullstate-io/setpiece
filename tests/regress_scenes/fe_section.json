@@ -1,0 +1,27 @@
+{
+ "quality": {
+  "preset": "preview",
+  "spp": 4,
+  "scale": 1.0
+ },
+ "size": [
+  240,
+  160
+ ],
+ "seed": 3,
+ "qa": false,
+ "keep_aovs": true,
+ "view": {
+  "prepass": false
+ },
+ "_test": {
+  "doc": "front end: section view (clip plane + caps)",
+  "frontend": true,
+  "expect_codes": [
+   "materials_unmatched",
+   "section_no_floor"
+  ]
+ },
+ "subject": "models/samples/m1911.glb",
+ "shot": "section"
+}

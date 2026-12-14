@@ -1,0 +1,425 @@
+{
+ "name": "M16A1 hero: low-key studio, right three-quarter, long lens, rim strips on black acrylic",
+ "subject": [
+  {
+   "file": "models/m16/m16.glb",
+   "rotation": [
+    0,
+    -12.5,
+    0
+   ]
+  }
+ ],
+ "hide": [
+  "^sling_"
+ ],
+ "shot": "hero",
+ "view": {
+  "azimuth": 38,
+  "elevation": 10,
+  "focal_mm": 150,
+  "fill": 0.92,
+  "fstop": 11
+ },
+ "stage": "gloss_black",
+ "environment": "black",
+ "lighting": [
+  {
+   "type": "rect",
+   "name": "rim_top",
+   "pos": [
+    -0.9,
+    1.5,
+    1.08
+   ],
+   "target": [
+    0.5,
+    0.0,
+    0.22
+   ],
+   "size": [
+    2.2,
+    0.2
+   ],
+   "power": 240,
+   "color": [
+    1.0,
+    0.99,
+    0.97
+   ],
+   "style": "strip",
+   "spread": 0.35
+  },
+  {
+   "type": "rect",
+   "name": "kick_muzzle",
+   "pos": [
+    1.7,
+    1.9,
+    0.55
+   ],
+   "target": [
+    0.75,
+    0.0,
+    0.2
+   ],
+   "size": [
+    0.25,
+    1.2
+   ],
+   "power": 26,
+   "color": [
+    0.96,
+    0.98,
+    1.05
+   ],
+   "style": "strip",
+   "spread": 0.35
+  },
+  {
+   "type": "rect",
+   "name": "side_sheen",
+   "pos": [
+    -1.0,
+    -1.5,
+    0.5
+   ],
+   "target": [
+    0.45,
+    0.0,
+    0.18
+   ],
+   "size": [
+    1.4,
+    1.0
+   ],
+   "power": 22,
+   "color": [
+    1.03,
+    1.0,
+    0.95
+   ],
+   "style": "softbox",
+   "spread": 0.7
+  },
+  {
+   "type": "rect",
+   "name": "top_soft",
+   "pos": [
+    0.7,
+    -0.75,
+    1.55
+   ],
+   "target": [
+    0.5,
+    0.0,
+    0.15
+   ],
+   "size": [
+    2.4,
+    1.1
+   ],
+   "power": 30,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "style": "softbox",
+   "spread": 0.8
+  }
+ ],
+ "materials": {
+  "anodized_grey_black": {
+   "base": [
+    0.085,
+    0.088,
+    0.096
+   ],
+   "metallic": 0.8,
+   "roughness": 0.37,
+   "procs": [
+    {
+     "type": "anodized",
+     "color": [
+      0.085,
+      0.088,
+      0.096
+     ],
+     "roughness": 0.37,
+     "metallic": 0.8,
+     "blast": 0.6,
+     "lines": 0.12,
+     "mottle": 0.25
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0004
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.1,
+     "radius": 0.0004,
+     "scuff": 0.0,
+     "color": [
+      0.22,
+      0.225,
+      0.235
+     ],
+     "roughness": 0.4,
+     "contrast": 0.9
+    },
+    {
+     "type": "grime",
+     "amount": 0.3
+    }
+   ]
+  },
+  "parkerized_steel": {
+   "base": [
+    0.06,
+    0.066,
+    0.06
+   ],
+   "metallic": 0.5,
+   "roughness": 0.72,
+   "procs": [
+    {
+     "type": "parkerized",
+     "color": [
+      0.06,
+      0.066,
+      0.06
+     ],
+     "roughness": 0.72,
+     "metallic": 0.5,
+     "mottle": 0.35,
+     "oil": 0.08
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0004
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.1,
+     "radius": 0.0004,
+     "color": [
+      0.2,
+      0.205,
+      0.2
+     ],
+     "roughness": 0.45,
+     "contrast": 0.9
+    },
+    {
+     "type": "grime",
+     "amount": 0.4
+    }
+   ]
+  },
+  "steel_phosphate_dark": "steel_phosphate_dark",
+  "polymer_black": {
+   "base": [
+    0.015,
+    0.015,
+    0.017
+   ],
+   "metallic": 0,
+   "roughness": 0.5,
+   "specular": 1.0,
+   "sheen": 0.12,
+   "sheen_roughness": 0.5,
+   "procs": [
+    {
+     "type": "polymer_fiber",
+     "color": [
+      0.015,
+      0.015,
+      0.017
+     ],
+     "roughness": 0.5,
+     "flecks": 0.1,
+     "fleck_color": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "texture": 0.3,
+     "flow": 0.3
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0008
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.04,
+     "radius": 0.0008,
+     "contrast": 0.1,
+     "color": [
+      -1,
+      -1,
+      -1
+     ]
+    }
+   ]
+  },
+  "rubber_black": "rubber_black",
+  "aluminum_mag_grey": {
+   "base": [
+    0.19,
+    0.195,
+    0.2
+   ],
+   "metallic": 0.85,
+   "roughness": 0.5,
+   "procs": [
+    {
+     "type": "anodized",
+     "color": [
+      0.19,
+      0.195,
+      0.2
+     ],
+     "roughness": 0.5,
+     "metallic": 0.85,
+     "blast": 0.35,
+     "lines": 0.05
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0008
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.06,
+     "radius": 0.0004,
+     "scuff": 0.0,
+     "color": [
+      0.32,
+      0.325,
+      0.33
+     ],
+     "roughness": 0.45,
+     "contrast": 0.9
+    },
+    {
+     "type": "scratches",
+     "density": 0.1,
+     "direction": [
+      0,
+      0,
+      1
+     ],
+     "reveal": 0.1,
+     "color": [
+      0.3,
+      0.3,
+      0.31
+     ]
+    },
+    {
+     "type": "grime",
+     "amount": 0.3
+    }
+   ]
+  },
+  "chrome_bolt": {
+   "base": [
+    0.55,
+    0.56,
+    0.57
+   ],
+   "metallic": 1,
+   "roughness": 0.13,
+   "procs": [
+    {
+     "type": "polished_metal",
+     "color": [
+      0.55,
+      0.56,
+      0.57
+     ],
+     "roughness": 0.13,
+     "haze": 0.45,
+     "scratches": 0.5
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    }
+   ]
+  },
+  "aluminum_heat_shield": {
+   "base": [
+    0.55,
+    0.56,
+    0.57
+   ],
+   "metallic": 1,
+   "roughness": 0.5,
+   "procs": [
+    {
+     "type": "sandblasted",
+     "color": [
+      0.55,
+      0.56,
+      0.57
+     ],
+     "metallic": 1,
+     "roughness": 0.5
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    }
+   ]
+  },
+  "stainless_steel": "stainless_bead_blasted",
+  "spring_steel": "spring_steel",
+  "paint_white_fill": "paint_white_fill",
+  "paint_red_fill": "paint_red_fill",
+  "nylon_webbing.*": {
+   "base": [
+    0.022,
+    0.023,
+    0.022
+   ],
+   "roughness": 0.8,
+   "specular": 0.5,
+   "sheen": 0.3,
+   "sheen_roughness": 0.4,
+   "procs": [
+    {
+     "type": "fabric_weave",
+     "style": 2,
+     "thread_size": 0.0011,
+     "depth": 0.8,
+     "color_var": 0.25,
+     "fuzz": 0.2,
+     "sheen": 0.3
+    }
+   ]
+  }
+ },
+ "look": "product_dark",
+ "size": [
+  1800,
+  1200
+ ],
+ "quality": {
+  "preset": "final",
+  "spp": 48,
+  "min_spp": 12,
+  "adaptive": 0.02,
+  "max_depth": 8,
+  "clamp": 5.0,
+  "time_limit": 100
+ },
+ "qa": {
+  "rounds": 0
+ },
+ "seed": 1,
+ "output": "out/showcase/m16/hero.png"
+}

@@ -1,0 +1,1319 @@
+{
+ "parts": [
+  {
+   "node": "upper_receiver",
+   "group": "upper",
+   "material": "anodized_grey_black",
+   "note": "upper receiver with integral carry handle, forward-assist housing, lugs"
+  },
+  {
+   "node": "upper_forward_assist_plunger",
+   "group": "upper",
+   "material": "steel_phosphate_dark",
+   "note": "forward assist plunger and button"
+  },
+  {
+   "node": "upper_rear_sight_aperture",
+   "group": "upper",
+   "material": "steel_phosphate_dark",
+   "note": "L-type flip rear sight aperture"
+  },
+  {
+   "node": "upper_windage_drum",
+   "group": "upper",
+   "material": "steel_phosphate_dark",
+   "note": "windage drum with detent holes and its screw shaft"
+  },
+  {
+   "node": "upper_windage_screw_head",
+   "group": "upper",
+   "material": "steel_phosphate_dark",
+   "note": "windage screw head, left side"
+  },
+  {
+   "node": "upper_dust_cover_pin",
+   "group": "upper",
+   "material": "steel_phosphate_dark",
+   "note": "ejection port cover hinge pin"
+  },
+  {
+   "node": "upper_dust_cover",
+   "group": "upper",
+   "material": "steel_phosphate_dark",
+   "note": "ejection port cover, shown open"
+  },
+  {
+   "node": "upper_forward_assist_pin",
+   "group": "upper",
+   "material": "steel_phosphate_dark",
+   "note": "forward assist retaining roll pin"
+  },
+  {
+   "node": "upper_forward_assist_spring",
+   "group": "upper",
+   "material": "spring_steel",
+   "note": "forward assist return spring (inside the housing)"
+  },
+  {
+   "node": "upper_dust_cover_spring",
+   "group": "upper",
+   "material": "spring_steel",
+   "note": "ejection port cover torsion spring on the hinge rod"
+  },
+  {
+   "node": "upper_dust_cover_clip",
+   "group": "upper",
+   "material": "spring_steel",
+   "note": "hinge rod retaining clip"
+  },
+  {
+   "node": "upper_dust_cover_latch",
+   "group": "upper",
+   "material": "steel_phosphate_dark",
+   "note": "port cover latch plunger"
+  },
+  {
+   "node": "upper_rear_sight_spring",
+   "group": "upper",
+   "material": "spring_steel",
+   "note": "rear sight flat spring under the aperture"
+  },
+  {
+   "node": "upper_windage_detent",
+   "group": "upper",
+   "material": "steel_phosphate_dark",
+   "note": "windage drum detent plunger"
+  },
+  {
+   "node": "bcg_carrier",
+   "group": "bcg",
+   "material": "chrome_bolt",
+   "note": "bolt carrier (visual), with port-side scallop and forward assist notches"
+  },
+  {
+   "node": "bcg_bolt",
+   "group": "bcg",
+   "material": "chrome_bolt",
+   "note": "bolt with locking lugs and recessed bolt face"
+  },
+  {
+   "node": "bcg_extractor",
+   "group": "bcg",
+   "material": "steel_phosphate_dark",
+   "note": "extractor claw on the bolt"
+  },
+  {
+   "node": "bcg_gas_key",
+   "group": "bcg",
+   "material": "steel_phosphate_dark",
+   "note": "carrier key on top of the carrier"
+  },
+  {
+   "node": "bcg_cam_pin",
+   "group": "bcg",
+   "material": "steel_phosphate_dark",
+   "note": "cam pin"
+  },
+  {
+   "node": "bcg_firing_pin_retainer",
+   "group": "bcg",
+   "material": "steel_phosphate_dark",
+   "note": "firing pin retaining pin head, left side of carrier"
+  },
+  {
+   "node": "bcg_firing_pin",
+   "group": "bcg",
+   "material": "chrome_bolt",
+   "note": "firing pin (visual, inside the carrier)"
+  },
+  {
+   "node": "bcg_gas_key_screw_front",
+   "group": "bcg",
+   "material": "steel_phosphate_dark",
+   "note": "carrier key screw"
+  },
+  {
+   "node": "bcg_gas_key_screw_rear",
+   "group": "bcg",
+   "material": "steel_phosphate_dark",
+   "note": "carrier key screw"
+  },
+  {
+   "node": "bcg_ejector",
+   "group": "bcg",
+   "material": "steel_phosphate_dark",
+   "note": "ejector plunger in the bolt face"
+  },
+  {
+   "node": "bcg_extractor_pin",
+   "group": "bcg",
+   "material": "steel_phosphate_dark",
+   "note": "extractor pivot pin"
+  },
+  {
+   "node": "bcg_gas_ring_1",
+   "group": "bcg",
+   "material": "spring_steel",
+   "note": "bolt gas ring"
+  },
+  {
+   "node": "bcg_gas_ring_2",
+   "group": "bcg",
+   "material": "spring_steel",
+   "note": "bolt gas ring"
+  },
+  {
+   "node": "bcg_gas_ring_3",
+   "group": "bcg",
+   "material": "spring_steel",
+   "note": "bolt gas ring"
+  },
+  {
+   "node": "ch_charging_handle",
+   "group": "ch",
+   "material": "anodized_grey_black",
+   "note": "charging handle, full length"
+  },
+  {
+   "node": "ch_latch",
+   "group": "ch",
+   "material": "steel_phosphate_dark",
+   "note": "charging handle latch"
+  },
+  {
+   "node": "ch_latch_pin",
+   "group": "ch",
+   "material": "steel_phosphate_dark",
+   "note": "latch roll pin"
+  },
+  {
+   "node": "ch_latch_spring",
+   "group": "ch",
+   "material": "spring_steel",
+   "note": "charging handle latch spring"
+  },
+  {
+   "node": "lower_receiver",
+   "group": "lower",
+   "material": "anodized_grey_black",
+   "note": "lower receiver with magazine well, fence, engraved markings"
+  },
+  {
+   "node": "lower_marking_fill_safe",
+   "group": "lower",
+   "material": "paint_white_fill",
+   "note": "paint fill in the engraved SAFE marking"
+  },
+  {
+   "node": "lower_marking_fill_semi",
+   "group": "lower",
+   "material": "paint_white_fill",
+   "note": "paint fill in the engraved SEMI marking"
+  },
+  {
+   "node": "lower_marking_fill_auto",
+   "group": "lower",
+   "material": "paint_red_fill",
+   "note": "paint fill in the engraved AUTO marking"
+  },
+  {
+   "node": "lower_extension_ring",
+   "group": "lower",
+   "material": "anodized_grey_black",
+   "note": "receiver extension (buffer tube) ring at the rear of the lower"
+  },
+  {
+   "node": "lower_buffer_tube",
+   "group": "lower",
+   "material": "anodized_grey_black",
+   "note": "receiver extension / buffer tube (inside the stock)"
+  },
+  {
+   "node": "lower_buffer",
+   "group": "lower",
+   "material": "anodized_grey_black",
+   "note": "buffer (visual) inside the receiver extension"
+  },
+  {
+   "node": "lower_buffer_bumper",
+   "group": "lower",
+   "material": "polymer_black",
+   "note": "buffer rear bumper"
+  },
+  {
+   "node": "lower_buffer_spring",
+   "group": "lower",
+   "material": "spring_steel",
+   "note": "action (recoil) spring inside the receiver extension"
+  },
+  {
+   "node": "lower_buffer_retainer",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "buffer retainer plunger"
+  },
+  {
+   "node": "lower_pivot_detent",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "pivot pin detent"
+  },
+  {
+   "node": "lower_takedown_detent",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "takedown pin detent"
+  },
+  {
+   "node": "lower_mag_catch_spring",
+   "group": "lower",
+   "material": "spring_steel",
+   "note": "magazine catch spring"
+  },
+  {
+   "node": "lower_pivot_pin",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "pivot pin, head on the right"
+  },
+  {
+   "node": "lower_takedown_pin",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "takedown pin, head on the right"
+  },
+  {
+   "node": "lower_selector",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "selector lever (left) with shaft and right-side index end, set to SAFE"
+  },
+  {
+   "node": "lower_bolt_catch",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "bolt catch paddle, left side"
+  },
+  {
+   "node": "lower_bolt_catch_pin",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "bolt catch roll pin"
+  },
+  {
+   "node": "lower_mag_catch",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "magazine catch bar (left) and shaft"
+  },
+  {
+   "node": "lower_mag_release_button",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "magazine release button, right side"
+  },
+  {
+   "node": "lower_trigger",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "trigger blade"
+  },
+  {
+   "node": "lower_trigger_guard",
+   "group": "lower",
+   "material": "anodized_grey_black",
+   "note": "trigger guard strip"
+  },
+  {
+   "node": "lower_trigger_guard_pin",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "trigger guard rear roll pin"
+  },
+  {
+   "node": "lower_trigger_guard_detent",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "trigger guard front spring detent"
+  },
+  {
+   "node": "lower_pistol_grip",
+   "group": "lower",
+   "material": "polymer_black",
+   "note": "A1 pistol grip, smooth sides"
+  },
+  {
+   "node": "lower_grip_cap",
+   "group": "lower",
+   "material": "polymer_black",
+   "note": "pistol grip bottom cap"
+  },
+  {
+   "node": "lower_grip_screw",
+   "group": "lower",
+   "material": "steel_phosphate_dark",
+   "note": "pistol grip screw head (bottom)"
+  },
+  {
+   "node": "lower_grip_lock_washer",
+   "group": "lower",
+   "material": "spring_steel",
+   "note": "grip screw lock washer"
+  },
+  {
+   "node": "mag_body",
+   "group": "mag",
+   "material": "aluminum_mag_grey",
+   "note": "30-round magazine body with stamped ribs and feed lips"
+  },
+  {
+   "node": "mag_floorplate",
+   "group": "mag",
+   "material": "aluminum_mag_grey",
+   "note": "magazine floorplate"
+  },
+  {
+   "node": "mag_spring",
+   "group": "mag",
+   "material": "spring_steel",
+   "note": "magazine spring (inside the body)"
+  },
+  {
+   "node": "mag_follower",
+   "group": "mag",
+   "material": "polymer_black",
+   "note": "magazine follower, visible at the top"
+  },
+  {
+   "node": "barrel_tube",
+   "group": "barrel",
+   "material": "parkerized_steel",
+   "note": "20 in barrel, stepped profile under the handguards, with chamber mouth, bore and crown"
+  },
+  {
+   "node": "barrel_extension",
+   "group": "barrel",
+   "material": "parkerized_steel",
+   "note": "barrel extension with locking-lug recesses"
+  },
+  {
+   "node": "barrel_index_pin",
+   "group": "barrel",
+   "material": "steel_phosphate_dark",
+   "note": "barrel index pin"
+  },
+  {
+   "node": "barrel_nut",
+   "group": "barrel",
+   "material": "parkerized_steel",
+   "note": "barrel nut with gas-tube notches"
+  },
+  {
+   "node": "barrel_slip_ring",
+   "group": "barrel",
+   "material": "anodized_grey_black",
+   "note": "A1 flat handguard slip ring"
+  },
+  {
+   "node": "barrel_slip_ring_spring",
+   "group": "barrel",
+   "material": "spring_steel",
+   "note": "slip ring weld spring (ridged)"
+  },
+  {
+   "node": "barrel_snap_ring",
+   "group": "barrel",
+   "material": "spring_steel",
+   "note": "slip ring snap ring"
+  },
+  {
+   "node": "barrel_front_sight_detent",
+   "group": "barrel",
+   "material": "steel_phosphate_dark",
+   "note": "front sight post detent plunger"
+  },
+  {
+   "node": "barrel_handguard_cap",
+   "group": "barrel",
+   "material": "parkerized_steel",
+   "note": "triangular handguard cap"
+  },
+  {
+   "node": "barrel_front_sight_base",
+   "group": "barrel",
+   "material": "parkerized_steel",
+   "note": "front sight base / gas block with A-frame tower, bayonet lug, swivel lug"
+  },
+  {
+   "node": "barrel_front_sight_post",
+   "group": "barrel",
+   "material": "steel_phosphate_dark",
+   "note": "front sight post"
+  },
+  {
+   "node": "barrel_fsb_pin_rear",
+   "group": "barrel",
+   "material": "steel_phosphate_dark",
+   "note": "front sight base taper pin"
+  },
+  {
+   "node": "barrel_fsb_pin_front",
+   "group": "barrel",
+   "material": "steel_phosphate_dark",
+   "note": "front sight base taper pin"
+  },
+  {
+   "node": "barrel_gas_tube_pin",
+   "group": "barrel",
+   "material": "steel_phosphate_dark",
+   "note": "gas tube roll pin"
+  },
+  {
+   "node": "barrel_front_sling_swivel",
+   "group": "barrel",
+   "material": "steel_phosphate_dark",
+   "note": "front sling swivel loop"
+  },
+  {
+   "node": "barrel_swivel_rivet",
+   "group": "barrel",
+   "material": "steel_phosphate_dark",
+   "note": "front swivel rivet"
+  },
+  {
+   "node": "barrel_gas_tube",
+   "group": "barrel",
+   "material": "stainless_steel",
+   "note": "gas tube from the front sight base back into the upper receiver"
+  },
+  {
+   "node": "barrel_flash_hider",
+   "group": "barrel",
+   "material": "parkerized_steel",
+   "note": "A1 birdcage flash hider with six slots"
+  },
+  {
+   "node": "barrel_lock_washer",
+   "group": "barrel",
+   "material": "steel_phosphate_dark",
+   "note": "flash hider lock washer"
+  },
+  {
+   "node": "hg_heat_shield_left",
+   "group": "hg",
+   "material": "aluminum_heat_shield",
+   "note": "aluminium heat shield liner, left handguard half"
+  },
+  {
+   "node": "hg_heat_shield_right",
+   "group": "hg",
+   "material": "aluminum_heat_shield",
+   "note": "aluminium heat shield liner, right handguard half"
+  },
+  {
+   "node": "hg_left",
+   "group": "hg",
+   "material": "polymer_black",
+   "note": "triangular handguard half (left) with ribs and vent holes"
+  },
+  {
+   "node": "hg_right",
+   "group": "hg",
+   "material": "polymer_black",
+   "note": "triangular handguard half (right) with ribs and vent holes"
+  },
+  {
+   "node": "stock_body",
+   "group": "stock",
+   "material": "polymer_black",
+   "note": "fixed A1 buttstock"
+  },
+  {
+   "node": "stock_buttplate",
+   "group": "stock",
+   "material": "rubber_black",
+   "note": "rubber buttplate with moulded crosshatch"
+  },
+  {
+   "node": "stock_buttplate_screw",
+   "group": "stock",
+   "material": "steel_phosphate_dark",
+   "note": "buttplate screw"
+  },
+  {
+   "node": "stock_buttplate_door",
+   "group": "stock",
+   "material": "steel_phosphate_dark",
+   "note": "buttplate trap door"
+  },
+  {
+   "node": "stock_door_hinge_pin",
+   "group": "stock",
+   "material": "steel_phosphate_dark",
+   "note": "trap door hinge pin"
+  },
+  {
+   "node": "stock_door_latch",
+   "group": "stock",
+   "material": "steel_phosphate_dark",
+   "note": "trap door latch"
+  },
+  {
+   "node": "stock_swivel_base",
+   "group": "stock",
+   "material": "steel_phosphate_dark",
+   "note": "rear sling swivel base plate"
+  },
+  {
+   "node": "stock_sling_swivel",
+   "group": "stock",
+   "material": "steel_phosphate_dark",
+   "note": "rear sling swivel loop"
+  },
+  {
+   "node": "stock_swivel_screw",
+   "group": "stock",
+   "material": "steel_phosphate_dark",
+   "note": "rear swivel screw"
+  },
+  {
+   "node": "stock_swivel_screw_rear",
+   "group": "stock",
+   "material": "steel_phosphate_dark",
+   "note": "rear swivel screw (second)"
+  },
+  {
+   "node": "sling_strap",
+   "group": "sling",
+   "material": "nylon_webbing_black",
+   "note": "web sling strap draped along the left side, looped through both swivels"
+  },
+  {
+   "node": "sling_buckle",
+   "group": "sling",
+   "material": "steel_phosphate_dark",
+   "note": "sling slide buckle"
+  },
+  {
+   "node": "sling_keeper",
+   "group": "sling",
+   "material": "steel_phosphate_dark",
+   "note": "sling keeper"
+  }
+ ],
+ "explode": {
+  "sling": {
+   "dir": [
+    0,
+    1,
+    -0.7
+   ],
+   "dist_mm": 150,
+   "note": "sling drops away to the left"
+  },
+  "upper": {
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "dist_mm": 70,
+   "note": "upper receiver lifts up",
+   "per_part": {
+    "upper_dust_cover": {
+     "dir": [
+      0.0,
+      -0.6,
+      0.8
+     ],
+     "dist_mm": 75.0
+    },
+    "upper_dust_cover_pin": {
+     "dir": [
+      0.5698,
+      -0.4931,
+      0.6574
+     ],
+     "dist_mm": 91.3
+    },
+    "upper_dust_cover_spring": {
+     "dir": [
+      0.0,
+      -0.4811,
+      0.8767
+     ],
+     "dist_mm": 93.5
+    },
+    "upper_dust_cover_clip": {
+     "dir": [
+      0.6606,
+      -0.4504,
+      0.6006
+     ],
+     "dist_mm": 99.9
+    },
+    "upper_dust_cover_latch": {
+     "dir": [
+      0.0,
+      -0.7295,
+      0.6839
+     ],
+     "dist_mm": 87.7
+    },
+    "upper_forward_assist_plunger": {
+     "dir": [
+      -0.5011,
+      -0.2031,
+      0.8412
+     ],
+     "dist_mm": 83.2
+    },
+    "upper_forward_assist_spring": {
+     "dir": [
+      -0.278,
+      -0.1118,
+      0.954
+     ],
+     "dist_mm": 73.4
+    },
+    "upper_forward_assist_pin": {
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dist_mm": 94.0
+    },
+    "upper_windage_drum": {
+     "dir": [
+      0.0,
+      -0.3714,
+      0.9285
+     ],
+     "dist_mm": 75.4
+    },
+    "upper_windage_detent": {
+     "dir": [
+      0.0,
+      -0.2095,
+      0.9778
+     ],
+     "dist_mm": 71.6
+    },
+    "upper_windage_screw_head": {
+     "dir": [
+      0.0,
+      0.2998,
+      0.954
+     ],
+     "dist_mm": 73.4
+    },
+    "upper_rear_sight_aperture": {
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dist_mm": 98.0
+    },
+    "upper_rear_sight_spring": {
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "dist_mm": 84.0
+    }
+   }
+  },
+  "ch": {
+   "dir": [
+    -0.35,
+    0,
+    1
+   ],
+   "dist_mm": 150,
+   "note": "charging handle up and back",
+   "per_part": {
+    "ch_latch": {
+     "dir": [
+      -0.3255,
+      0.1708,
+      0.93
+     ],
+     "dist_mm": 152.2
+    },
+    "ch_latch_pin": {
+     "dir": [
+      -0.2898,
+      0.1521,
+      0.9449
+     ],
+     "dist_mm": 171.0
+    },
+    "ch_latch_spring": {
+     "dir": [
+      -0.3293,
+      0.0797,
+      0.9409
+     ],
+     "dist_mm": 150.5
+    }
+   }
+  },
+  "bcg": {
+   "dir": [
+    -0.2,
+    0,
+    1
+   ],
+   "dist_mm": 230,
+   "note": "bolt carrier group above the upper",
+   "per_part": {
+    "bcg_bolt": {
+     "dir": [
+      0.0217,
+      0.0,
+      0.9998
+     ],
+     "dist_mm": 225.6
+    },
+    "bcg_extractor": {
+     "dir": [
+      0.0216,
+      -0.0795,
+      0.9966
+     ],
+     "dist_mm": 226.3
+    },
+    "bcg_extractor_pin": {
+     "dir": [
+      0.0196,
+      0.0,
+      0.9998
+     ],
+     "dist_mm": 249.6
+    },
+    "bcg_ejector": {
+     "dir": [
+      0.1271,
+      0.0,
+      0.9919
+     ],
+     "dist_mm": 227.4
+    },
+    "bcg_gas_ring_1": {
+     "dir": [
+      0.0217,
+      0.0,
+      0.9998
+     ],
+     "dist_mm": 225.6
+    },
+    "bcg_gas_ring_2": {
+     "dir": [
+      0.0084,
+      0.0,
+      1.0
+     ],
+     "dist_mm": 225.5
+    },
+    "bcg_gas_ring_3": {
+     "dir": [
+      -0.0049,
+      0.0,
+      1.0
+     ],
+     "dist_mm": 225.5
+    },
+    "bcg_firing_pin": {
+     "dir": [
+      -0.6984,
+      0.0,
+      0.7157
+     ],
+     "dist_mm": 315.1
+    },
+    "bcg_firing_pin_retainer": {
+     "dir": [
+      -0.1945,
+      0.1293,
+      0.9723
+     ],
+     "dist_mm": 231.9
+    },
+    "bcg_cam_pin": {
+     "dir": [
+      -0.1738,
+      0.0,
+      0.9848
+     ],
+     "dist_mm": 259.5
+    },
+    "bcg_gas_key": {
+     "dir": [
+      -0.1793,
+      0.0,
+      0.9838
+     ],
+     "dist_mm": 251.6
+    },
+    "bcg_gas_key_screw_front": {
+     "dir": [
+      -0.1663,
+      0.0,
+      0.9861
+     ],
+     "dist_mm": 271.3
+    },
+    "bcg_gas_key_screw_rear": {
+     "dir": [
+      -0.1663,
+      0.0,
+      0.9861
+     ],
+     "dist_mm": 271.3
+    }
+   }
+  },
+  "lower": {
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "dist_mm": 40,
+   "note": "lower receiver drops slightly; per_part pulls the buffer, spring and grip clear",
+   "per_part": {
+    "lower_buffer": {
+     "dir": [
+      -0.27,
+      0,
+      1
+     ],
+     "dist_mm": 110
+    },
+    "lower_buffer_bumper": {
+     "dir": [
+      -0.45,
+      0,
+      1
+     ],
+     "dist_mm": 120
+    },
+    "lower_buffer_spring": {
+     "dir": [
+      -0.2,
+      0,
+      1
+     ],
+     "dist_mm": 190
+    },
+    "lower_pistol_grip": {
+     "dir": [
+      -0.407,
+      0,
+      -0.914
+     ],
+     "dist_mm": 95
+    },
+    "lower_grip_cap": {
+     "dir": [
+      -0.407,
+      0,
+      -0.914
+     ],
+     "dist_mm": 118
+    },
+    "lower_grip_lock_washer": {
+     "dir": [
+      -0.407,
+      0,
+      -0.914
+     ],
+     "dist_mm": 132
+    },
+    "lower_grip_screw": {
+     "dir": [
+      -0.407,
+      0,
+      -0.914
+     ],
+     "dist_mm": 144
+    },
+    "lower_selector": {
+     "dir": [
+      0.0,
+      0.669,
+      -0.7433
+     ],
+     "dist_mm": 53.8
+    },
+    "lower_bolt_catch": {
+     "dir": [
+      0.0,
+      0.6,
+      -0.8
+     ],
+     "dist_mm": 50.0
+    },
+    "lower_bolt_catch_pin": {
+     "dir": [
+      -0.4327,
+      0.5409,
+      -0.7212
+     ],
+     "dist_mm": 55.5
+    },
+    "lower_mag_catch": {
+     "dir": [
+      0.0,
+      0.6476,
+      -0.7619
+     ],
+     "dist_mm": 52.5
+    },
+    "lower_mag_release_button": {
+     "dir": [
+      0.0,
+      -0.6247,
+      -0.7809
+     ],
+     "dist_mm": 51.2
+    },
+    "lower_mag_catch_spring": {
+     "dir": [
+      0.0,
+      -0.4104,
+      -0.9119
+     ],
+     "dist_mm": 43.9
+    },
+    "lower_pivot_pin": {
+     "dir": [
+      0.0,
+      -0.7241,
+      -0.6897
+     ],
+     "dist_mm": 58.0
+    },
+    "lower_takedown_pin": {
+     "dir": [
+      0.0,
+      -0.7241,
+      -0.6897
+     ],
+     "dist_mm": 58.0
+    },
+    "lower_pivot_detent": {
+     "dir": [
+      0.0,
+      -0.4472,
+      -0.8944
+     ],
+     "dist_mm": 44.7
+    },
+    "lower_takedown_detent": {
+     "dir": [
+      0.0,
+      -0.4472,
+      -0.8944
+     ],
+     "dist_mm": 44.7
+    },
+    "lower_trigger_guard": {
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "dist_mm": 70.0
+    },
+    "lower_trigger_guard_pin": {
+     "dir": [
+      0.0,
+      -0.3939,
+      -0.9191
+     ],
+     "dist_mm": 76.2
+    },
+    "lower_trigger_guard_detent": {
+     "dir": [
+      0.0,
+      -0.3939,
+      -0.9191
+     ],
+     "dist_mm": 76.2
+    },
+    "lower_buffer_retainer": {
+     "dir": [
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "dist_mm": 14.0
+    }
+   }
+  },
+  "mag": {
+   "dir": [
+    0.15,
+    0,
+    -1
+   ],
+   "dist_mm": 150,
+   "note": "magazine down out of the well; follower lifts, floorplate drops",
+   "per_part": {
+    "mag_follower": {
+     "dir": [
+      0.15,
+      0,
+      -1
+     ],
+     "dist_mm": 118
+    },
+    "mag_floorplate": {
+     "dir": [
+      0.15,
+      0,
+      -1
+     ],
+     "dist_mm": 185
+    },
+    "mag_spring": {
+     "dir": [
+      0.1423,
+      0.2815,
+      -0.949
+     ],
+     "dist_mm": 156.3
+    }
+   }
+  },
+  "stock": {
+   "dir": [
+    -1,
+    0,
+    -0.1
+   ],
+   "dist_mm": 150,
+   "note": "stock slides rearwards off the buffer tube",
+   "per_part": {
+    "stock_buttplate": {
+     "dir": [
+      -0.9967,
+      0.0,
+      -0.0812
+     ],
+     "dist_mm": 183.9
+    },
+    "stock_buttplate_door": {
+     "dir": [
+      -0.9973,
+      0.0,
+      -0.074
+     ],
+     "dist_mm": 201.8
+    },
+    "stock_door_hinge_pin": {
+     "dir": [
+      -0.9903,
+      -0.1181,
+      -0.0734
+     ],
+     "dist_mm": 203.2
+    },
+    "stock_door_latch": {
+     "dir": [
+      -0.9975,
+      0.0,
+      -0.0705
+     ],
+     "dist_mm": 211.8
+    },
+    "stock_buttplate_screw": {
+     "dir": [
+      -0.9981,
+      0.0,
+      -0.0623
+     ],
+     "dist_mm": 239.7
+    },
+    "stock_swivel_base": {
+     "dir": [
+      -0.9707,
+      0.0,
+      -0.2402
+     ],
+     "dist_mm": 153.8
+    },
+    "stock_sling_swivel": {
+     "dir": [
+      -0.9464,
+      0.0,
+      -0.3229
+     ],
+     "dist_mm": 157.7
+    },
+    "stock_swivel_screw": {
+     "dir": [
+      -0.8985,
+      0.0,
+      -0.439
+     ],
+     "dist_mm": 166.1
+    },
+    "stock_swivel_screw_rear": {
+     "dir": [
+      -0.8985,
+      0.0,
+      -0.439
+     ],
+     "dist_mm": 166.1
+    }
+   }
+  },
+  "barrel": {
+   "dir": [
+    1,
+    0,
+    0.22
+   ],
+   "dist_mm": 190,
+   "note": "barrel assembly forward; muzzle device and extension spread along the bore",
+   "per_part": {
+    "barrel_flash_hider": {
+     "dir": [
+      1,
+      0,
+      0.175
+     ],
+     "dist_mm": 240
+    },
+    "barrel_lock_washer": {
+     "dir": [
+      1,
+      0,
+      0.19
+     ],
+     "dist_mm": 217
+    },
+    "barrel_extension": {
+     "dir": [
+      1,
+      0,
+      0.27
+     ],
+     "dist_mm": 155
+    },
+    "barrel_index_pin": {
+     "dir": [
+      1,
+      0,
+      0.27
+     ],
+     "dist_mm": 155
+    },
+    "barrel_front_sight_post": {
+     "dir": [
+      0.9376,
+      0.0,
+      0.3477
+     ],
+     "dist_mm": 197.9
+    },
+    "barrel_front_sight_detent": {
+     "dir": [
+      0.9562,
+      0.0,
+      0.2928
+     ],
+     "dist_mm": 194.1
+    },
+    "barrel_fsb_pin_rear": {
+     "dir": [
+      0.9647,
+      -0.156,
+      0.2122
+     ],
+     "dist_mm": 192.4
+    },
+    "barrel_fsb_pin_front": {
+     "dir": [
+      0.9647,
+      -0.156,
+      0.2122
+     ],
+     "dist_mm": 192.4
+    },
+    "barrel_gas_tube_pin": {
+     "dir": [
+      0.9676,
+      -0.1356,
+      0.2129
+     ],
+     "dist_mm": 191.8
+    },
+    "barrel_swivel_rivet": {
+     "dir": [
+      0.9662,
+      -0.1458,
+      0.2126
+     ],
+     "dist_mm": 192.1
+    },
+    "barrel_front_sling_swivel": {
+     "dir": [
+      0.9959,
+      0.0,
+      0.0903
+     ],
+     "dist_mm": 186.3
+    }
+   }
+  },
+  "hg": {
+   "dir": [
+    0.86,
+    0.5,
+    0.1
+   ],
+   "dist_mm": 215,
+   "note": "handguard halves follow the barrel forward and open sideways; use per_part (left +Y, right -Y)",
+   "per_part": {
+    "hg_left": {
+     "dir": [
+      0.86,
+      0.5,
+      0.1
+     ],
+     "dist_mm": 215
+    },
+    "hg_right": {
+     "dir": [
+      0.86,
+      -0.5,
+      0.1
+     ],
+     "dist_mm": 215
+    },
+    "hg_heat_shield_left": {
+     "dir": [
+      0.95,
+      0.28,
+      0.12
+     ],
+     "dist_mm": 195
+    },
+    "hg_heat_shield_right": {
+     "dir": [
+      0.95,
+      -0.28,
+      0.12
+     ],
+     "dist_mm": 195
+    }
+   }
+  }
+ }
+}

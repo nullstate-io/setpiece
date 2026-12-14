@@ -1,0 +1,144 @@
+{
+ "_test": {
+  "doc": "shadow catcher floor on a transparent background: alpha = 1 on the object, partial in the shadow, 0 elsewhere"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none",
+  "transparent_bg": true
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.6,
+   0.55
+  ],
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "roughness": 0.6,
+   "shadow_catcher": true
+  },
+  {
+   "name": "diffuse",
+   "base": [
+    0.8,
+    0.25,
+    0.2
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "metal",
+   "base": [
+    0.95,
+    0.75,
+    0.45
+   ],
+   "metallic": 1,
+   "roughness": 0.2
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.15,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "diffuse"
+  },
+  {
+   "type": "box",
+   "pos": [
+    0.2,
+    0,
+    0.1
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "yaw": 30,
+   "material": "metal"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 90
+  }
+ ],
+ "env": {
+  "type": "gradient",
+  "top": [
+   0.3,
+   0.3,
+   0.3
+  ],
+  "bottom": [
+   0.1,
+   0.1,
+   0.1
+  ],
+  "background": {
+   "mode": "transparent"
+  }
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ }
+}

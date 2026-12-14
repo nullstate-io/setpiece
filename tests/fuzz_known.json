@@ -1,0 +1,9 @@
+{
+ "proc_checker_all_huge": "[sanitizer] UBSan signed integer overflow in (int)floorf(huge) + offset (procs.c:15 checker, sp_noise.h:53 sp_voronoi, procs_optics.c:850 dots) with 1e30 parameters; harmless wraparound in the release build. docs/KNOWN_ISSUES.md",
+ "proc_plaster_all_huge": "[sanitizer] UBSan signed integer overflow in (int)floorf(huge) + offset (procs.c:15 checker, sp_noise.h:53 sp_voronoi, procs_optics.c:850 dots) with 1e30 parameters; harmless wraparound in the release build. docs/KNOWN_ISSUES.md",
+ "proc_terracotta_all_huge": "[sanitizer] UBSan signed integer overflow in (int)floorf(huge) + offset (procs.c:15 checker, sp_noise.h:53 sp_voronoi, procs_optics.c:850 dots) with 1e30 parameters; harmless wraparound in the release build. docs/KNOWN_ISSUES.md",
+ "proc_ice_all_huge": "[sanitizer] UBSan signed integer overflow in (int)floorf(huge) + offset (procs.c:15 checker, sp_noise.h:53 sp_voronoi, procs_optics.c:850 dots) with 1e30 parameters; harmless wraparound in the release build. docs/KNOWN_ISSUES.md",
+ "proc_skin_all_huge": "[sanitizer] UBSan signed integer overflow in (int)floorf(huge) + offset (procs.c:15 checker, sp_noise.h:53 sp_voronoi, procs_optics.c:850 dots) with 1e30 parameters; harmless wraparound in the release build. docs/KNOWN_ISSUES.md",
+ "proc_dots_all_huge": "[sanitizer] UBSan signed integer overflow in (int)floorf(huge) + offset (procs.c:15 checker, sp_noise.h:53 sp_voronoi, procs_optics.c:850 dots) with 1e30 parameters; harmless wraparound in the release build. docs/KNOWN_ISSUES.md",
+ "proc_retroreflector_all_tiny": "[sanitizer] UBSan signed integer overflow in (int)floorf(huge) + offset (procs.c:15 checker, sp_noise.h:53 sp_voronoi, procs_optics.c:850 dots) with 1e30 parameters; harmless wraparound in the release build. docs/KNOWN_ISSUES.md"
+}

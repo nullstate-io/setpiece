@@ -1,0 +1,6189 @@
+{
+ "_doc": "Surface-family material presets (procs_surface): man-made hard surfaces with their wear. Each preset: doc, tags, match (lowercase regexes searched in a GLB material name), params (core material JSON without 'name'; 'procs' are the procedural layers, see `setpiece_core procs`). Resolution is done by setpiece/materials.py auto_assign: exact preset name first, otherwise the regex with the longest matched span (ties: longer regex). All radii and sizes are metres at real-world scale. Stack order used here: base finish, round_edges, edge_wear, scratches, rust/patina, grime, dust/fingerprints.",
+ "materials": {
+  "paint_white_fill": {
+   "doc": "white enamel paint filled into engravings, scale marks and lettering",
+   "tags": [
+    "paint",
+    "fill",
+    "marking",
+    "white"
+   ],
+   "match": [
+    "paint_?white_?fill",
+    "white_?(fill|enamel|marking|lettering|engrav)",
+    "(fill|marking|lettering|engrav).*white"
+   ],
+   "params": {
+    "base": [
+     0.86,
+     0.86,
+     0.82
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "enamel_fill",
+      "color": [
+       0.86,
+       0.86,
+       0.82
+      ]
+     }
+    ]
+   }
+  },
+  "paint_red_fill": {
+   "doc": "red enamel paint filled into engravings, scale marks and lettering",
+   "tags": [
+    "paint",
+    "fill",
+    "marking",
+    "red"
+   ],
+   "match": [
+    "paint_?red_?fill",
+    "red_?(fill|enamel|marking|lettering|engrav)",
+    "(fill|marking|lettering|engrav).*red"
+   ],
+   "params": {
+    "base": [
+     0.6,
+     0.03,
+     0.02
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "enamel_fill",
+      "color": [
+       0.6,
+       0.03,
+       0.02
+      ]
+     }
+    ]
+   }
+  },
+  "paint_yellow_fill": {
+   "doc": "yellow enamel paint filled into engravings, scale marks and lettering",
+   "tags": [
+    "paint",
+    "fill",
+    "marking",
+    "yellow"
+   ],
+   "match": [
+    "paint_?yellow_?fill",
+    "yellow_?(fill|enamel|marking|lettering|engrav)",
+    "(fill|marking|lettering|engrav).*yellow"
+   ],
+   "params": {
+    "base": [
+     0.85,
+     0.6,
+     0.05
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "enamel_fill",
+      "color": [
+       0.85,
+       0.6,
+       0.05
+      ]
+     }
+    ]
+   }
+  },
+  "paint_black_fill": {
+   "doc": "black enamel paint filled into engravings, scale marks and lettering",
+   "tags": [
+    "paint",
+    "fill",
+    "marking",
+    "black"
+   ],
+   "match": [
+    "paint_?black_?fill",
+    "black_?(fill|enamel|marking|lettering|engrav)",
+    "(fill|marking|lettering|engrav).*black"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "enamel_fill",
+      "color": [
+       0.02,
+       0.02,
+       0.02
+      ]
+     }
+    ]
+   }
+  },
+  "paint_orange_fill": {
+   "doc": "orange enamel paint filled into engravings, scale marks and lettering",
+   "tags": [
+    "paint",
+    "fill",
+    "marking",
+    "orange"
+   ],
+   "match": [
+    "paint_?orange_?fill",
+    "orange_?(fill|enamel|marking|lettering|engrav)",
+    "(fill|marking|lettering|engrav).*orange"
+   ],
+   "params": {
+    "base": [
+     0.85,
+     0.25,
+     0.03
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "enamel_fill",
+      "color": [
+       0.85,
+       0.25,
+       0.03
+      ]
+     }
+    ]
+   }
+  },
+  "paint_green_fill": {
+   "doc": "green enamel paint filled into engravings, scale marks and lettering",
+   "tags": [
+    "paint",
+    "fill",
+    "marking",
+    "green"
+   ],
+   "match": [
+    "paint_?green_?fill",
+    "green_?(fill|enamel|marking|lettering|engrav)",
+    "(fill|marking|lettering|engrav).*green"
+   ],
+   "params": {
+    "base": [
+     0.05,
+     0.4,
+     0.1
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "enamel_fill",
+      "color": [
+       0.05,
+       0.4,
+       0.1
+      ]
+     }
+    ]
+   }
+  },
+  "paint_blue_fill": {
+   "doc": "blue enamel paint filled into engravings, scale marks and lettering",
+   "tags": [
+    "paint",
+    "fill",
+    "marking",
+    "blue"
+   ],
+   "match": [
+    "paint_?blue_?fill",
+    "blue_?(fill|enamel|marking|lettering|engrav)",
+    "(fill|marking|lettering|engrav).*blue"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.15,
+     0.55
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "enamel_fill",
+      "color": [
+       0.03,
+       0.15,
+       0.55
+      ]
+     }
+    ]
+   }
+  },
+  "paint_lume_fill": {
+   "doc": "pale green luminous paint for sight dots and dial marks (glows faintly)",
+   "tags": [
+    "paint",
+    "fill",
+    "marking",
+    "emissive"
+   ],
+   "match": [
+    "(^|_)lume(_|$)",
+    "tritium",
+    "luminous"
+   ],
+   "params": {
+    "base": [
+     0.75,
+     0.85,
+     0.6
+    ],
+    "metallic": 0,
+    "roughness": 0.45,
+    "procs": [
+     {
+      "type": "enamel_fill",
+      "color": [
+       0.75,
+       0.85,
+       0.6
+      ],
+      "glow": 0.15,
+      "dirt": 0.05
+     }
+    ]
+   }
+  },
+  "parkerized_new": {
+   "doc": "factory-fresh manganese-phosphate (parkerized) steel, lightly oiled, crisp softly rounded edges",
+   "tags": [
+    "metal",
+    "steel",
+    "coating",
+    "firearm",
+    "matte"
+   ],
+   "match": [
+    "parkeriz.*new",
+    "new.*parkeriz"
+   ],
+   "params": {
+    "base": [
+     0.055,
+     0.06,
+     0.055
+    ],
+    "metallic": 0.55,
+    "roughness": 0.62,
+    "procs": [
+     {
+      "type": "parkerized",
+      "oil": 0.3
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.1,
+      "radius": 0.0008,
+      "burnish": 0.6,
+      "scuff": 0
+     },
+     {
+      "type": "grime",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "parkerized_worn": {
+   "doc": "service-worn parkerized steel: bright rubbed edges, scratches, grime in the corners (issued pistol / rifle look)",
+   "tags": [
+    "metal",
+    "steel",
+    "coating",
+    "firearm",
+    "worn"
+   ],
+   "match": [
+    "parkeriz.*(worn|used|old)",
+    "(worn|used|old).*parkeriz"
+   ],
+   "params": {
+    "base": [
+     0.055,
+     0.06,
+     0.055
+    ],
+    "metallic": 0.55,
+    "roughness": 0.62,
+    "procs": [
+     {
+      "type": "parkerized",
+      "mottle": 0.45,
+      "oil": 0.3
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.5,
+      "radius": 0.0009
+     },
+     {
+      "type": "scratches",
+      "density": 0.3,
+      "reveal": 0.25
+     },
+     {
+      "type": "grime",
+      "amount": 0.5
+     }
+    ]
+   }
+  },
+  "parkerized_grey": {
+   "doc": "zinc-phosphate parkerizing: lighter neutral grey, dry and chalky",
+   "tags": [
+    "metal",
+    "steel",
+    "coating",
+    "firearm",
+    "matte"
+   ],
+   "match": [
+    "parkeriz.*(grey|gray|zinc)",
+    "zinc_?phosphate"
+   ],
+   "params": {
+    "base": [
+     0.13,
+     0.135,
+     0.13
+    ],
+    "metallic": 0.45,
+    "roughness": 0.66,
+    "procs": [
+     {
+      "type": "parkerized",
+      "color": [
+       0.13,
+       0.135,
+       0.13
+      ],
+      "tint2": [
+       0.14,
+       0.13,
+       0.115
+      ],
+      "metallic": 0.45,
+      "roughness": 0.66,
+      "oil": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.25,
+      "radius": 0.0008
+     },
+     {
+      "type": "grime",
+      "amount": 0.35
+     }
+    ]
+   }
+  },
+  "steel_phosphate_dark": {
+   "doc": "dark black-grey phosphate / black-oxide finish on steel small parts and bolts, slightly oily",
+   "tags": [
+    "metal",
+    "steel",
+    "coating",
+    "firearm",
+    "dark"
+   ],
+   "match": [
+    "phosphate.*(dark|black)",
+    "(dark|black).*phosphate",
+    "manganese_?phosph"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.032,
+     0.032
+    ],
+    "metallic": 0.6,
+    "roughness": 0.56,
+    "procs": [
+     {
+      "type": "parkerized",
+      "color": [
+       0.03,
+       0.032,
+       0.032
+      ],
+      "tint2": [
+       0.036,
+       0.032,
+       0.028
+      ],
+      "roughness": 0.56,
+      "metallic": 0.6,
+      "oil": 0.45,
+      "mottle": 0.3
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.3,
+      "radius": 0.0007
+     },
+     {
+      "type": "grime",
+      "amount": 0.4
+     }
+    ]
+   }
+  },
+  "parkerized_steel": {
+   "doc": "standard parkerized steel with honest light wear: the default finish for military steel parts",
+   "tags": [
+    "metal",
+    "steel",
+    "coating",
+    "firearm"
+   ],
+   "match": [
+    "parkeriz",
+    "phosphate"
+   ],
+   "params": {
+    "base": [
+     0.055,
+     0.06,
+     0.055
+    ],
+    "metallic": 0.55,
+    "roughness": 0.62,
+    "procs": [
+     {
+      "type": "parkerized"
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.3,
+      "radius": 0.0008
+     },
+     {
+      "type": "scratches",
+      "density": 0.15,
+      "reveal": 0.2
+     },
+     {
+      "type": "grime",
+      "amount": 0.4
+     }
+    ]
+   }
+  },
+  "steel_blued_worn": {
+   "doc": "blued steel with holster wear: silvered edges, fine scratches, fingerprints",
+   "tags": [
+    "metal",
+    "steel",
+    "blued",
+    "worn",
+    "firearm"
+   ],
+   "match": [
+    "blu(ed|ing).*(worn|used|old)",
+    "(worn|used|old).*blu(ed|ing)"
+   ],
+   "params": {
+    "base": [
+     0.016,
+     0.02,
+     0.034
+    ],
+    "metallic": 1,
+    "roughness": 0.15,
+    "procs": [
+     {
+      "type": "blued_steel",
+      "polish": 0.7,
+      "plum": 0.25
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.45,
+      "radius": 0.0008,
+      "roughness": 0.22,
+      "burnish": 0.7,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     },
+     {
+      "type": "scratches",
+      "density": 0.35,
+      "reveal": 0.3,
+      "roughness": 0.25
+     },
+     {
+      "type": "grime",
+      "amount": 0.3
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.3
+     }
+    ]
+   }
+  },
+  "steel_blued_matte": {
+   "doc": "matte bead-blasted blued steel (modern service pistols, sights)",
+   "tags": [
+    "metal",
+    "steel",
+    "blued",
+    "matte"
+   ],
+   "match": [
+    "blu(ed|ing).*matte",
+    "matte.*blu(ed|ing)",
+    "^sights?$",
+    "black_?oxide"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.022,
+     0.03
+    ],
+    "metallic": 1,
+    "roughness": 0.42,
+    "procs": [
+     {
+      "type": "blued_steel",
+      "polish": 0.15,
+      "sheen": 0.3,
+      "polish_lines": 0
+     },
+     {
+      "type": "sandblasted",
+      "depth": 0.3,
+      "roughness": -1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.15,
+      "radius": 0.0008,
+      "color": [
+       0.45,
+       0.45,
+       0.47
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "steel_fire_blue": {
+   "doc": "bright peacock fire-blued steel for screws, pins and small parts",
+   "tags": [
+    "metal",
+    "steel",
+    "blued",
+    "fastener"
+   ],
+   "match": [
+    "fire_?blue",
+    "nitre_?blue"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.08,
+     0.3
+    ],
+    "metallic": 1,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "blued_steel",
+      "color": [
+       0.03,
+       0.08,
+       0.3
+      ],
+      "sheen_color": [
+       0.2,
+       0.12,
+       0.45
+      ],
+      "polish": 0.9,
+      "plum": 0.3
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0002
+     }
+    ]
+   }
+  },
+  "steel_blued": {
+   "doc": "polished hot-blued steel: deep blue-black with blue sheen (revolvers, barrels, blades)",
+   "tags": [
+    "metal",
+    "steel",
+    "blued"
+   ],
+   "match": [
+    "blu(ed|ing)"
+   ],
+   "params": {
+    "base": [
+     0.016,
+     0.02,
+     0.034
+    ],
+    "metallic": 1,
+    "roughness": 0.15,
+    "procs": [
+     {
+      "type": "blued_steel"
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.08,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.45,
+       0.45,
+       0.48
+      ]
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "stainless_brushed": {
+   "doc": "brushed stainless steel with a linear grain",
+   "tags": [
+    "metal",
+    "steel",
+    "stainless",
+    "brushed"
+   ],
+   "match": [
+    "stainless.*(brush|satin)",
+    "(brush|satin).*stainless",
+    "(brush|satin).*steel",
+    "steel.*(brush|satin)"
+   ],
+   "params": {
+    "base": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "metallic": 1,
+    "roughness": 0.3,
+    "procs": [
+     {
+      "type": "brushed_metal",
+      "color": [
+       0.6,
+       0.6,
+       0.6
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "stainless_polished": {
+   "doc": "mirror-polished stainless steel with hairlines",
+   "tags": [
+    "metal",
+    "steel",
+    "stainless",
+    "polished"
+   ],
+   "match": [
+    "stainless.*polish",
+    "polish.*stainless",
+    "polish.*steel",
+    "steel.*(polish|bright)",
+    "^barrel$"
+   ],
+   "params": {
+    "base": [
+     0.62,
+     0.62,
+     0.62
+    ],
+    "metallic": 1,
+    "roughness": 0.07,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.62,
+       0.62,
+       0.62
+      ],
+      "roughness": 0.07
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "stainless_bead_blasted": {
+   "doc": "bead-blasted matte stainless steel",
+   "tags": [
+    "metal",
+    "steel",
+    "stainless",
+    "matte"
+   ],
+   "match": [
+    "stainless.*(blast|matte)",
+    "(blast|matte).*stainless",
+    "stainless"
+   ],
+   "params": {
+    "base": [
+     0.56,
+     0.56,
+     0.57
+    ],
+    "metallic": 1,
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "sandblasted",
+      "color": [
+       0.56,
+       0.56,
+       0.57
+      ],
+      "metallic": 1,
+      "roughness": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.15,
+      "radius": 0.0008,
+      "roughness": 0.25,
+      "color": [
+       0.62,
+       0.62,
+       0.63
+      ]
+     }
+    ]
+   }
+  },
+  "tool_steel_ground": {
+   "doc": "surface-ground hardened tool steel: fine straight grinding lines, bright",
+   "tags": [
+    "metal",
+    "steel",
+    "machined"
+   ],
+   "match": [
+    "tool_?steel",
+    "ground_?steel",
+    "hardened_?steel"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.5,
+     0.52
+    ],
+    "metallic": 1,
+    "roughness": 0.22,
+    "procs": [
+     {
+      "type": "machined",
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ],
+      "mode": 1,
+      "pitch": 6e-05,
+      "depth": 0.3,
+      "roughness": 0.22
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0002
+     },
+     {
+      "type": "oil_film",
+      "amount": 0.25,
+      "iridescence": 0.1
+     }
+    ]
+   }
+  },
+  "steel_machined": {
+   "doc": "freshly turned / milled bare steel with visible tool marks",
+   "tags": [
+    "metal",
+    "steel",
+    "machined"
+   ],
+   "match": [
+    "steel.*(machin|turned|milled)",
+    "(machin|turned|milled).*steel",
+    "steel_?bare",
+    "bare_?steel"
+   ],
+   "params": {
+    "base": [
+     0.56,
+     0.57,
+     0.58
+    ],
+    "metallic": 1,
+    "roughness": 0.28,
+    "procs": [
+     {
+      "type": "machined",
+      "color": [
+       0.56,
+       0.57,
+       0.58
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0002
+     }
+    ]
+   }
+  },
+  "steel_stamped": {
+   "doc": "cold-rolled pressed sheet steel, lightly oiled (magazine bodies, brackets, AK-style receivers)",
+   "tags": [
+    "metal",
+    "steel",
+    "sheet"
+   ],
+   "match": [
+    "stamped",
+    "sheet_?(steel|metal)",
+    "^mag(azine)?$"
+   ],
+   "params": {
+    "base": [
+     0.42,
+     0.43,
+     0.45
+    ],
+    "metallic": 1,
+    "roughness": 0.38,
+    "procs": [
+     {
+      "type": "stamped_steel",
+      "color": [
+       0.42,
+       0.43,
+       0.45
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "scratches",
+      "density": 0.25,
+      "reveal": 0,
+      "roughness": 0.5
+     },
+     {
+      "type": "grime",
+      "amount": 0.3
+     }
+    ]
+   }
+  },
+  "steel_rusty": {
+   "doc": "neglected steel: heavy patchy rust over dark worn metal",
+   "tags": [
+    "metal",
+    "steel",
+    "rust",
+    "worn"
+   ],
+   "match": [
+    "rust(y|ed)?(_|$)",
+    "corroded"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.3,
+     0.31
+    ],
+    "metallic": 1,
+    "roughness": 0.45,
+    "procs": [
+     {
+      "type": "stamped_steel",
+      "color": [
+       0.2,
+       0.2,
+       0.21
+      ],
+      "roughness": 0.5,
+      "scale": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "rust",
+      "amount": 0.6
+     },
+     {
+      "type": "grime",
+      "amount": 0.5,
+      "oily": 0.1
+     },
+     {
+      "type": "dust",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "cast_iron": {
+   "doc": "dark grey sand-cast iron with a rough pebbly skin",
+   "tags": [
+    "metal",
+    "iron",
+    "cast"
+   ],
+   "match": [
+    "cast_?iron",
+    "(^|_)iron(_|$)"
+   ],
+   "params": {
+    "base": [
+     0.17,
+     0.17,
+     0.18
+    ],
+    "metallic": 1,
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "cast_metal",
+      "color": [
+       0.17,
+       0.17,
+       0.18
+      ],
+      "roughness": 0.6,
+      "size": 0.0012,
+      "depth": 0.7
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.001
+     },
+     {
+      "type": "rust",
+      "amount": 0.12,
+      "edge_bias": 0.2
+     },
+     {
+      "type": "grime",
+      "amount": 0.3,
+      "oily": 0.2
+     }
+    ]
+   }
+  },
+  "steel_galvanized": {
+   "doc": "hot-dip galvanized steel with zinc spangle",
+   "tags": [
+    "metal",
+    "steel",
+    "zinc",
+    "coating"
+   ],
+   "match": [
+    "galvan",
+    "zinc_?(coat|dip)"
+   ],
+   "params": {
+    "base": [
+     0.66,
+     0.69,
+     0.72
+    ],
+    "metallic": 1,
+    "roughness": 0.3,
+    "procs": [
+     {
+      "type": "galvanized"
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     }
+    ]
+   }
+  },
+  "steel_case_hardened": {
+   "doc": "colour case-hardened steel: mottled straw, blue and grey temper colours",
+   "tags": [
+    "metal",
+    "steel",
+    "heat"
+   ],
+   "match": [
+    "case_?harden"
+   ],
+   "params": {
+    "base": [
+     0.45,
+     0.45,
+     0.48
+    ],
+    "metallic": 1,
+    "roughness": 0.2,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.48,
+       0.48,
+       0.5
+      ],
+      "roughness": 0.16
+     },
+     {
+      "type": "heat_tint",
+      "axis": [
+       0,
+       0,
+       0
+      ],
+      "length": 0.012,
+      "wobble": 3.0,
+      "peak": 0.9,
+      "amount": 0.8
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     }
+    ]
+   }
+  },
+  "screw_black_oxide": {
+   "doc": "black-oxide steel screws, pins and bolts with bright worn slot edges",
+   "tags": [
+    "metal",
+    "steel",
+    "fastener",
+    "dark"
+   ],
+   "match": [
+    "screw.*black",
+    "black.*screw",
+    "bolt.*black",
+    "^screws?$",
+    "^pins?$",
+    "fastener"
+   ],
+   "params": {
+    "base": [
+     0.025,
+     0.026,
+     0.03
+    ],
+    "metallic": 1,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "blued_steel",
+      "color": [
+       0.02,
+       0.021,
+       0.025
+      ],
+      "polish": 0.35,
+      "sheen": 0.25,
+      "polish_lines": 0
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0002
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.4,
+      "radius": 0.0005,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.5,
+      "radius": 0.0012
+     }
+    ]
+   }
+  },
+  "screw_zinc": {
+   "doc": "bright zinc-plated steel fasteners",
+   "tags": [
+    "metal",
+    "steel",
+    "fastener",
+    "zinc"
+   ],
+   "match": [
+    "screw.*zinc",
+    "zinc.*(screw|plat)",
+    "(^|_)zinc(_|$)"
+   ],
+   "params": {
+    "base": [
+     0.72,
+     0.75,
+     0.8
+    ],
+    "metallic": 1,
+    "roughness": 0.22,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.72,
+       0.75,
+       0.8
+      ],
+      "roughness": 0.2,
+      "haze": 0.7,
+      "scratches": 0.2
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0002
+     },
+     {
+      "type": "grime",
+      "amount": 0.3,
+      "radius": 0.001
+     }
+    ]
+   }
+  },
+  "screw_stainless": {
+   "doc": "stainless steel fasteners with a turned finish",
+   "tags": [
+    "metal",
+    "steel",
+    "fastener",
+    "stainless"
+   ],
+   "match": [
+    "screw.*(stainless|steel|silver)",
+    "(stainless|steel).*screw",
+    "bolt_?(head|steel)",
+    "^bolts?$",
+    "(^|_)rivets?(_|$)"
+   ],
+   "params": {
+    "base": [
+     0.6,
+     0.6,
+     0.61
+    ],
+    "metallic": 1,
+    "roughness": 0.25,
+    "procs": [
+     {
+      "type": "machined",
+      "color": [
+       0.6,
+       0.6,
+       0.61
+      ],
+      "pitch": 8e-05,
+      "depth": 0.25,
+      "roughness": 0.24
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0002
+     },
+     {
+      "type": "grime",
+      "amount": 0.3,
+      "radius": 0.001
+     }
+    ]
+   }
+  },
+  "spring_steel": {
+   "doc": "dark oil-tempered spring steel wire and leaf springs",
+   "tags": [
+    "metal",
+    "steel",
+    "spring"
+   ],
+   "match": [
+    "(^|_)springs?(_|$)"
+   ],
+   "params": {
+    "base": [
+     0.12,
+     0.125,
+     0.14
+    ],
+    "metallic": 1,
+    "roughness": 0.3,
+    "procs": [
+     {
+      "type": "blued_steel",
+      "color": [
+       0.1,
+       0.105,
+       0.125
+      ],
+      "polish": 0.5,
+      "sheen": 0.3,
+      "plum": 0.3
+     },
+     {
+      "type": "oil_film",
+      "amount": 0.3,
+      "iridescence": 0.15
+     }
+    ]
+   }
+  },
+  "chrome_satin": {
+   "doc": "satin (silver) chrome plate over brass or aluminium: bright fine-brushed, as on classic camera top plates and lens rings",
+   "tags": [
+    "metal",
+    "chrome",
+    "satin",
+    "camera"
+   ],
+   "match": [
+    "(satin|silver|matte|brush).*chrome",
+    "chrome.*(satin|silver|matte|brush)",
+    "alumin(i)?um.*(satin|silver|matte|brush).*chrome"
+   ],
+   "params": {
+    "base": [
+     0.72,
+     0.73,
+     0.74
+    ],
+    "metallic": 1,
+    "roughness": 0.3,
+    "procs": [
+     {
+      "type": "brushed_metal",
+      "color": [
+       0.72,
+       0.73,
+       0.74
+      ],
+      "roughness": 0.3,
+      "anisotropy": 0.35,
+      "streak_var": 0.2,
+      "streak_width": 6e-05
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "chrome_worn": {
+   "doc": "chrome plate with pitting, scratches and brassing at the edges",
+   "tags": [
+    "metal",
+    "chrome",
+    "worn"
+   ],
+   "match": [
+    "chrome.*(worn|old|pitted)",
+    "(worn|old|pitted).*chrome"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.56,
+     0.57
+    ],
+    "metallic": 1,
+    "roughness": 0.06,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.55,
+       0.56,
+       0.57
+      ],
+      "roughness": 0.05,
+      "haze": 0.6,
+      "scratches": 0.7
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.25,
+      "radius": 0.0008,
+      "roughness": 0.3,
+      "color": [
+       0.89,
+       0.68,
+       0.3
+      ]
+     },
+     {
+      "type": "rust",
+      "amount": 0.22,
+      "size": 0.003,
+      "stain": 0.2,
+      "edge_bias": 0.2
+     },
+     {
+      "type": "grime",
+      "amount": 0.4
+     }
+    ]
+   }
+  },
+  "chrome": {
+   "doc": "bright mirror chrome plate (hard-chrome bolts, mounts, trim)",
+   "tags": [
+    "metal",
+    "chrome",
+    "polished"
+   ],
+   "match": [
+    "chrome"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.56,
+     0.57
+    ],
+    "metallic": 1,
+    "roughness": 0.04,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.55,
+       0.56,
+       0.57
+      ],
+      "roughness": 0.04
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "nickel_satin": {
+   "doc": "satin electroless nickel: warm grey, soft sheen",
+   "tags": [
+    "metal",
+    "nickel",
+    "satin"
+   ],
+   "match": [
+    "nickel.*(satin|matte|brush)",
+    "(satin|matte).*nickel",
+    "electroless"
+   ],
+   "params": {
+    "base": [
+     0.62,
+     0.58,
+     0.51
+    ],
+    "metallic": 1,
+    "roughness": 0.32,
+    "procs": [
+     {
+      "type": "sandblasted",
+      "color": [
+       0.62,
+       0.58,
+       0.51
+      ],
+      "metallic": 1,
+      "roughness": 0.32,
+      "depth": 0.25
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "nickel_polished": {
+   "doc": "bright polished nickel plate with its warm yellowish tone",
+   "tags": [
+    "metal",
+    "nickel",
+    "polished"
+   ],
+   "match": [
+    "nickel"
+   ],
+   "params": {
+    "base": [
+     0.66,
+     0.61,
+     0.53
+    ],
+    "metallic": 1,
+    "roughness": 0.05,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.66,
+       0.61,
+       0.53
+      ],
+      "roughness": 0.05
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "anodized_black_worn": {
+   "doc": "worn black anodized aluminium: silver aluminium showing on edges, scuffs and scratches",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "worn",
+    "black"
+   ],
+   "match": [
+    "anodi[sz]ed.*(worn|used)",
+    "(worn|used).*anodi[sz]ed"
+   ],
+   "params": {
+    "base": [
+     0.05,
+     0.05,
+     0.055
+    ],
+    "metallic": 0.9,
+    "roughness": 0.42,
+    "procs": [
+     {
+      "type": "anodized",
+      "fade": 0.12,
+      "color": [
+       0.05,
+       0.05,
+       0.055
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.45,
+      "radius": 0.0008,
+      "roughness": 0.3,
+      "scuff": 0.2,
+      "color": [
+       0.75,
+       0.76,
+       0.78
+      ]
+     },
+     {
+      "type": "scratches",
+      "density": 0.3,
+      "color": [
+       0.7,
+       0.71,
+       0.73
+      ],
+      "reveal": 0.5
+     },
+     {
+      "type": "grime",
+      "amount": 0.4
+     }
+    ]
+   }
+  },
+  "anodized_black_matte": {
+   "doc": "matte bead-blasted black hard-anodized aluminium (mil-spec type III receivers, optics)",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "matte",
+    "black"
+   ],
+   "match": [
+    "anodi[sz]ed.*black.*matte",
+    "matte.*anodi[sz]ed",
+    "anodi[sz]ed.*matte",
+    "hard_?coat",
+    "hard_?anodi"
+   ],
+   "params": {
+    "base": [
+     0.055,
+     0.055,
+     0.06
+    ],
+    "metallic": 0.85,
+    "roughness": 0.55,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.055,
+       0.055,
+       0.06
+      ],
+      "roughness": 0.55,
+      "metallic": 0.85,
+      "blast": 0.7,
+      "lines": 0.12
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.12,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.7,
+       0.71,
+       0.73
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.3
+     }
+    ]
+   }
+  },
+  "anodized_grey": {
+   "doc": "dark charcoal-grey anodized aluminium, satin (grey-black receivers, magazines, lens barrels)",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "grey"
+   ],
+   "match": [
+    "anodi[sz]ed.*(grey|gray)",
+    "(grey|gray).*anodi[sz]ed",
+    "alumin.*(grey|gray)",
+    "(grey|gray).*alumin",
+    "anodi[sz]ed.*(grey|gray).*black",
+    "anodi[sz]ed.*black.*(grey|gray)",
+    "alumin(i)?um.*(grey|gray)"
+   ],
+   "params": {
+    "base": [
+     0.06,
+     0.062,
+     0.066
+    ],
+    "metallic": 0.9,
+    "roughness": 0.45,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.06,
+       0.062,
+       0.066
+      ],
+      "roughness": 0.45,
+      "blast": 0.45,
+      "lines": 0.2
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.15,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.72,
+       0.73,
+       0.75
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.3
+     }
+    ]
+   }
+  },
+  "anodized_silver": {
+   "doc": "clear (natural) anodized aluminium: pale satin silver",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "silver"
+   ],
+   "match": [
+    "anodi[sz]ed.*(silver|clear|natural)",
+    "(silver|clear|natural).*anodi[sz]ed"
+   ],
+   "params": {
+    "base": [
+     0.75,
+     0.76,
+     0.77
+    ],
+    "metallic": 1,
+    "roughness": 0.38,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.75,
+       0.76,
+       0.77
+      ],
+      "metallic": 1,
+      "roughness": 0.38
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "anodized_black": {
+   "doc": "black dyed anodized aluminium, satin with faint machining lines",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "black"
+   ],
+   "match": [
+    "anodi[sz]ed.*black",
+    "black.*anodi[sz]ed",
+    "anodi[sz]"
+   ],
+   "params": {
+    "base": [
+     0.05,
+     0.05,
+     0.055
+    ],
+    "metallic": 0.9,
+    "roughness": 0.36,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.05,
+       0.05,
+       0.055
+      ],
+      "roughness": 0.36
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.75,
+       0.76,
+       0.78
+      ]
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "anodized_red": {
+   "doc": "red dyed anodized aluminium, satin with faint machining lines",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "red"
+   ],
+   "match": [
+    "anodi[sz]ed.*red",
+    "red.*anodi[sz]ed"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.02,
+     0.02
+    ],
+    "metallic": 0.9,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.5,
+       0.02,
+       0.02
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.75,
+       0.76,
+       0.78
+      ]
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "anodized_blue": {
+   "doc": "blue dyed anodized aluminium, satin with faint machining lines",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "blue"
+   ],
+   "match": [
+    "anodi[sz]ed.*blue",
+    "blue.*anodi[sz]ed"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.08,
+     0.45
+    ],
+    "metallic": 0.9,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.02,
+       0.08,
+       0.45
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.75,
+       0.76,
+       0.78
+      ]
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "anodized_gold": {
+   "doc": "gold / champagne dyed anodized aluminium, satin with faint machining lines",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "gold"
+   ],
+   "match": [
+    "anodi[sz]ed.*gold",
+    "gold.*anodi[sz]ed"
+   ],
+   "params": {
+    "base": [
+     0.75,
+     0.5,
+     0.12
+    ],
+    "metallic": 0.9,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.75,
+       0.5,
+       0.12
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.75,
+       0.76,
+       0.78
+      ]
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "anodized_green": {
+   "doc": "olive green dyed anodized aluminium, satin with faint machining lines",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "green"
+   ],
+   "match": [
+    "anodi[sz]ed.*green",
+    "green.*anodi[sz]ed"
+   ],
+   "params": {
+    "base": [
+     0.07,
+     0.13,
+     0.05
+    ],
+    "metallic": 0.9,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.07,
+       0.13,
+       0.05
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.75,
+       0.76,
+       0.78
+      ]
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "anodized_bronze": {
+   "doc": "bronze dyed anodized aluminium, satin with faint machining lines",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "bronze"
+   ],
+   "match": [
+    "anodi[sz]ed.*bronze",
+    "bronze.*anodi[sz]ed"
+   ],
+   "params": {
+    "base": [
+     0.2,
+     0.13,
+     0.07
+    ],
+    "metallic": 0.9,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.2,
+       0.13,
+       0.07
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.75,
+       0.76,
+       0.78
+      ]
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "aluminum_machined": {
+   "doc": "bare machined aluminium with fine tool marks",
+   "tags": [
+    "metal",
+    "aluminium",
+    "machined"
+   ],
+   "match": [
+    "alumin.*(machin|bare|raw|turned|milled)",
+    "(machin|bare|raw).*alumin"
+   ],
+   "params": {
+    "base": [
+     0.91,
+     0.92,
+     0.92
+    ],
+    "metallic": 1,
+    "roughness": 0.28,
+    "procs": [
+     {
+      "type": "machined",
+      "color": [
+       0.91,
+       0.92,
+       0.92
+      ],
+      "pitch": 0.00015
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0002
+     }
+    ]
+   }
+  },
+  "aluminum_cast": {
+   "doc": "as-cast aluminium: pale grey pebbly skin",
+   "tags": [
+    "metal",
+    "aluminium",
+    "cast"
+   ],
+   "match": [
+    "alumin.*cast",
+    "cast.*alumin",
+    "die_?cast"
+   ],
+   "params": {
+    "base": [
+     0.72,
+     0.73,
+     0.74
+    ],
+    "metallic": 1,
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "cast_metal",
+      "color": [
+       0.72,
+       0.73,
+       0.74
+      ],
+      "size": 0.0005,
+      "pits": 0.15
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "grime",
+      "amount": 0.3,
+      "oily": 0.1
+     }
+    ]
+   }
+  },
+  "aluminum_brushed": {
+   "doc": "brushed aluminium with a linear satin grain",
+   "tags": [
+    "metal",
+    "aluminium",
+    "brushed"
+   ],
+   "match": [
+    "alumin.*(brush|satin)",
+    "(brush|satin).*alumin"
+   ],
+   "params": {
+    "base": [
+     0.91,
+     0.92,
+     0.92
+    ],
+    "metallic": 1,
+    "roughness": 0.3,
+    "procs": [
+     {
+      "type": "brushed_metal",
+      "color": [
+       0.88,
+       0.89,
+       0.9
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "aluminum_polished": {
+   "doc": "polished aluminium",
+   "tags": [
+    "metal",
+    "aluminium",
+    "polished"
+   ],
+   "match": [
+    "alumin.*polish",
+    "polish.*alumin"
+   ],
+   "params": {
+    "base": [
+     0.91,
+     0.92,
+     0.92
+    ],
+    "metallic": 1,
+    "roughness": 0.06,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.91,
+       0.92,
+       0.92
+      ],
+      "roughness": 0.06,
+      "haze": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "aluminum_bead_blasted": {
+   "doc": "bead-blasted bare aluminium: soft pale matte",
+   "tags": [
+    "metal",
+    "aluminium",
+    "matte"
+   ],
+   "match": [
+    "alumin.*(blast|matte)",
+    "alumin(i)?um",
+    "aluminium",
+    "aluminum"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.81,
+     0.82
+    ],
+    "metallic": 1,
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "sandblasted",
+      "color": [
+       0.8,
+       0.81,
+       0.82
+      ],
+      "metallic": 1,
+      "roughness": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     }
+    ]
+   }
+  },
+  "brass_black_paint": {
+   "doc": "black-enamelled brass with brassing: paint worn through to bright brass on edges and corners (vintage cameras, binoculars, instruments)",
+   "tags": [
+    "metal",
+    "brass",
+    "paint",
+    "worn",
+    "camera",
+    "black"
+   ],
+   "match": [
+    "brass.*black",
+    "black.*(paint|lacquer|enamel).*brass",
+    "brassing",
+    "black_?lacquer"
+   ],
+   "params": {
+    "base": [
+     0.012,
+     0.012,
+     0.013
+    ],
+    "metallic": 0,
+    "roughness": 0.22,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.012,
+       0.012,
+       0.013
+      ],
+      "roughness": 0.2,
+      "orange_peel": 0.2,
+      "grain": 0
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.4,
+      "radius": 0.001,
+      "roughness": 0.25,
+      "contrast": 0.4,
+      "burnish": 0.3,
+      "scuff": 0.15,
+      "color": [
+       0.85,
+       0.64,
+       0.28
+      ]
+     },
+     {
+      "type": "scratches",
+      "density": 0.2,
+      "color": [
+       0.8,
+       0.6,
+       0.27
+      ],
+      "reveal": 0.5
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.3
+     }
+    ]
+   }
+  },
+  "brass_aged": {
+   "doc": "old tarnished brass: brown patina with touches of verdigris in the recesses, rubbed bright on high spots",
+   "tags": [
+    "metal",
+    "brass",
+    "aged",
+    "patina"
+   ],
+   "match": [
+    "brass.*(aged|old|antique|tarnish|patina)",
+    "(aged|old|antique|tarnish).*brass"
+   ],
+   "params": {
+    "base": [
+     0.75,
+     0.55,
+     0.24
+    ],
+    "metallic": 1,
+    "roughness": 0.3,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.8,
+       0.6,
+       0.26
+      ],
+      "roughness": 0.2,
+      "haze": 0.6
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "patina",
+      "amount": 0.55,
+      "coverage": 0.3,
+      "tarnish": 0.85
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.3,
+      "radius": 0.0012,
+      "roughness": 0.2,
+      "contrast": 0.2,
+      "color": [
+       0.9,
+       0.7,
+       0.33
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.4,
+      "oily": 0.2
+     }
+    ]
+   }
+  },
+  "brass_brushed": {
+   "doc": "brushed satin brass",
+   "tags": [
+    "metal",
+    "brass",
+    "brushed"
+   ],
+   "match": [
+    "brass.*(brush|satin)",
+    "(brush|satin).*brass"
+   ],
+   "params": {
+    "base": [
+     0.89,
+     0.68,
+     0.3
+    ],
+    "metallic": 1,
+    "roughness": 0.3,
+    "procs": [
+     {
+      "type": "brushed_metal",
+      "color": [
+       0.89,
+       0.68,
+       0.3
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "brass_cartridge": {
+   "doc": "drawn cartridge brass: bright, fine drawing lines, light handling marks",
+   "tags": [
+    "metal",
+    "brass",
+    "ammunition"
+   ],
+   "match": [
+    "cartridge",
+    "(cartridge|shell)_?casing",
+    "shell_?case",
+    "brass_?case"
+   ],
+   "params": {
+    "base": [
+     0.87,
+     0.67,
+     0.32
+    ],
+    "metallic": 1,
+    "roughness": 0.2,
+    "procs": [
+     {
+      "type": "machined",
+      "color": [
+       0.87,
+       0.67,
+       0.32
+      ],
+      "mode": 1,
+      "pitch": 5e-05,
+      "depth": 0.2,
+      "roughness": 0.18,
+      "axis": [
+       0,
+       1,
+       0
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0002
+     },
+     {
+      "type": "patina",
+      "amount": 0.2,
+      "coverage": 0.0,
+      "tarnish": 0.5
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.35
+     }
+    ]
+   }
+  },
+  "brass_polished": {
+   "doc": "polished yellow brass",
+   "tags": [
+    "metal",
+    "brass",
+    "polished"
+   ],
+   "match": [
+    "brass"
+   ],
+   "params": {
+    "base": [
+     0.89,
+     0.68,
+     0.3
+    ],
+    "metallic": 1,
+    "roughness": 0.06,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.89,
+       0.68,
+       0.3
+      ],
+      "roughness": 0.06
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "bronze_aged": {
+   "doc": "weathered bronze: dark brown tarnish with green verdigris in the hollows (statues, hardware)",
+   "tags": [
+    "metal",
+    "bronze",
+    "aged",
+    "patina"
+   ],
+   "match": [
+    "bronze.*(aged|old|antique|patina|weather)",
+    "(aged|old|antique|weather).*bronze",
+    "verdigris"
+   ],
+   "params": {
+    "base": [
+     0.45,
+     0.3,
+     0.17
+    ],
+    "metallic": 1,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "cast_metal",
+      "color": [
+       0.6,
+       0.4,
+       0.2
+      ],
+      "roughness": 0.35,
+      "depth": 0.25,
+      "pits": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "patina",
+      "amount": 0.75,
+      "coverage": 0.4,
+      "tarnish": 1.0,
+      "tarnish_color": [
+       0.14,
+       0.085,
+       0.045
+      ]
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.25,
+      "radius": 0.0015,
+      "roughness": 0.25,
+      "contrast": 0.2,
+      "color": [
+       0.75,
+       0.5,
+       0.25
+      ]
+     }
+    ]
+   }
+  },
+  "bronze_polished": {
+   "doc": "polished bronze, warm red-gold",
+   "tags": [
+    "metal",
+    "bronze",
+    "polished"
+   ],
+   "match": [
+    "(^|_)bronze(_|$)"
+   ],
+   "params": {
+    "base": [
+     0.7,
+     0.45,
+     0.24
+    ],
+    "metallic": 1,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.7,
+       0.45,
+       0.24
+      ],
+      "roughness": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "copper_aged": {
+   "doc": "oxidised copper: dull brown-red with blue-green verdigris patches",
+   "tags": [
+    "metal",
+    "copper",
+    "aged",
+    "patina"
+   ],
+   "match": [
+    "copper.*(aged|old|oxidi|patina|weather)",
+    "(aged|old|oxidi[sz]ed|weathered).*copper"
+   ],
+   "params": {
+    "base": [
+     0.6,
+     0.33,
+     0.22
+    ],
+    "metallic": 1,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.8,
+       0.45,
+       0.3
+      ],
+      "roughness": 0.25,
+      "haze": 0.7
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "patina",
+      "amount": 0.7,
+      "coverage": 0.5,
+      "color": [
+       0.22,
+       0.55,
+       0.48
+      ],
+      "tarnish_color": [
+       0.22,
+       0.09,
+       0.05
+      ]
+     }
+    ]
+   }
+  },
+  "copper_polished": {
+   "doc": "bright polished copper",
+   "tags": [
+    "metal",
+    "copper",
+    "polished"
+   ],
+   "match": [
+    "(^|_)copper(_|$)"
+   ],
+   "params": {
+    "base": [
+     0.95,
+     0.58,
+     0.42
+    ],
+    "metallic": 1,
+    "roughness": 0.06,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.95,
+       0.58,
+       0.42
+      ],
+      "roughness": 0.06
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "gold_satin": {
+   "doc": "satin brushed gold",
+   "tags": [
+    "metal",
+    "gold",
+    "brushed"
+   ],
+   "match": [
+    "gold.*(satin|brush|matte)",
+    "(satin|brush|matte).*gold"
+   ],
+   "params": {
+    "base": [
+     1.0,
+     0.74,
+     0.32
+    ],
+    "metallic": 1,
+    "roughness": 0.28,
+    "procs": [
+     {
+      "type": "brushed_metal",
+      "color": [
+       1.0,
+       0.74,
+       0.32
+      ],
+      "roughness": 0.28,
+      "anisotropy": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     }
+    ]
+   }
+  },
+  "gold_polished": {
+   "doc": "polished yellow gold / gold plate",
+   "tags": [
+    "metal",
+    "gold",
+    "polished"
+   ],
+   "match": [
+    "(^|_)gold(_|$)"
+   ],
+   "params": {
+    "base": [
+     1.0,
+     0.74,
+     0.32
+    ],
+    "metallic": 1,
+    "roughness": 0.05,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       1.0,
+       0.74,
+       0.32
+      ],
+      "roughness": 0.05,
+      "scratches": 0.25
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "silver_tarnished": {
+   "doc": "tarnished sterling silver: yellow-grey film, black sulphide in the recesses, bright high spots",
+   "tags": [
+    "metal",
+    "silver",
+    "aged",
+    "patina"
+   ],
+   "match": [
+    "silver.*(tarnish|aged|old|antique)",
+    "(tarnish|aged|old|antique).*silver"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.78,
+     0.72
+    ],
+    "metallic": 1,
+    "roughness": 0.2,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.96,
+       0.95,
+       0.92
+      ],
+      "roughness": 0.12,
+      "haze": 0.6
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "patina",
+      "amount": 0.6,
+      "color": [
+       0.04,
+       0.037,
+       0.04
+      ],
+      "tarnish_color": [
+       0.16,
+       0.13,
+       0.08
+      ],
+      "coverage": 0.1,
+      "roughness": 0.6
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.3,
+      "radius": 0.0012,
+      "roughness": 0.12,
+      "contrast": 0.2,
+      "color": [
+       0.96,
+       0.95,
+       0.92
+      ]
+     }
+    ]
+   }
+  },
+  "silver_polished": {
+   "doc": "polished silver: the whitest, brightest metal",
+   "tags": [
+    "metal",
+    "silver",
+    "polished"
+   ],
+   "match": [
+    "(^|_)silver(_|$)"
+   ],
+   "params": {
+    "base": [
+     0.96,
+     0.95,
+     0.92
+    ],
+    "metallic": 1,
+    "roughness": 0.04,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.96,
+       0.95,
+       0.92
+      ],
+      "roughness": 0.04
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "titanium_heat_tinted": {
+   "doc": "titanium with heat-anodised straw-purple-blue colour bands (exhausts, burnt titanium hardware)",
+   "tags": [
+    "metal",
+    "titanium",
+    "heat"
+   ],
+   "match": [
+    "titanium.*(heat|burn|blue|anodi)",
+    "(heat|burnt).*titanium"
+   ],
+   "params": {
+    "base": [
+     0.54,
+     0.5,
+     0.45
+    ],
+    "metallic": 1,
+    "roughness": 0.3,
+    "procs": [
+     {
+      "type": "brushed_metal",
+      "color": [
+       0.54,
+       0.5,
+       0.45
+      ],
+      "roughness": 0.3,
+      "anisotropy": 0.4
+     },
+     {
+      "type": "heat_tint",
+      "length": 0.08,
+      "wobble": 0.6
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     }
+    ]
+   }
+  },
+  "titanium_polished": {
+   "doc": "polished titanium, darker and warmer than steel",
+   "tags": [
+    "metal",
+    "titanium",
+    "polished"
+   ],
+   "match": [
+    "titanium.*polish",
+    "polish.*titanium"
+   ],
+   "params": {
+    "base": [
+     0.54,
+     0.5,
+     0.45
+    ],
+    "metallic": 1,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.54,
+       0.5,
+       0.45
+      ],
+      "roughness": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "titanium_bead_blasted": {
+   "doc": "bead-blasted titanium: warm grey matte",
+   "tags": [
+    "metal",
+    "titanium",
+    "matte"
+   ],
+   "match": [
+    "titanium",
+    "^ti_"
+   ],
+   "params": {
+    "base": [
+     0.46,
+     0.43,
+     0.4
+    ],
+    "metallic": 1,
+    "roughness": 0.48,
+    "procs": [
+     {
+      "type": "sandblasted",
+      "color": [
+       0.46,
+       0.43,
+       0.4
+      ],
+      "metallic": 1,
+      "roughness": 0.48
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "car_paint_red_metallic": {
+   "doc": "automotive paint, deep metallic red: base coat with metallic flakes under clear lacquer with light orange peel",
+   "tags": [
+    "paint",
+    "car",
+    "gloss",
+    "clearcoat",
+    "red"
+   ],
+   "match": [
+    "car_?paint.*red",
+    "red.*car_?paint",
+    "body_?paint.*red",
+    "car_?paint",
+    "body_?paint",
+    "carpaint"
+   ],
+   "params": {
+    "base": [
+     0.45,
+     0.015,
+     0.015
+    ],
+    "metallic": 0.425,
+    "roughness": 0.35,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.03,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.45,
+       0.015,
+       0.015
+      ],
+      "flakes": 0.5,
+      "clearcoat": 1,
+      "roughness": 0.4,
+      "orange_peel": 0.25,
+      "grain": 0,
+      "variation": 0.03
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.1,
+      "smear": 0.15
+     }
+    ]
+   }
+  },
+  "car_paint_blue_metallic": {
+   "doc": "automotive paint, metallic blue: base coat with metallic flakes under clear lacquer with light orange peel",
+   "tags": [
+    "paint",
+    "car",
+    "gloss",
+    "clearcoat",
+    "blue"
+   ],
+   "match": [
+    "car_?paint.*blue",
+    "blue.*car_?paint",
+    "body_?paint.*blue"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.08,
+     0.35
+    ],
+    "metallic": 0.4675,
+    "roughness": 0.35,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.03,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.02,
+       0.08,
+       0.35
+      ],
+      "flakes": 0.55,
+      "clearcoat": 1,
+      "roughness": 0.4,
+      "orange_peel": 0.25,
+      "grain": 0,
+      "variation": 0.03
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.1,
+      "smear": 0.15
+     }
+    ]
+   }
+  },
+  "car_paint_silver": {
+   "doc": "automotive paint, silver metallic: base coat with metallic flakes under clear lacquer with light orange peel",
+   "tags": [
+    "paint",
+    "car",
+    "gloss",
+    "clearcoat",
+    "silver"
+   ],
+   "match": [
+    "car_?paint.*silver",
+    "silver.*car_?paint",
+    "body_?paint.*silver"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.56,
+     0.58
+    ],
+    "metallic": 0.765,
+    "roughness": 0.35,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.03,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.55,
+       0.56,
+       0.58
+      ],
+      "flakes": 0.9,
+      "clearcoat": 1,
+      "roughness": 0.4,
+      "orange_peel": 0.25,
+      "grain": 0,
+      "variation": 0.03
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.1,
+      "smear": 0.15
+     }
+    ]
+   }
+  },
+  "car_paint_black": {
+   "doc": "automotive paint, solid gloss black: base coat under clear lacquer with light orange peel",
+   "tags": [
+    "paint",
+    "car",
+    "gloss",
+    "clearcoat",
+    "black"
+   ],
+   "match": [
+    "car_?paint.*black",
+    "black.*car_?paint",
+    "body_?paint.*black"
+   ],
+   "params": {
+    "base": [
+     0.008,
+     0.008,
+     0.009
+    ],
+    "metallic": 0.0,
+    "roughness": 0.3,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.03,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.008,
+       0.008,
+       0.009
+      ],
+      "flakes": 0.0,
+      "clearcoat": 1,
+      "roughness": 0.3,
+      "orange_peel": 0.25,
+      "grain": 0,
+      "variation": 0.03
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.1,
+      "smear": 0.15
+     }
+    ]
+   }
+  },
+  "car_paint_white": {
+   "doc": "automotive paint, solid gloss white: base coat under clear lacquer with light orange peel",
+   "tags": [
+    "paint",
+    "car",
+    "gloss",
+    "clearcoat",
+    "white"
+   ],
+   "match": [
+    "car_?paint.*white",
+    "white.*car_?paint",
+    "body_?paint.*white"
+   ],
+   "params": {
+    "base": [
+     0.82,
+     0.82,
+     0.8
+    ],
+    "metallic": 0.0,
+    "roughness": 0.3,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.03,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.82,
+       0.82,
+       0.8
+      ],
+      "flakes": 0.0,
+      "clearcoat": 1,
+      "roughness": 0.3,
+      "orange_peel": 0.25,
+      "grain": 0,
+      "variation": 0.03
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.1,
+      "smear": 0.15
+     }
+    ]
+   }
+  },
+  "car_paint_gunmetal": {
+   "doc": "automotive paint, gunmetal grey metallic: base coat with metallic flakes under clear lacquer with light orange peel",
+   "tags": [
+    "paint",
+    "car",
+    "gloss",
+    "clearcoat",
+    "gunmetal"
+   ],
+   "match": [
+    "car_?paint.*gunmetal",
+    "gunmetal.*car_?paint",
+    "body_?paint.*gunmetal"
+   ],
+   "params": {
+    "base": [
+     0.1,
+     0.105,
+     0.115
+    ],
+    "metallic": 0.595,
+    "roughness": 0.35,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.03,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.1,
+       0.105,
+       0.115
+      ],
+      "flakes": 0.7,
+      "clearcoat": 1,
+      "roughness": 0.4,
+      "orange_peel": 0.25,
+      "grain": 0,
+      "variation": 0.03
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.1,
+      "smear": 0.15
+     }
+    ]
+   }
+  },
+  "car_paint_british_green": {
+   "doc": "automotive paint, dark racing green: base coat with metallic flakes under clear lacquer with light orange peel",
+   "tags": [
+    "paint",
+    "car",
+    "gloss",
+    "clearcoat",
+    "british"
+   ],
+   "match": [
+    "car_?paint.*british",
+    "british.*car_?paint",
+    "body_?paint.*british"
+   ],
+   "params": {
+    "base": [
+     0.01,
+     0.07,
+     0.035
+    ],
+    "metallic": 0.255,
+    "roughness": 0.35,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.03,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.01,
+       0.07,
+       0.035
+      ],
+      "flakes": 0.3,
+      "clearcoat": 1,
+      "roughness": 0.4,
+      "orange_peel": 0.25,
+      "grain": 0,
+      "variation": 0.03
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.1,
+      "smear": 0.15
+     }
+    ]
+   }
+  },
+  "cerakote_black": {
+   "doc": "thin matte ceramic firearm coating (Cerakote-type), black, with light edge wear to the metal",
+   "tags": [
+    "coating",
+    "paint",
+    "matte",
+    "firearm",
+    "black"
+   ],
+   "match": [
+    "cerakote.*black",
+    "cerakote",
+    "ceramic_?coat",
+    "dura_?coat"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.021
+    ],
+    "metallic": 0,
+    "roughness": 0.52,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.02,
+       0.02,
+       0.021
+      ],
+      "roughness": 0.52,
+      "orange_peel": 0.08,
+      "grain": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.2,
+      "radius": 0.0008,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "cerakote_fde": {
+   "doc": "thin matte ceramic firearm coating (Cerakote-type), fde, with light edge wear to the metal",
+   "tags": [
+    "coating",
+    "paint",
+    "matte",
+    "firearm",
+    "fde"
+   ],
+   "match": [
+    "cerakote.*fde"
+   ],
+   "params": {
+    "base": [
+     0.36,
+     0.28,
+     0.17
+    ],
+    "metallic": 0,
+    "roughness": 0.52,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.36,
+       0.28,
+       0.17
+      ],
+      "roughness": 0.52,
+      "orange_peel": 0.08,
+      "grain": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.2,
+      "radius": 0.0008,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "cerakote_od_green": {
+   "doc": "thin matte ceramic firearm coating (Cerakote-type), od green, with light edge wear to the metal",
+   "tags": [
+    "coating",
+    "paint",
+    "matte",
+    "firearm",
+    "od_green"
+   ],
+   "match": [
+    "cerakote.*green"
+   ],
+   "params": {
+    "base": [
+     0.1,
+     0.115,
+     0.065
+    ],
+    "metallic": 0,
+    "roughness": 0.52,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.1,
+       0.115,
+       0.065
+      ],
+      "roughness": 0.52,
+      "orange_peel": 0.08,
+      "grain": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.2,
+      "radius": 0.0008,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "cerakote_grey": {
+   "doc": "thin matte ceramic firearm coating (Cerakote-type), grey, with light edge wear to the metal",
+   "tags": [
+    "coating",
+    "paint",
+    "matte",
+    "firearm",
+    "grey"
+   ],
+   "match": [
+    "cerakote.*grey"
+   ],
+   "params": {
+    "base": [
+     0.2,
+     0.21,
+     0.22
+    ],
+    "metallic": 0,
+    "roughness": 0.52,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.2,
+       0.21,
+       0.22
+      ],
+      "roughness": 0.52,
+      "orange_peel": 0.08,
+      "grain": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.2,
+      "radius": 0.0008,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "powder_coat_wrinkle_black": {
+   "doc": "black wrinkle (crackle) powder coat as on instrument panels and vintage camera / engine covers",
+   "tags": [
+    "coating",
+    "paint",
+    "texture",
+    "black"
+   ],
+   "match": [
+    "wrinkle",
+    "crackle",
+    "crinkle"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "metallic": 0,
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "powder_coat",
+      "color": [
+       0.02,
+       0.02,
+       0.02
+      ],
+      "style": 2,
+      "size": 0.0013,
+      "roughness": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "dust",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "powder_coat_black": {
+   "doc": "black powder-coated metal, satin with soft orange peel",
+   "tags": [
+    "coating",
+    "paint",
+    "satin",
+    "black"
+   ],
+   "match": [
+    "powder.*black",
+    "powder_?coat"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.021
+    ],
+    "metallic": 0,
+    "roughness": 0.45,
+    "procs": [
+     {
+      "type": "powder_coat",
+      "color": [
+       0.02,
+       0.02,
+       0.021
+      ],
+      "roughness": 0.45
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "powder_coat_white": {
+   "doc": "white powder-coated metal, satin with soft orange peel",
+   "tags": [
+    "coating",
+    "paint",
+    "satin",
+    "white"
+   ],
+   "match": [
+    "powder.*white"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.8,
+     0.78
+    ],
+    "metallic": 0,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "powder_coat",
+      "color": [
+       0.8,
+       0.8,
+       0.78
+      ],
+      "roughness": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "powder_coat_grey": {
+   "doc": "grey powder-coated metal, satin with soft orange peel",
+   "tags": [
+    "coating",
+    "paint",
+    "satin",
+    "grey"
+   ],
+   "match": [
+    "powder.*grey"
+   ],
+   "params": {
+    "base": [
+     0.25,
+     0.26,
+     0.27
+    ],
+    "metallic": 0,
+    "roughness": 0.45,
+    "procs": [
+     {
+      "type": "powder_coat",
+      "color": [
+       0.25,
+       0.26,
+       0.27
+      ],
+      "roughness": 0.45
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "paint_chipped_red": {
+   "doc": "old chipped red paint on steel: chips to bare metal along edges, rust creeping from the chips",
+   "tags": [
+    "paint",
+    "worn",
+    "rust",
+    "red"
+   ],
+   "match": [
+    "paint.*(chip|worn|old|peel)",
+    "(chip|worn|old|peel).*paint"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.03,
+     0.025
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.55,
+       0.03,
+       0.025
+      ],
+      "roughness": 0.35,
+      "variation": 0.25
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.55,
+      "radius": 0.0012,
+      "roughness": 0.45,
+      "contrast": 1.0,
+      "burnish": 0.1,
+      "scuff": 0.3,
+      "color": [
+       0.3,
+       0.3,
+       0.31
+      ]
+     },
+     {
+      "type": "rust",
+      "amount": 0.3,
+      "edge_bias": 1.0,
+      "radius": 0.002
+     },
+     {
+      "type": "grime",
+      "amount": 0.4,
+      "oily": 0.1
+     }
+    ]
+   }
+  },
+  "paint_matte_od_green": {
+   "doc": "flat military olive drab paint with light chipping to primer-grey metal",
+   "tags": [
+    "paint",
+    "matte",
+    "military",
+    "green"
+   ],
+   "match": [
+    "paint.*matte.*green",
+    "matte.*green.*paint",
+    "paint.*od_green",
+    "od_green.*paint",
+    "olive_?(drab|green|paint)",
+    "od_?green",
+    "military_?paint"
+   ],
+   "params": {
+    "base": [
+     0.09,
+     0.105,
+     0.055
+    ],
+    "metallic": 0,
+    "roughness": 0.62,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.09,
+       0.105,
+       0.055
+      ],
+      "roughness": 0.62,
+      "orange_peel": 0.1,
+      "grain": 0.6,
+      "variation": 0.2
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.2,
+      "radius": 0.0008,
+      "roughness": 0.4,
+      "contrast": 0.9,
+      "color": [
+       0.35,
+       0.35,
+       0.36
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.35,
+      "oily": 0.1
+     },
+     {
+      "type": "dust",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "paint_matte_tan": {
+   "doc": "flat military desert tan / FDE paint with light chipping to primer-grey metal",
+   "tags": [
+    "paint",
+    "matte",
+    "military",
+    "tan"
+   ],
+   "match": [
+    "paint.*matte.*tan",
+    "matte.*tan.*paint",
+    "paint.*tan",
+    "tan.*paint",
+    "fde.*paint",
+    "paint.*fde"
+   ],
+   "params": {
+    "base": [
+     0.42,
+     0.33,
+     0.2
+    ],
+    "metallic": 0,
+    "roughness": 0.62,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.42,
+       0.33,
+       0.2
+      ],
+      "roughness": 0.62,
+      "orange_peel": 0.1,
+      "grain": 0.6,
+      "variation": 0.2
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.2,
+      "radius": 0.0008,
+      "roughness": 0.4,
+      "contrast": 0.9,
+      "color": [
+       0.35,
+       0.35,
+       0.36
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.35,
+      "oily": 0.1
+     },
+     {
+      "type": "dust",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "paint_matte_navy_grey": {
+   "doc": "flat military haze grey paint with light chipping to primer-grey metal",
+   "tags": [
+    "paint",
+    "matte",
+    "military",
+    "grey"
+   ],
+   "match": [
+    "paint.*matte.*grey",
+    "matte.*grey.*paint",
+    "paint.*navy_grey",
+    "navy_grey.*paint"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.33,
+     0.35
+    ],
+    "metallic": 0,
+    "roughness": 0.62,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.3,
+       0.33,
+       0.35
+      ],
+      "roughness": 0.62,
+      "orange_peel": 0.1,
+      "grain": 0.6,
+      "variation": 0.2
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.2,
+      "radius": 0.0008,
+      "roughness": 0.4,
+      "contrast": 0.9,
+      "color": [
+       0.35,
+       0.35,
+       0.36
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.35,
+      "oily": 0.1
+     },
+     {
+      "type": "dust",
+      "amount": 0.15
+     }
+    ]
+   }
+  },
+  "paint_gloss_black": {
+   "doc": "gloss black paint on metal",
+   "tags": [
+    "paint",
+    "gloss",
+    "black"
+   ],
+   "match": [
+    "paint.*gloss.*black",
+    "gloss.*black.*paint",
+    "paint.*black.*gloss",
+    "black.*gloss.*paint"
+   ],
+   "params": {
+    "base": [
+     0.015,
+     0.015,
+     0.016
+    ],
+    "metallic": 0,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.015,
+       0.015,
+       0.016
+      ],
+      "roughness": 0.1,
+      "orange_peel": 0.3,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "paint_gloss_white": {
+   "doc": "gloss white paint on metal",
+   "tags": [
+    "paint",
+    "gloss",
+    "white"
+   ],
+   "match": [
+    "paint.*gloss.*white",
+    "gloss.*white.*paint",
+    "paint.*white.*gloss",
+    "white.*gloss.*paint"
+   ],
+   "params": {
+    "base": [
+     0.82,
+     0.82,
+     0.8
+    ],
+    "metallic": 0,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.82,
+       0.82,
+       0.8
+      ],
+      "roughness": 0.1,
+      "orange_peel": 0.3,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "paint_gloss_red": {
+   "doc": "gloss red paint on metal",
+   "tags": [
+    "paint",
+    "gloss",
+    "red"
+   ],
+   "match": [
+    "paint.*gloss.*red",
+    "gloss.*red.*paint",
+    "paint.*red.*gloss",
+    "red.*gloss.*paint"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.03,
+     0.025
+    ],
+    "metallic": 0,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.55,
+       0.03,
+       0.025
+      ],
+      "roughness": 0.1,
+      "orange_peel": 0.3,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "paint_gloss_blue": {
+   "doc": "gloss blue paint on metal",
+   "tags": [
+    "paint",
+    "gloss",
+    "blue"
+   ],
+   "match": [
+    "paint.*gloss.*blue",
+    "gloss.*blue.*paint",
+    "paint.*blue.*gloss",
+    "blue.*gloss.*paint",
+    "paint.*blue",
+    "blue.*paint",
+    "enamel.*blue",
+    "blue.*enamel"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.12,
+     0.5
+    ],
+    "metallic": 0,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.03,
+       0.12,
+       0.5
+      ],
+      "roughness": 0.1,
+      "orange_peel": 0.3,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "paint_gloss_yellow": {
+   "doc": "gloss yellow paint on metal",
+   "tags": [
+    "paint",
+    "gloss",
+    "yellow"
+   ],
+   "match": [
+    "paint.*gloss.*yellow",
+    "gloss.*yellow.*paint",
+    "paint.*yellow.*gloss",
+    "yellow.*gloss.*paint",
+    "paint.*yellow",
+    "yellow.*paint",
+    "enamel.*yellow",
+    "yellow.*enamel"
+   ],
+   "params": {
+    "base": [
+     0.85,
+     0.6,
+     0.04
+    ],
+    "metallic": 0,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.85,
+       0.6,
+       0.04
+      ],
+      "roughness": 0.1,
+      "orange_peel": 0.3,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "paint_gloss_green": {
+   "doc": "gloss green paint on metal",
+   "tags": [
+    "paint",
+    "gloss",
+    "green"
+   ],
+   "match": [
+    "paint.*gloss.*green",
+    "gloss.*green.*paint",
+    "paint.*green.*gloss",
+    "green.*gloss.*paint",
+    "paint.*green",
+    "green.*paint",
+    "enamel.*green",
+    "green.*enamel"
+   ],
+   "params": {
+    "base": [
+     0.04,
+     0.25,
+     0.08
+    ],
+    "metallic": 0,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.04,
+       0.25,
+       0.08
+      ],
+      "roughness": 0.1,
+      "orange_peel": 0.3,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "paint_gloss_grey": {
+   "doc": "gloss grey paint on metal",
+   "tags": [
+    "paint",
+    "gloss",
+    "grey"
+   ],
+   "match": [
+    "paint.*gloss.*grey",
+    "gloss.*grey.*paint",
+    "paint.*grey.*gloss",
+    "grey.*gloss.*paint"
+   ],
+   "params": {
+    "base": [
+     0.25,
+     0.26,
+     0.27
+    ],
+    "metallic": 0,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.25,
+       0.26,
+       0.27
+      ],
+      "roughness": 0.1,
+      "orange_peel": 0.3,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "paint_gloss_orange": {
+   "doc": "gloss orange paint on metal",
+   "tags": [
+    "paint",
+    "gloss",
+    "orange"
+   ],
+   "match": [
+    "paint.*gloss.*orange",
+    "gloss.*orange.*paint",
+    "paint.*orange.*gloss",
+    "orange.*gloss.*paint",
+    "paint.*orange",
+    "orange.*paint",
+    "enamel.*orange",
+    "orange.*enamel"
+   ],
+   "params": {
+    "base": [
+     0.85,
+     0.25,
+     0.03
+    ],
+    "metallic": 0,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.85,
+       0.25,
+       0.03
+      ],
+      "roughness": 0.1,
+      "orange_peel": 0.3,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "paint_satin_black": {
+   "doc": "satin black paint on metal",
+   "tags": [
+    "paint",
+    "satin",
+    "black"
+   ],
+   "match": [
+    "paint.*satin.*black",
+    "satin.*black.*paint",
+    "paint.*black.*satin",
+    "black.*satin.*paint",
+    "paint.*black",
+    "black.*paint",
+    "enamel.*black",
+    "black.*enamel"
+   ],
+   "params": {
+    "base": [
+     0.015,
+     0.015,
+     0.016
+    ],
+    "metallic": 0,
+    "roughness": 0.32,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.015,
+       0.015,
+       0.016
+      ],
+      "roughness": 0.32,
+      "orange_peel": 0.25,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.05,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "paint_satin_white": {
+   "doc": "satin white paint on metal",
+   "tags": [
+    "paint",
+    "satin",
+    "white"
+   ],
+   "match": [
+    "paint.*satin.*white",
+    "satin.*white.*paint",
+    "paint.*white.*satin",
+    "white.*satin.*paint",
+    "paint.*white",
+    "white.*paint",
+    "enamel.*white",
+    "white.*enamel"
+   ],
+   "params": {
+    "base": [
+     0.82,
+     0.82,
+     0.8
+    ],
+    "metallic": 0,
+    "roughness": 0.32,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.82,
+       0.82,
+       0.8
+      ],
+      "roughness": 0.32,
+      "orange_peel": 0.25,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.05,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "paint_satin_red": {
+   "doc": "satin red paint on metal",
+   "tags": [
+    "paint",
+    "satin",
+    "red"
+   ],
+   "match": [
+    "paint.*satin.*red",
+    "satin.*red.*paint",
+    "paint.*red.*satin",
+    "red.*satin.*paint",
+    "paint.*red",
+    "red.*paint",
+    "enamel.*red",
+    "red.*enamel"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.03,
+     0.025
+    ],
+    "metallic": 0,
+    "roughness": 0.32,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.55,
+       0.03,
+       0.025
+      ],
+      "roughness": 0.32,
+      "orange_peel": 0.25,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.05,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "paint_satin_grey": {
+   "doc": "satin grey paint on metal",
+   "tags": [
+    "paint",
+    "satin",
+    "grey"
+   ],
+   "match": [
+    "paint.*satin.*grey",
+    "satin.*grey.*paint",
+    "paint.*grey.*satin",
+    "grey.*satin.*paint",
+    "paint.*grey",
+    "grey.*paint",
+    "enamel.*grey",
+    "grey.*enamel",
+    "^paint(ed)?$",
+    "(^|_)paint(ed)?(_|$)"
+   ],
+   "params": {
+    "base": [
+     0.25,
+     0.26,
+     0.27
+    ],
+    "metallic": 0,
+    "roughness": 0.32,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.25,
+       0.26,
+       0.27
+      ],
+      "roughness": 0.32,
+      "orange_peel": 0.25,
+      "grain": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.05,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "paint_matte_black": {
+   "doc": "matte black paint on metal",
+   "tags": [
+    "paint",
+    "matte",
+    "black"
+   ],
+   "match": [
+    "paint.*matte.*black",
+    "matte.*black.*paint",
+    "paint.*black.*matte",
+    "black.*matte.*paint"
+   ],
+   "params": {
+    "base": [
+     0.015,
+     0.015,
+     0.016
+    ],
+    "metallic": 0,
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.015,
+       0.015,
+       0.016
+      ],
+      "roughness": 0.6,
+      "orange_peel": 0.1,
+      "grain": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.05,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "paint_matte_white": {
+   "doc": "matte white paint on metal",
+   "tags": [
+    "paint",
+    "matte",
+    "white"
+   ],
+   "match": [
+    "paint.*matte.*white",
+    "matte.*white.*paint",
+    "paint.*white.*matte",
+    "white.*matte.*paint"
+   ],
+   "params": {
+    "base": [
+     0.82,
+     0.82,
+     0.8
+    ],
+    "metallic": 0,
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.82,
+       0.82,
+       0.8
+      ],
+      "roughness": 0.6,
+      "orange_peel": 0.1,
+      "grain": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.05,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "paint_matte_red": {
+   "doc": "matte red paint on metal",
+   "tags": [
+    "paint",
+    "matte",
+    "red"
+   ],
+   "match": [
+    "paint.*matte.*red",
+    "matte.*red.*paint",
+    "paint.*red.*matte",
+    "red.*matte.*paint"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.03,
+     0.025
+    ],
+    "metallic": 0,
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.55,
+       0.03,
+       0.025
+      ],
+      "roughness": 0.6,
+      "orange_peel": 0.1,
+      "grain": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.05,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "paint_matte_grey": {
+   "doc": "matte grey paint on metal",
+   "tags": [
+    "paint",
+    "matte",
+    "grey"
+   ],
+   "match": [
+    "paint.*matte.*grey",
+    "matte.*grey.*paint",
+    "paint.*grey.*matte",
+    "grey.*matte.*paint"
+   ],
+   "params": {
+    "base": [
+     0.25,
+     0.26,
+     0.27
+    ],
+    "metallic": 0,
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.25,
+       0.26,
+       0.27
+      ],
+      "roughness": 0.6,
+      "orange_peel": 0.1,
+      "grain": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.05,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "polymer_black_worn": {
+   "doc": "worn black polymer: shiny rubbed patches, pale scratches, dust in the texture",
+   "tags": [
+    "plastic",
+    "polymer",
+    "worn",
+    "black"
+   ],
+   "match": [
+    "(polymer|plastic).*(worn|used|old)",
+    "(worn|used|old).*(polymer|plastic)"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.03,
+     0.032
+    ],
+    "metallic": 0,
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "polymer_fiber"
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.4,
+      "radius": 0.0015,
+      "contrast": 0.1,
+      "scuff": 0.4,
+      "color": [
+       -1,
+       -1,
+       -1
+      ]
+     },
+     {
+      "type": "scratches",
+      "density": 0.4,
+      "color": [
+       -1,
+       -1,
+       -1
+      ],
+      "reveal": 0.5,
+      "roughness": 0.6,
+      "width": 8e-05
+     },
+     {
+      "type": "grime",
+      "amount": 0.3,
+      "oily": 0.2
+     },
+     {
+      "type": "dust",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "polymer_black": {
+   "doc": "black glass-filled nylon polymer (rifle furniture, pistol frames, tool housings): matte moulded texture with fibre flecks",
+   "tags": [
+    "plastic",
+    "polymer",
+    "firearm",
+    "black"
+   ],
+   "match": [
+    "polymer.*black",
+    "black.*polymer",
+    "nylon.*black",
+    "polymer",
+    "(^|_)nylon",
+    "glass_?fill"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.03,
+     0.032
+    ],
+    "metallic": 0,
+    "roughness": 0.52,
+    "procs": [
+     {
+      "type": "polymer_fiber",
+      "color": [
+       0.03,
+       0.03,
+       0.032
+      ],
+      "fleck_color": [
+       0.266,
+       0.266,
+       0.27040000000000003
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.12,
+      "radius": 0.0012,
+      "contrast": 0.1,
+      "color": [
+       -1,
+       -1,
+       -1
+      ]
+     },
+     {
+      "type": "dust",
+      "amount": 0.1
+     }
+    ]
+   }
+  },
+  "polymer_green": {
+   "doc": "OD green glass-filled nylon polymer (rifle furniture, pistol frames, tool housings): matte moulded texture with fibre flecks",
+   "tags": [
+    "plastic",
+    "polymer",
+    "firearm",
+    "green"
+   ],
+   "match": [
+    "polymer.*green",
+    "green.*polymer",
+    "nylon.*green",
+    "polymer.*(od|olive)"
+   ],
+   "params": {
+    "base": [
+     0.085,
+     0.1,
+     0.06
+    ],
+    "metallic": 0,
+    "roughness": 0.52,
+    "procs": [
+     {
+      "type": "polymer_fiber",
+      "color": [
+       0.085,
+       0.1,
+       0.06
+      ],
+      "fleck_color": [
+       0.387,
+       0.42000000000000004,
+       0.332
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.12,
+      "radius": 0.0012,
+      "contrast": 0.1,
+      "color": [
+       -1,
+       -1,
+       -1
+      ]
+     },
+     {
+      "type": "dust",
+      "amount": 0.1
+     }
+    ]
+   }
+  },
+  "polymer_fde": {
+   "doc": "flat dark earth glass-filled nylon polymer (rifle furniture, pistol frames, tool housings): matte moulded texture with fibre flecks",
+   "tags": [
+    "plastic",
+    "polymer",
+    "firearm",
+    "fde"
+   ],
+   "match": [
+    "polymer.*fde",
+    "fde.*polymer",
+    "nylon.*fde",
+    "polymer.*(tan|earth|coyote)"
+   ],
+   "params": {
+    "base": [
+     0.4,
+     0.31,
+     0.2
+    ],
+    "metallic": 0,
+    "roughness": 0.52,
+    "procs": [
+     {
+      "type": "polymer_fiber",
+      "color": [
+       0.4,
+       0.31,
+       0.2
+      ],
+      "fleck_color": [
+       1,
+       0.8820000000000001,
+       0.6400000000000001
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.12,
+      "radius": 0.0012,
+      "contrast": 0.1,
+      "color": [
+       -1,
+       -1,
+       -1
+      ]
+     },
+     {
+      "type": "dust",
+      "amount": 0.1
+     }
+    ]
+   }
+  },
+  "polymer_grey": {
+   "doc": "wolf grey glass-filled nylon polymer (rifle furniture, pistol frames, tool housings): matte moulded texture with fibre flecks",
+   "tags": [
+    "plastic",
+    "polymer",
+    "firearm",
+    "grey"
+   ],
+   "match": [
+    "polymer.*grey",
+    "grey.*polymer",
+    "nylon.*grey"
+   ],
+   "params": {
+    "base": [
+     0.13,
+     0.135,
+     0.14
+    ],
+    "metallic": 0,
+    "roughness": 0.52,
+    "procs": [
+     {
+      "type": "polymer_fiber",
+      "color": [
+       0.13,
+       0.135,
+       0.14
+      ],
+      "fleck_color": [
+       0.48600000000000004,
+       0.49700000000000005,
+       0.508
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.12,
+      "radius": 0.0012,
+      "contrast": 0.1,
+      "color": [
+       -1,
+       -1,
+       -1
+      ]
+     },
+     {
+      "type": "dust",
+      "amount": 0.1
+     }
+    ]
+   }
+  },
+  "bakelite_brown": {
+   "doc": "mottled red-brown bakelite / phenolic (AK magazines, vintage knobs and grips), semi-gloss",
+   "tags": [
+    "plastic",
+    "bakelite",
+    "vintage",
+    "brown"
+   ],
+   "match": [
+    "bakelite",
+    "phenolic"
+   ],
+   "params": {
+    "base": [
+     0.2,
+     0.06,
+     0.025
+    ],
+    "metallic": 0,
+    "roughness": 0.25,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.22,
+       0.065,
+       0.025
+      ],
+      "roughness": 0.22,
+      "texture": 0.05,
+      "gloss_var": 0.4
+     },
+     {
+      "type": "noise",
+      "scale": 180,
+      "color2": [
+       0.05,
+       0.02,
+       0.012
+      ],
+      "amount": 0.8,
+      "roughness_var": 0.05
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0006
+     },
+     {
+      "type": "scratches",
+      "density": 0.3,
+      "color": [
+       -1,
+       -1,
+       -1
+      ],
+      "reveal": 0.2,
+      "roughness": 0.5
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.3
+     }
+    ]
+   }
+  },
+  "plastic_gloss_black": {
+   "doc": "glossy black injection-moulded plastic (piano black) with fingerprints and hairlines",
+   "tags": [
+    "plastic",
+    "gloss",
+    "black"
+   ],
+   "match": [
+    "plastic.*(gloss|shiny|piano).*black",
+    "(gloss|shiny|piano).*black.*plastic",
+    "black.*plastic.*gloss",
+    "piano_?black"
+   ],
+   "params": {
+    "base": [
+     0.012,
+     0.012,
+     0.013
+    ],
+    "metallic": 0,
+    "roughness": 0.08,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.012,
+       0.012,
+       0.013
+      ],
+      "roughness": 0.07,
+      "texture": 0,
+      "gloss_var": 0.1
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "scratches",
+      "density": 0.3,
+      "color": [
+       -1,
+       -1,
+       -1
+      ],
+      "reveal": 0.1,
+      "roughness": 0.3,
+      "depth": 0.2
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.45
+     },
+     {
+      "type": "dust",
+      "amount": 0.1
+     }
+    ]
+   }
+  },
+  "plastic_matte_black": {
+   "doc": "matte black textured plastic",
+   "tags": [
+    "plastic",
+    "black",
+    "matte"
+   ],
+   "match": [
+    "plastic.*black",
+    "black.*plastic",
+    "^plastic$",
+    "plastic",
+    "(^|_)abs(_|$)",
+    "polycarbonate",
+    "(^|_)pvc(_|$)",
+    "delrin",
+    "acetal"
+   ],
+   "params": {
+    "base": [
+     0.025,
+     0.025,
+     0.027
+    ],
+    "metallic": 0,
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.025,
+       0.025,
+       0.027
+      ],
+      "roughness": 0.5,
+      "texture": 0.5
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "dust",
+      "amount": 0.08
+     }
+    ]
+   }
+  },
+  "plastic_abs_grey": {
+   "doc": "mid-grey ABS, fine texture (equipment housings)",
+   "tags": [
+    "plastic",
+    "grey",
+    "matte"
+   ],
+   "match": [
+    "abs.*(grey|gray)",
+    "plastic.*(grey|gray)",
+    "(grey|gray).*plastic"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.31,
+     0.32
+    ],
+    "metallic": 0,
+    "roughness": 0.45,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.3,
+       0.31,
+       0.32
+      ],
+      "roughness": 0.45,
+      "texture": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "dust",
+      "amount": 0.08
+     }
+    ]
+   }
+  },
+  "plastic_white": {
+   "doc": "white ABS / polycarbonate, satin",
+   "tags": [
+    "plastic",
+    "white",
+    "satin"
+   ],
+   "match": [
+    "plastic.*white",
+    "white.*plastic"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.8,
+     0.78
+    ],
+    "metallic": 0,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.8,
+       0.8,
+       0.78
+      ],
+      "roughness": 0.4,
+      "texture": 0.3
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "dust",
+      "amount": 0.08
+     }
+    ]
+   }
+  },
+  "plastic_beige": {
+   "doc": "aged beige ABS (retro electronics)",
+   "tags": [
+    "plastic",
+    "beige",
+    "matte"
+   ],
+   "match": [
+    "plastic.*beige",
+    "beige.*plastic"
+   ],
+   "params": {
+    "base": [
+     0.62,
+     0.57,
+     0.45
+    ],
+    "metallic": 0,
+    "roughness": 0.45,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.62,
+       0.57,
+       0.45
+      ],
+      "roughness": 0.45,
+      "texture": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "dust",
+      "amount": 0.08
+     }
+    ]
+   }
+  },
+  "plastic_red": {
+   "doc": "red satin plastic",
+   "tags": [
+    "plastic",
+    "red",
+    "satin"
+   ],
+   "match": [
+    "plastic.*red",
+    "red.*plastic"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.03,
+     0.03
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.55,
+       0.03,
+       0.03
+      ],
+      "roughness": 0.35,
+      "texture": 0.25
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "dust",
+      "amount": 0.08
+     }
+    ]
+   }
+  },
+  "plastic_blue": {
+   "doc": "blue satin plastic",
+   "tags": [
+    "plastic",
+    "blue",
+    "satin"
+   ],
+   "match": [
+    "plastic.*blue",
+    "blue.*plastic"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.12,
+     0.5
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.03,
+       0.12,
+       0.5
+      ],
+      "roughness": 0.35,
+      "texture": 0.25
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "dust",
+      "amount": 0.08
+     }
+    ]
+   }
+  },
+  "plastic_yellow": {
+   "doc": "yellow satin plastic",
+   "tags": [
+    "plastic",
+    "yellow",
+    "satin"
+   ],
+   "match": [
+    "plastic.*yellow",
+    "yellow.*plastic"
+   ],
+   "params": {
+    "base": [
+     0.85,
+     0.6,
+     0.04
+    ],
+    "metallic": 0,
+    "roughness": 0.35,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.85,
+       0.6,
+       0.04
+      ],
+      "roughness": 0.35,
+      "texture": 0.25
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "dust",
+      "amount": 0.08
+     }
+    ]
+   }
+  },
+  "plastic_gloss_white": {
+   "doc": "glossy white plastic",
+   "tags": [
+    "plastic",
+    "white",
+    "gloss"
+   ],
+   "match": [
+    "plastic.*gloss.*white",
+    "gloss.*white.*plastic",
+    "white.*plastic.*gloss"
+   ],
+   "params": {
+    "base": [
+     0.84,
+     0.84,
+     0.82
+    ],
+    "metallic": 0,
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "plastic_molded",
+      "color": [
+       0.84,
+       0.84,
+       0.82
+      ],
+      "roughness": 0.1,
+      "texture": 0.0
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.35
+     }
+    ]
+   }
+  },
+  "rubber_black_dusty": {
+   "doc": "old black rubber with heavy grey bloom and dust",
+   "tags": [
+    "rubber",
+    "worn",
+    "black"
+   ],
+   "match": [
+    "rubber.*(old|dust|aged|worn)",
+    "(old|dusty|aged|worn).*rubber"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "metallic": 0,
+    "roughness": 0.85,
+    "procs": [
+     {
+      "type": "rubber",
+      "bloom": 0.1,
+      "roughness": 0.85
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "dust",
+      "amount": 0.3
+     },
+     {
+      "type": "grime",
+      "amount": 0.3,
+      "oily": 0
+     }
+    ]
+   }
+  },
+  "rubber_grey": {
+   "doc": "grey moulded rubber / silicone",
+   "tags": [
+    "rubber",
+    "grey"
+   ],
+   "match": [
+    "rubber.*(grey|gray)",
+    "(grey|gray).*rubber",
+    "(^|_)silicone"
+   ],
+   "params": {
+    "base": [
+     0.2,
+     0.2,
+     0.21
+    ],
+    "metallic": 0,
+    "roughness": 0.7,
+    "procs": [
+     {
+      "type": "rubber",
+      "color": [
+       0.2,
+       0.2,
+       0.21
+      ],
+      "bloom": 0.15
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     }
+    ]
+   }
+  },
+  "rubber_red": {
+   "doc": "red rubber (gaskets, buttons, recoil pads)",
+   "tags": [
+    "rubber",
+    "red"
+   ],
+   "match": [
+    "rubber.*red",
+    "red.*rubber"
+   ],
+   "params": {
+    "base": [
+     0.4,
+     0.03,
+     0.025
+    ],
+    "metallic": 0,
+    "roughness": 0.7,
+    "procs": [
+     {
+      "type": "rubber",
+      "color": [
+       0.4,
+       0.03,
+       0.025
+      ],
+      "bloom": 0.2,
+      "bloom_color": [
+       0.6,
+       0.4,
+       0.38
+      ]
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     }
+    ]
+   }
+  },
+  "rubber_tire": {
+   "doc": "tyre rubber: very dark, matte, dusty in the low spots",
+   "tags": [
+    "rubber",
+    "tyre",
+    "black"
+   ],
+   "match": [
+    "(^|_)tyres?(_|$)",
+    "(^|_)tires?(_|$)"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.021
+    ],
+    "metallic": 0,
+    "roughness": 0.8,
+    "procs": [
+     {
+      "type": "rubber",
+      "roughness": 0.8,
+      "bloom": 0.35,
+      "texture": 0.5,
+      "size": 0.0006
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.002
+     },
+     {
+      "type": "dust",
+      "amount": 0.35,
+      "cavity": 0.9,
+      "cavity_radius": 0.008
+     }
+    ]
+   }
+  },
+  "rubber_black": {
+   "doc": "black moulded rubber: matte with a faint bloom (grips, eyecups, armouring, O-rings, gaskets)",
+   "tags": [
+    "rubber",
+    "black"
+   ],
+   "match": [
+    "rubber",
+    "elastomer",
+    "neoprene",
+    "o_?ring",
+    "gasket",
+    "eyecup"
+   ],
+   "params": {
+    "base": [
+     0.022,
+     0.022,
+     0.023
+    ],
+    "metallic": 0,
+    "roughness": 0.72,
+    "procs": [
+     {
+      "type": "rubber",
+      "bloom": 0.03
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0008
+     },
+     {
+      "type": "dust",
+      "amount": 0.06
+     }
+    ]
+   }
+  },
+  "carbon_fiber_matte": {
+   "doc": "dry matte 2x2 twill carbon fibre without lacquer",
+   "tags": [
+    "composite",
+    "carbon",
+    "matte"
+   ],
+   "match": [
+    "carbon.*(matte|dry|satin)",
+    "(matte|dry).*carbon"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.03,
+     0.032
+    ],
+    "metallic": 0.85,
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "carbon_fiber",
+      "clearcoat": 0.25,
+      "clearcoat_roughness": 0.35,
+      "roughness": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     }
+    ]
+   }
+  },
+  "carbon_fiber_gloss": {
+   "doc": "glossy clear-coated 2x2 twill carbon fibre",
+   "tags": [
+    "composite",
+    "carbon",
+    "gloss",
+    "clearcoat"
+   ],
+   "match": [
+    "carbon_?fib(er|re)",
+    "cfrp",
+    "cf_?weave"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.03,
+     0.032
+    ],
+    "metallic": 0.85,
+    "roughness": 0.32,
+    "clearcoat": 1,
+    "clearcoat_roughness": 0.03,
+    "procs": [
+     {
+      "type": "carbon_fiber"
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0005
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "steel_satin": {
+   "doc": "generic satin steel with soft machining grain: the fallback for anything just called steel / metal",
+   "tags": [
+    "metal",
+    "steel",
+    "satin",
+    "generic"
+   ],
+   "match": [
+    "steel",
+    "^metal$",
+    "metal_?(grey|gray|generic)?$"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.51,
+     0.52
+    ],
+    "metallic": 1,
+    "roughness": 0.32,
+    "procs": [
+     {
+      "type": "brushed_metal",
+      "color": [
+       0.5,
+       0.51,
+       0.52
+      ],
+      "roughness": 0.32,
+      "anisotropy": 0.4,
+      "streak_var": 0.25
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.08,
+      "radius": 0.0008,
+      "roughness": 0.22,
+      "scuff": 0,
+      "color": [
+       0.62,
+       0.62,
+       0.63
+      ]
+     },
+     {
+      "type": "grime",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "parkerized": {
+   "doc": "parkerized (manganese phosphate) steel with honest light wear; same look as parkerized_steel",
+   "tags": [
+    "metal",
+    "steel",
+    "coating",
+    "firearm"
+   ],
+   "match": [
+    "parkeri[sz]ed",
+    "phosphated"
+   ],
+   "params": {
+    "base": [
+     0.055,
+     0.06,
+     0.055
+    ],
+    "metallic": 0.55,
+    "roughness": 0.62,
+    "procs": [
+     {
+      "type": "parkerized"
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.3,
+      "radius": 0.0008
+     },
+     {
+      "type": "scratches",
+      "density": 0.15,
+      "reveal": 0.2
+     },
+     {
+      "type": "grime",
+      "amount": 0.4
+     }
+    ]
+   }
+  },
+  "brass": {
+   "doc": "polished yellow brass (alias of brass_polished)",
+   "tags": [
+    "metal",
+    "brass",
+    "polished"
+   ],
+   "match": [
+    "^brass$"
+   ],
+   "params": {
+    "base": [
+     0.89,
+     0.68,
+     0.3
+    ],
+    "metallic": 1,
+    "roughness": 0.06,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.89,
+       0.68,
+       0.3
+      ],
+      "roughness": 0.06
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.25
+     }
+    ]
+   }
+  },
+  "steel_polished": {
+   "doc": "bright polished steel with hairlines (alias of stainless_polished)",
+   "tags": [
+    "metal",
+    "steel",
+    "stainless",
+    "polished"
+   ],
+   "match": [
+    "steel_?polished",
+    "polished_?steel",
+    "bright_?steel"
+   ],
+   "params": {
+    "base": [
+     0.62,
+     0.62,
+     0.62
+    ],
+    "metallic": 1,
+    "roughness": 0.07,
+    "procs": [
+     {
+      "type": "polished_metal",
+      "color": [
+       0.62,
+       0.62,
+       0.62
+      ],
+      "roughness": 0.07
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.2
+     }
+    ]
+   }
+  },
+  "paint_black_matte": {
+   "doc": "matte black paint on metal (alias of paint_matte_black)",
+   "tags": [
+    "paint",
+    "matte",
+    "black"
+   ],
+   "match": [
+    "paint_?black_?matte"
+   ],
+   "params": {
+    "base": [
+     0.015,
+     0.015,
+     0.016
+    ],
+    "metallic": 0,
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "painted",
+      "color": [
+       0.015,
+       0.015,
+       0.016
+      ],
+      "roughness": 0.6,
+      "orange_peel": 0.1,
+      "grain": 0.4
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0004
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.05,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.5,
+       0.5,
+       0.52
+      ]
+     }
+    ]
+   }
+  },
+  "aluminum_anodized_black": {
+   "doc": "black anodized aluminium, satin (alias of anodized_black)",
+   "tags": [
+    "metal",
+    "aluminium",
+    "anodized",
+    "black"
+   ],
+   "match": [
+    "alumin(i)?um_?anodi[sz]ed"
+   ],
+   "params": {
+    "base": [
+     0.05,
+     0.05,
+     0.055
+    ],
+    "metallic": 0.9,
+    "roughness": 0.36,
+    "procs": [
+     {
+      "type": "anodized",
+      "color": [
+       0.05,
+       0.05,
+       0.055
+      ],
+      "roughness": 0.36
+     },
+     {
+      "type": "round_edges",
+      "radius": 0.0003
+     },
+     {
+      "type": "edge_wear",
+      "amount": 0.06,
+      "radius": 0.0008,
+      "scuff": 0,
+      "color": [
+       0.75,
+       0.76,
+       0.78
+      ]
+     },
+     {
+      "type": "fingerprints",
+      "amount": 0.15
+     }
+    ]
+   }
+  }
+ }
+}

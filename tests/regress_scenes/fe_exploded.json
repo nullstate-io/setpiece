@@ -1,0 +1,26 @@
+{
+ "quality": {
+  "preset": "preview",
+  "spp": 4,
+  "scale": 1.0
+ },
+ "size": [
+  240,
+  160
+ ],
+ "seed": 3,
+ "qa": false,
+ "keep_aovs": true,
+ "view": {
+  "prepass": false
+ },
+ "_test": {
+  "doc": "front end: exploded view (auto explode offsets -> node transforms)",
+  "frontend": true,
+  "expect_codes": [
+   "materials_unmatched"
+  ]
+ },
+ "subject": "models/samples/m1911.glb",
+ "shot": "exploded"
+}

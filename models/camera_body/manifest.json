@@ -1,0 +1,949 @@
+{
+ "name": "camera_body",
+ "title": "HALDEN R1 rangefinder body (original design)",
+ "units": "m",
+ "up": "Z",
+ "files": [
+  "camera_body.glb"
+ ],
+ "modeling_units": "mm",
+ "interface": {
+  "lens_axis": "Y through x=0,z=0, lens toward -Y",
+  "flange_plane_y_mm": 0.0,
+  "mount_ring_od_mm": 54.0,
+  "throat_id_mm": 44.0,
+  "sensor_plane_y_mm": 28.0,
+  "sensor_mm": [
+   36,
+   24
+  ],
+  "clear_volume": "r<20 mm for 0<y<9 mm is empty"
+ },
+ "bbox_mm": [
+  [
+   -72.55,
+   -0.0,
+   -36.0
+  ],
+  [
+   84.55,
+   39.1,
+   50.4
+  ]
+ ],
+ "parts": [
+  {
+   "node": "body_chassis",
+   "group": "body",
+   "material": "magnesium_chassis_black",
+   "note": "die-cast inner shell under the covering; throat + light-box cavity"
+  },
+  {
+   "node": "body_battery",
+   "group": "body",
+   "material": "plastic_dark_grey",
+   "note": "lithium battery in its well (seen with the bottom door open / exploded)"
+  },
+  {
+   "node": "body_battery_contacts",
+   "group": "body",
+   "material": "gold_contact",
+   "note": "battery terminal strip"
+  },
+  {
+   "node": "body_memory_card",
+   "group": "body",
+   "material": "plastic_card_blue",
+   "note": "memory card in its slot beside the battery"
+  },
+  {
+   "node": "body_covering",
+   "group": "body",
+   "material": "leatherette_black",
+   "note": "wrap-around textured covering, 0.65 mm"
+  },
+  {
+   "node": "top_plate",
+   "group": "top",
+   "material": "aluminum_silver_chrome",
+   "note": "one-piece milled top plate: skirt + inset deck, window and dial seats"
+  },
+  {
+   "node": "top_engraving_fill",
+   "group": "top",
+   "material": "paint_black_fill",
+   "note": "paint in the deck engravings"
+  },
+  {
+   "node": "top_front_engraving_fill",
+   "group": "top",
+   "material": "paint_black_fill",
+   "note": "paint in front HALDEN engraving"
+  },
+  {
+   "node": "top_vf_bezel",
+   "group": "top",
+   "material": "anodized_black",
+   "note": "viewfinder window frame"
+  },
+  {
+   "node": "glass_vf_window",
+   "group": "glass",
+   "material": "glass_optical",
+   "note": "viewfinder front window"
+  },
+  {
+   "node": "body_vf_tunnel",
+   "group": "body",
+   "material": "paint_matte_black",
+   "note": "blackened viewfinder tunnel"
+  },
+  {
+   "node": "glass_vf_prism",
+   "group": "glass",
+   "material": "glass_optical",
+   "note": "beam-splitter block in the viewfinder path"
+  },
+  {
+   "node": "body_vf_field_mask",
+   "group": "body",
+   "material": "paint_matte_black",
+   "note": "field stop behind the prism"
+  },
+  {
+   "node": "rear_eyepiece_bezel",
+   "group": "rear",
+   "material": "anodized_black",
+   "note": "eyepiece ring, finely fluted"
+  },
+  {
+   "node": "glass_eyepiece",
+   "group": "glass",
+   "material": "glass_optical",
+   "note": "eyepiece lens"
+  },
+  {
+   "node": "top_rf_bezel",
+   "group": "top",
+   "material": "anodized_black",
+   "note": "rangefinder window ring"
+  },
+  {
+   "node": "glass_rf_window",
+   "group": "glass",
+   "material": "glass_optical",
+   "note": "rangefinder window"
+  },
+  {
+   "node": "body_rf_pocket",
+   "group": "body",
+   "material": "paint_matte_black",
+   "note": "dark well behind the rangefinder window"
+  },
+  {
+   "node": "top_illum_bezel",
+   "group": "top",
+   "material": "anodized_black",
+   "note": "frame-line illumination window frame"
+  },
+  {
+   "node": "glass_illum_window",
+   "group": "glass",
+   "material": "glass_frosted",
+   "note": "frosted frame-line illumination window"
+  },
+  {
+   "node": "body_illum_diffuser",
+   "group": "body",
+   "material": "plastic_white_diffuser",
+   "note": "light-gathering block behind the frosted window"
+  },
+  {
+   "node": "dial_shutter",
+   "group": "dial",
+   "material": "aluminum_silver_chrome",
+   "note": "shutter-speed dial, straight-knurled rim, engraved speeds"
+  },
+  {
+   "node": "dial_shutter_numerals",
+   "group": "dial",
+   "material": "paint_black_fill",
+   "note": "paint fill of the speed numerals"
+  },
+  {
+   "node": "dial_shutter_lock",
+   "group": "dial",
+   "material": "chrome_polished",
+   "note": "dial lock button"
+  },
+  {
+   "node": "dial_iso",
+   "group": "dial",
+   "material": "aluminum_silver_chrome",
+   "note": "ISO dial, low profile"
+  },
+  {
+   "node": "dial_iso_numerals",
+   "group": "dial",
+   "material": "paint_black_fill",
+   "note": "paint fill of ISO values"
+  },
+  {
+   "node": "dial_iso_cap",
+   "group": "dial",
+   "material": "chrome_polished",
+   "note": "ISO dial centre cap"
+  },
+  {
+   "node": "dial_iso_cap_fill",
+   "group": "dial",
+   "material": "paint_black_fill",
+   "note": "ISO legend paint"
+  },
+  {
+   "node": "top_power_collar",
+   "group": "top",
+   "material": "aluminum_silver_chrome",
+   "note": "power switch collar around the release, with finger tab"
+  },
+  {
+   "node": "top_power_collar_dot",
+   "group": "top",
+   "material": "paint_black_fill",
+   "note": "collar index dot"
+  },
+  {
+   "node": "top_shutter_button",
+   "group": "top",
+   "material": "chrome_polished",
+   "note": "threaded soft-release shutter button"
+  },
+  {
+   "node": "top_fn_button",
+   "group": "top",
+   "material": "aluminum_silver_chrome",
+   "note": "top function button"
+  },
+  {
+   "node": "top_hotshoe_rails",
+   "group": "top",
+   "material": "aluminum_silver_chrome",
+   "note": "accessory shoe: floor, rails and front stop in one piece"
+  },
+  {
+   "node": "top_hotshoe_spring",
+   "group": "top",
+   "material": "steel_spring_blued",
+   "note": "shoe spring plate with relief slits"
+  },
+  {
+   "node": "top_hotshoe_insulator",
+   "group": "top",
+   "material": "plastic_black",
+   "note": "contact insulator"
+  },
+  {
+   "node": "top_hotshoe_contact",
+   "group": "top",
+   "material": "gold_contact",
+   "note": "centre sync contact"
+  },
+  {
+   "node": "top_hotshoe_screw_1",
+   "group": "top",
+   "material": "stainless_steel",
+   "note": "shoe screw"
+  },
+  {
+   "node": "top_hotshoe_screw_2",
+   "group": "top",
+   "material": "stainless_steel",
+   "note": "shoe screw"
+  },
+  {
+   "node": "top_hotshoe_screw_3",
+   "group": "top",
+   "material": "stainless_steel",
+   "note": "shoe screw"
+  },
+  {
+   "node": "top_hotshoe_screw_4",
+   "group": "top",
+   "material": "stainless_steel",
+   "note": "shoe screw"
+  },
+  {
+   "node": "bottom_plate",
+   "group": "bottom",
+   "material": "aluminum_silver_chrome",
+   "note": "bottom plate with battery-door recess"
+  },
+  {
+   "node": "bottom_engraving_fill",
+   "group": "bottom",
+   "material": "paint_black_fill",
+   "note": "paint in serial / legend engraving"
+  },
+  {
+   "node": "bottom_battery_door",
+   "group": "bottom",
+   "material": "aluminum_silver_chrome",
+   "note": "battery / card door, flush in the bottom plate"
+  },
+  {
+   "node": "bottom_door_fill",
+   "group": "bottom",
+   "material": "paint_black_fill",
+   "note": "OPEN legend paint"
+  },
+  {
+   "node": "bottom_door_latch",
+   "group": "bottom",
+   "material": "chrome_polished",
+   "note": "battery door latch lever"
+  },
+  {
+   "node": "bottom_tripod_bush",
+   "group": "bottom",
+   "material": "stainless_steel",
+   "note": "1/4 in tripod bush with thread relief rings"
+  },
+  {
+   "node": "bottom_tripod_floor",
+   "group": "bottom",
+   "material": "paint_matte_black",
+   "note": "blind end of tripod socket"
+  },
+  {
+   "node": "bottom_screw_1",
+   "group": "bottom",
+   "material": "stainless_steel",
+   "note": "bottom plate screw"
+  },
+  {
+   "node": "bottom_screw_2",
+   "group": "bottom",
+   "material": "stainless_steel",
+   "note": "bottom plate screw"
+  },
+  {
+   "node": "bottom_screw_3",
+   "group": "bottom",
+   "material": "stainless_steel",
+   "note": "bottom plate screw"
+  },
+  {
+   "node": "bottom_screw_4",
+   "group": "bottom",
+   "material": "stainless_steel",
+   "note": "bottom plate screw"
+  },
+  {
+   "node": "mount_ring",
+   "group": "mount",
+   "material": "stainless_steel",
+   "note": "stainless bayonet ring, flange face at y=0, OD 54 / throat 44, four cut-outs"
+  },
+  {
+   "node": "mount_index_dot",
+   "group": "mount",
+   "material": "paint_white_fill",
+   "note": "white lens-alignment dot"
+  },
+  {
+   "node": "mount_screw_1",
+   "group": "mount",
+   "material": "stainless_steel",
+   "note": "mount ring screw"
+  },
+  {
+   "node": "mount_screw_2",
+   "group": "mount",
+   "material": "stainless_steel",
+   "note": "mount ring screw"
+  },
+  {
+   "node": "mount_screw_3",
+   "group": "mount",
+   "material": "stainless_steel",
+   "note": "mount ring screw"
+  },
+  {
+   "node": "mount_screw_4",
+   "group": "mount",
+   "material": "stainless_steel",
+   "note": "mount ring screw"
+  },
+  {
+   "node": "mount_screw_5",
+   "group": "mount",
+   "material": "stainless_steel",
+   "note": "mount ring screw"
+  },
+  {
+   "node": "mount_screw_6",
+   "group": "mount",
+   "material": "stainless_steel",
+   "note": "mount ring screw"
+  },
+  {
+   "node": "mount_lock_pin",
+   "group": "mount",
+   "material": "chrome_polished",
+   "note": "lens locking pin, flush with the flange"
+  },
+  {
+   "node": "mount_base_flange",
+   "group": "mount",
+   "material": "anodized_black",
+   "note": "black seating flange between ring and covering"
+  },
+  {
+   "node": "mount_spring_ring",
+   "group": "mount",
+   "material": "steel_spring_blued",
+   "note": "bayonet spring ring behind the flange"
+  },
+  {
+   "node": "mount_release_collar",
+   "group": "mount",
+   "material": "anodized_black",
+   "note": "lens release guard ring"
+  },
+  {
+   "node": "mount_release_button",
+   "group": "mount",
+   "material": "chrome_polished",
+   "note": "lens release button"
+  },
+  {
+   "node": "body_light_box",
+   "group": "body",
+   "material": "paint_matte_black",
+   "note": "matte-black light box with anti-reflection ribs"
+  },
+  {
+   "node": "body_shutter_frame",
+   "group": "body",
+   "material": "anodized_black",
+   "note": "shutter aperture frame"
+  },
+  {
+   "node": "body_shutter_blade_1",
+   "group": "body",
+   "material": "shutter_blade_dark",
+   "note": "focal-plane shutter blade (closed position)"
+  },
+  {
+   "node": "body_shutter_blade_2",
+   "group": "body",
+   "material": "shutter_blade_grey",
+   "note": "focal-plane shutter blade (closed position)"
+  },
+  {
+   "node": "body_shutter_blade_3",
+   "group": "body",
+   "material": "shutter_blade_grey",
+   "note": "focal-plane shutter blade (closed position)"
+  },
+  {
+   "node": "body_shutter_blade_4",
+   "group": "body",
+   "material": "shutter_blade_dark",
+   "note": "focal-plane shutter blade (closed position)"
+  },
+  {
+   "node": "glass_sensor_cover",
+   "group": "glass",
+   "material": "glass_sensor_cover",
+   "note": "sensor cover glass, rear face 1 mm ahead of the sensor"
+  },
+  {
+   "node": "sensor_package",
+   "group": "sensor",
+   "material": "ceramic_black",
+   "note": "ceramic sensor carrier"
+  },
+  {
+   "node": "sensor_die",
+   "group": "sensor",
+   "material": "sensor_silicon",
+   "note": "36 x 24 mm image sensor, active face at y=28"
+  },
+  {
+   "node": "sensor_bond_pads",
+   "group": "sensor",
+   "material": "gold_contact",
+   "note": "wire-bond pad rows either side of the die"
+  },
+  {
+   "node": "sensor_board_chips",
+   "group": "sensor",
+   "material": "ceramic_black",
+   "note": "ICs on the back of the sensor board"
+  },
+  {
+   "node": "sensor_board",
+   "group": "sensor",
+   "material": "pcb_green",
+   "note": "sensor board"
+  },
+  {
+   "node": "body_rf_roller",
+   "group": "body",
+   "material": "stainless_steel",
+   "note": "rangefinder cam-follower roller (behind the 9 mm lens clearance)"
+  },
+  {
+   "node": "body_rf_roller_arm",
+   "group": "body",
+   "material": "brass",
+   "note": "rangefinder roller fork and axle"
+  },
+  {
+   "node": "body_selector_lever",
+   "group": "body",
+   "material": "aluminum_silver_chrome",
+   "note": "frame-line / focus-assist selector lever"
+  },
+  {
+   "node": "body_selector_pivot",
+   "group": "body",
+   "material": "chrome_polished",
+   "note": "lever pivot screw"
+  },
+  {
+   "node": "body_selector_boss",
+   "group": "body",
+   "material": "anodized_black",
+   "note": "lever base washer"
+  },
+  {
+   "node": "body_front_fn_collar",
+   "group": "body",
+   "material": "aluminum_silver_chrome",
+   "note": "front function button collar"
+  },
+  {
+   "node": "body_front_fn_button",
+   "group": "body",
+   "material": "anodized_black",
+   "note": "front function button"
+  },
+  {
+   "node": "body_front_grip",
+   "group": "body",
+   "material": "leatherette_black",
+   "note": "low finger ridge under the covering"
+  },
+  {
+   "node": "strap_lug_left",
+   "group": "strap",
+   "material": "stainless_steel",
+   "note": "strap lug post and eyelet"
+  },
+  {
+   "node": "strap_lug_plate_left",
+   "group": "strap",
+   "material": "anodized_black",
+   "note": "anti-scuff washer under the lug"
+  },
+  {
+   "node": "strap_lug_right",
+   "group": "strap",
+   "material": "stainless_steel",
+   "note": "strap lug post and eyelet"
+  },
+  {
+   "node": "strap_lug_plate_right",
+   "group": "strap",
+   "material": "anodized_black",
+   "note": "anti-scuff washer under the lug"
+  },
+  {
+   "node": "rear_lcd_bezel",
+   "group": "rear",
+   "material": "anodized_black",
+   "note": "LCD frame, 0.45 mm proud"
+  },
+  {
+   "node": "glass_lcd",
+   "group": "glass",
+   "material": "glass_lcd",
+   "note": "LCD cover glass"
+  },
+  {
+   "node": "rear_lcd_panel",
+   "group": "rear",
+   "material": "lcd_panel",
+   "note": "3.0 in display panel, 0.1 mm air gap under the glass"
+  },
+  {
+   "node": "rear_lcd_active",
+   "group": "rear",
+   "material": "lcd_screen_active",
+   "note": "active area 63.4 x 42.3 mm (3 in, 3:2)"
+  },
+  {
+   "node": "rear_button_play",
+   "group": "rear",
+   "material": "anodized_black",
+   "note": "rear PLAY button"
+  },
+  {
+   "node": "rear_button_play_legend",
+   "group": "rear",
+   "material": "paint_white_fill",
+   "note": "button legend paint"
+  },
+  {
+   "node": "rear_button_play_collar",
+   "group": "rear",
+   "material": "aluminum_silver_chrome",
+   "note": "button trim ring"
+  },
+  {
+   "node": "rear_button_lv",
+   "group": "rear",
+   "material": "anodized_black",
+   "note": "rear LV button"
+  },
+  {
+   "node": "rear_button_lv_legend",
+   "group": "rear",
+   "material": "paint_white_fill",
+   "note": "button legend paint"
+  },
+  {
+   "node": "rear_button_lv_collar",
+   "group": "rear",
+   "material": "aluminum_silver_chrome",
+   "note": "button trim ring"
+  },
+  {
+   "node": "rear_button_menu",
+   "group": "rear",
+   "material": "anodized_black",
+   "note": "rear MENU button"
+  },
+  {
+   "node": "rear_button_menu_legend",
+   "group": "rear",
+   "material": "paint_white_fill",
+   "note": "button legend paint"
+  },
+  {
+   "node": "rear_button_menu_collar",
+   "group": "rear",
+   "material": "aluminum_silver_chrome",
+   "note": "button trim ring"
+  },
+  {
+   "node": "rear_dpad_ring",
+   "group": "rear",
+   "material": "anodized_black",
+   "note": "four-way pad"
+  },
+  {
+   "node": "rear_dpad_arrows",
+   "group": "rear",
+   "material": "paint_white_fill",
+   "note": "direction arrows paint"
+  },
+  {
+   "node": "rear_dpad_center",
+   "group": "rear",
+   "material": "aluminum_silver_chrome",
+   "note": "pad centre button"
+  },
+  {
+   "node": "rear_dpad_collar",
+   "group": "rear",
+   "material": "aluminum_silver_chrome",
+   "note": "pad trim ring"
+  },
+  {
+   "node": "rear_status_led",
+   "group": "rear",
+   "material": "led_lens_green",
+   "note": "status LED"
+  },
+  {
+   "node": "rear_thumb_rest",
+   "group": "rear",
+   "material": "leatherette_black",
+   "note": "sculpted thumb rest under the covering"
+  },
+  {
+   "node": "rear_thumb_wheel",
+   "group": "rear",
+   "material": "aluminum_silver_chrome",
+   "note": "rear thumb wheel, knurled, let into the top plate"
+  }
+ ],
+ "explode_hints": {
+  "note": "offsets in mm in model coords (Z up, lens toward -Y); apply per node name prefix, most specific prefix wins",
+  "prefix_offsets_mm": {
+   "top_": [
+    0,
+    0,
+    34
+   ],
+   "dial_": [
+    0,
+    0,
+    52
+   ],
+   "top_hotshoe": [
+    0,
+    0,
+    46
+   ],
+   "top_shutter_button": [
+    0,
+    0,
+    56
+   ],
+   "top_power": [
+    0,
+    0,
+    46
+   ],
+   "top_vf_bezel": [
+    0,
+    -22,
+    34
+   ],
+   "top_rf_bezel": [
+    0,
+    -22,
+    34
+   ],
+   "top_illum_bezel": [
+    0,
+    -22,
+    34
+   ],
+   "glass_vf_window": [
+    0,
+    -30,
+    34
+   ],
+   "glass_rf_window": [
+    0,
+    -30,
+    34
+   ],
+   "glass_illum_window": [
+    0,
+    -30,
+    34
+   ],
+   "glass_vf_prism": [
+    0,
+    0,
+    60
+   ],
+   "glass_eyepiece": [
+    0,
+    34,
+    34
+   ],
+   "rear_eyepiece_bezel": [
+    0,
+    26,
+    34
+   ],
+   "body_vf": [
+    0,
+    0,
+    48
+   ],
+   "body_rf_pocket": [
+    0,
+    -10,
+    34
+   ],
+   "body_illum_diffuser": [
+    0,
+    -12,
+    34
+   ],
+   "bottom_": [
+    0,
+    0,
+    -30
+   ],
+   "bottom_battery_door": [
+    0,
+    0,
+    -42
+   ],
+   "bottom_door": [
+    0,
+    0,
+    -48
+   ],
+   "bottom_screw": [
+    0,
+    0,
+    -40
+   ],
+   "mount_ring": [
+    0,
+    -46,
+    0
+   ],
+   "mount_screw": [
+    0,
+    -58,
+    0
+   ],
+   "mount_index_dot": [
+    0,
+    -46,
+    0
+   ],
+   "mount_base_flange": [
+    0,
+    -34,
+    0
+   ],
+   "mount_spring_ring": [
+    0,
+    -24,
+    0
+   ],
+   "mount_release": [
+    0,
+    -30,
+    0
+   ],
+   "body_covering": [
+    0,
+    0,
+    0
+   ],
+   "body_chassis": [
+    0,
+    0,
+    0
+   ],
+   "body_light_box": [
+    0,
+    -14,
+    0
+   ],
+   "body_battery": [
+    0,
+    0,
+    -62
+   ],
+   "body_memory_card": [
+    0,
+    0,
+    -58
+   ],
+   "body_rf_roller": [
+    0,
+    -14,
+    0
+   ],
+   "body_shutter": [
+    0,
+    60,
+    0
+   ],
+   "glass_sensor_cover": [
+    0,
+    72,
+    0
+   ],
+   "sensor_": [
+    0,
+    84,
+    0
+   ],
+   "body_selector": [
+    0,
+    -20,
+    0
+   ],
+   "body_front_fn": [
+    0,
+    -20,
+    0
+   ],
+   "rear_": [
+    0,
+    110,
+    0
+   ],
+   "glass_lcd": [
+    0,
+    122,
+    0
+   ],
+   "rear_lcd_panel": [
+    0,
+    102,
+    0
+   ],
+   "rear_lcd_active": [
+    0,
+    102,
+    0
+   ],
+   "rear_thumb_wheel": [
+    0,
+    20,
+    34
+   ],
+   "rear_thumb_rest": [
+    0,
+    0,
+    0
+   ],
+   "body_front_grip": [
+    0,
+    0,
+    0
+   ],
+   "body_battery_contacts": [
+    0,
+    0,
+    0
+   ],
+   "strap_lug_left": [
+    -16,
+    0,
+    34
+   ],
+   "strap_lug_plate_left": [
+    -10,
+    0,
+    34
+   ],
+   "strap_lug_right": [
+    16,
+    0,
+    34
+   ],
+   "strap_lug_plate_right": [
+    10,
+    0,
+    34
+   ]
+  }
+ },
+ "stats": {
+  "nodes": 108,
+  "triangles": 69594
+ },
+ "previews": [
+  "preview_front.png",
+  "preview_back.png",
+  "preview_top.png",
+  "preview_iso.png"
+ ]
+}

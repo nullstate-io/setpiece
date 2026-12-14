@@ -1,0 +1,186 @@
+{
+ "_test": {
+  "doc": "particles: .npy table (ring of coloured spheres + emissive tapered capsules -> proxy lights) and inline items (disc, quad, capsule)",
+  "info_ok": [
+   "particles: \\d+ emissive particles -> \\d+ proxy"
+  ]
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.5,
+   0.8
+  ],
+  "target": [
+   0,
+   0,
+   0.1
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.45,
+    0.45,
+    0.47
+   ],
+   "roughness": 0.6,
+   "no_clip": true
+  },
+  {
+   "name": "pm",
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "spark",
+   "base": [
+    0,
+    0,
+    0
+   ],
+   "roughness": 0.5
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 25
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ },
+ "particles": [
+  {
+   "file": "assets/particles.npy",
+   "materials": [
+    "pm",
+    "spark"
+   ],
+   "emit_lights": 4
+  },
+  {
+   "materials": [
+    "pm"
+   ],
+   "items": [
+    {
+     "type": "disc",
+     "pos": [
+      0,
+      0,
+      0.12
+     ],
+     "radius": 0.06,
+     "normal": [
+      0,
+      -1,
+      1
+     ],
+     "color": [
+      0.9,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "type": "quad",
+     "pos": [
+      0.12,
+      0,
+      0.08
+     ],
+     "radius": 0.04,
+     "normal": [
+      0,
+      -1,
+      0.3
+     ],
+     "color": [
+      0.2,
+      0.9,
+      0.2
+     ]
+    },
+    {
+     "type": "capsule",
+     "pos": [
+      -0.12,
+      0,
+      0.03
+     ],
+     "b": [
+      -0.12,
+      0,
+      0.2
+     ],
+     "radius": 0.02,
+     "color": [
+      0.2,
+      0.3,
+      0.9
+     ]
+    }
+   ]
+  }
+ ]
+}

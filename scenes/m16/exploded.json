@@ -1,0 +1,818 @@
+{
+ "name": "M16A1 exploded, all components, right-front three-quarter",
+ "subject": "models/m16/m16.glb",
+ "shot": "exploded",
+ "view": {
+  "azimuth": 15,
+  "elevation": 22,
+  "focal_mm": 100,
+  "fill": 0.95,
+  "dof": "deep"
+ },
+ "explode": {
+  "amount": 1.0,
+  "auto": false,
+  "groups": {
+   "^upper_receiver$": [
+    0,
+    0,
+    0.1
+   ],
+   "^upper_forward_assist_plunger$": [
+    -0.0417,
+    -0.0169,
+    0.1
+   ],
+   "^upper_rear_sight_aperture$": [
+    0.0,
+    0.0,
+    0.128
+   ],
+   "^upper_windage_drum$": [
+    0.0,
+    -0.028,
+    0.1
+   ],
+   "^upper_windage_screw_head$": [
+    0.0,
+    0.022,
+    0.1
+   ],
+   "^upper_dust_cover_pin$": [
+    0.052,
+    -0.045,
+    0.09
+   ],
+   "^upper_dust_cover$": [
+    0.0,
+    -0.045,
+    0.09
+   ],
+   "^upper_forward_assist_pin$": [
+    0.0,
+    0.0,
+    0.124
+   ],
+   "^upper_forward_assist_spring$": [
+    -0.0204,
+    -0.0082,
+    0.1
+   ],
+   "^upper_dust_cover_spring$": [
+    0.0,
+    -0.045,
+    0.112
+   ],
+   "^upper_dust_cover_clip$": [
+    0.066,
+    -0.045,
+    0.09
+   ],
+   "^upper_dust_cover_latch$": [
+    0.0,
+    -0.064,
+    0.09
+   ],
+   "^upper_rear_sight_spring$": [
+    0.0,
+    0.0,
+    0.114
+   ],
+   "^upper_windage_detent$": [
+    0.0,
+    -0.015,
+    0.1
+   ],
+   "^bcg_carrier$": [
+    -0.04,
+    0,
+    0.31
+   ],
+   "^bcg_bolt$": [
+    0.01,
+    0.0,
+    0.31
+   ],
+   "^bcg_extractor$": [
+    0.01,
+    -0.018,
+    0.31
+   ],
+   "^bcg_gas_key$": [
+    -0.04,
+    0.0,
+    0.332
+   ],
+   "^bcg_cam_pin$": [
+    -0.04,
+    0.0,
+    0.34
+   ],
+   "^bcg_firing_pin_retainer$": [
+    -0.04,
+    0.03,
+    0.31
+   ],
+   "^bcg_firing_pin$": [
+    -0.215,
+    0.0,
+    0.31
+   ],
+   "^bcg_gas_key_screw_front$": [
+    -0.04,
+    0.0,
+    0.352
+   ],
+   "^bcg_gas_key_screw_rear$": [
+    -0.04,
+    0.0,
+    0.352
+   ],
+   "^bcg_ejector$": [
+    0.034,
+    0.0,
+    0.31
+   ],
+   "^bcg_extractor_pin$": [
+    0.01,
+    0.0,
+    0.334
+   ],
+   "^bcg_gas_ring_1$": [
+    0.01,
+    0.0,
+    0.31
+   ],
+   "^bcg_gas_ring_2$": [
+    0.007,
+    0.0,
+    0.31
+   ],
+   "^bcg_gas_ring_3$": [
+    0.004,
+    0.0,
+    0.31
+   ],
+   "^ch_charging_handle$": [
+    -0.08,
+    0,
+    0.22
+   ],
+   "^ch_latch$": [
+    -0.08,
+    0.026,
+    0.22
+   ],
+   "^ch_latch_pin$": [
+    -0.08,
+    0.026,
+    0.24
+   ],
+   "^ch_latch_spring$": [
+    -0.08,
+    0.012,
+    0.22
+   ],
+   "^lower_receiver$": [
+    0,
+    0,
+    0
+   ],
+   "^lower_marking_fill_safe$": [
+    0,
+    0,
+    0
+   ],
+   "^lower_marking_fill_semi$": [
+    0,
+    0,
+    0
+   ],
+   "^lower_marking_fill_auto$": [
+    0,
+    0,
+    0
+   ],
+   "^lower_extension_ring$": [
+    0,
+    0,
+    0
+   ],
+   "^lower_buffer_tube$": [
+    0,
+    0,
+    0
+   ],
+   "^lower_buffer$": [
+    -0.02,
+    0,
+    0.1
+   ],
+   "^lower_buffer_bumper$": [
+    -0.04,
+    0,
+    0.1
+   ],
+   "^lower_buffer_spring$": [
+    -0.14,
+    0,
+    0.1
+   ],
+   "^lower_buffer_retainer$": [
+    0.0,
+    0.0,
+    0.026
+   ],
+   "^lower_pivot_detent$": [
+    0.0,
+    -0.02,
+    0.0
+   ],
+   "^lower_takedown_detent$": [
+    0.0,
+    -0.02,
+    0.0
+   ],
+   "^lower_mag_catch_spring$": [
+    0.0,
+    -0.018,
+    -0.0
+   ],
+   "^lower_pivot_pin$": [
+    0.0,
+    -0.042,
+    0.0
+   ],
+   "^lower_takedown_pin$": [
+    0.0,
+    -0.042,
+    0.0
+   ],
+   "^lower_selector$": [
+    0.0,
+    0.036,
+    0.0
+   ],
+   "^lower_bolt_catch$": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "^lower_bolt_catch_pin$": [
+    -0.024,
+    0.03,
+    -0.0
+   ],
+   "^lower_mag_catch$": [
+    0.0,
+    0.034,
+    0.0
+   ],
+   "^lower_mag_release_button$": [
+    0.0,
+    -0.032,
+    0.0
+   ],
+   "^lower_trigger$": [
+    0,
+    0,
+    0
+   ],
+   "^lower_trigger_guard$": [
+    0.0,
+    0.0,
+    -0.03
+   ],
+   "^lower_trigger_guard_pin$": [
+    0.0,
+    -0.03,
+    -0.03
+   ],
+   "^lower_trigger_guard_detent$": [
+    0.0,
+    -0.03,
+    -0.03
+   ],
+   "^lower_pistol_grip$": [
+    -0.045,
+    0,
+    -0.1
+   ],
+   "^lower_grip_cap$": [
+    -0.055,
+    0,
+    -0.125
+   ],
+   "^lower_grip_screw$": [
+    -0.07,
+    0,
+    -0.158
+   ],
+   "^lower_grip_lock_washer$": [
+    -0.063,
+    0,
+    -0.143
+   ],
+   "^mag_body$": [
+    0.03,
+    0,
+    -0.17
+   ],
+   "^mag_floorplate$": [
+    0.03,
+    0,
+    -0.21
+   ],
+   "^mag_spring$": [
+    0.13,
+    0,
+    -0.17
+   ],
+   "^mag_follower$": [
+    0.03,
+    0,
+    -0.12
+   ],
+   "^barrel_tube$": [
+    0.13,
+    0,
+    0
+   ],
+   "^barrel_extension$": [
+    0.08,
+    0,
+    0.0
+   ],
+   "^barrel_index_pin$": [
+    0.08,
+    0,
+    0.025
+   ],
+   "^barrel_nut$": [
+    0.13,
+    0,
+    0
+   ],
+   "^barrel_slip_ring$": [
+    0.13,
+    0,
+    0
+   ],
+   "^barrel_slip_ring_spring$": [
+    0.13,
+    0,
+    0
+   ],
+   "^barrel_snap_ring$": [
+    0.13,
+    0,
+    0
+   ],
+   "^barrel_front_sight_detent$": [
+    0.13,
+    0.0,
+    0.016
+   ],
+   "^barrel_handguard_cap$": [
+    0.13,
+    0,
+    0
+   ],
+   "^barrel_front_sight_base$": [
+    0.13,
+    0,
+    0
+   ],
+   "^barrel_front_sight_post$": [
+    0.13,
+    0.0,
+    0.028
+   ],
+   "^barrel_fsb_pin_rear$": [
+    0.13,
+    -0.03,
+    0.0
+   ],
+   "^barrel_fsb_pin_front$": [
+    0.13,
+    -0.03,
+    0.0
+   ],
+   "^barrel_gas_tube_pin$": [
+    0.13,
+    -0.026,
+    0.0
+   ],
+   "^barrel_front_sling_swivel$": [
+    0.13,
+    0.0,
+    -0.024
+   ],
+   "^barrel_swivel_rivet$": [
+    0.13,
+    -0.028,
+    0.0
+   ],
+   "^barrel_gas_tube$": [
+    0.13,
+    0,
+    0
+   ],
+   "^barrel_flash_hider$": [
+    0.195,
+    0,
+    0.0
+   ],
+   "^barrel_lock_washer$": [
+    0.165,
+    0,
+    0.0
+   ],
+   "^hg_heat_shield_left$": [
+    0.13,
+    0.1,
+    0.04
+   ],
+   "^hg_heat_shield_right$": [
+    0.13,
+    -0.1,
+    -0.04
+   ],
+   "^hg_left$": [
+    0.13,
+    0.19,
+    0.08
+   ],
+   "^hg_right$": [
+    0.13,
+    -0.19,
+    -0.08
+   ],
+   "^stock_body$": [
+    -0.17,
+    0,
+    0
+   ],
+   "^stock_buttplate$": [
+    -0.204,
+    0.0,
+    0.0
+   ],
+   "^stock_buttplate_screw$": [
+    -0.26,
+    0.0,
+    0.0
+   ],
+   "^stock_buttplate_door$": [
+    -0.222,
+    0.0,
+    0.0
+   ],
+   "^stock_door_hinge_pin$": [
+    -0.222,
+    -0.024,
+    0.0
+   ],
+   "^stock_door_latch$": [
+    -0.232,
+    0.0,
+    0.0
+   ],
+   "^stock_swivel_base$": [
+    -0.17,
+    0.0,
+    -0.022
+   ],
+   "^stock_sling_swivel$": [
+    -0.17,
+    0.0,
+    -0.036
+   ],
+   "^stock_swivel_screw$": [
+    -0.17,
+    0.0,
+    -0.058
+   ],
+   "^stock_swivel_screw_rear$": [
+    -0.17,
+    0.0,
+    -0.058
+   ],
+   "^sling_strap$": [
+    0.5,
+    -0.42,
+    -0.13
+   ],
+   "^sling_buckle$": [
+    0.5,
+    -0.42,
+    -0.13
+   ],
+   "^sling_keeper$": [
+    0.5,
+    -0.42,
+    -0.13
+   ]
+  }
+ },
+ "stage": "infinite_white",
+ "lighting": {
+  "rig": "top_down_soft"
+ },
+ "materials": {
+  "anodized_grey_black": {
+   "base": [
+    0.085,
+    0.088,
+    0.096
+   ],
+   "metallic": 0.8,
+   "roughness": 0.37,
+   "procs": [
+    {
+     "type": "anodized",
+     "color": [
+      0.085,
+      0.088,
+      0.096
+     ],
+     "roughness": 0.37,
+     "metallic": 0.8,
+     "blast": 0.6,
+     "lines": 0.12,
+     "mottle": 0.25
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0004
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.1,
+     "radius": 0.0004,
+     "scuff": 0.0,
+     "color": [
+      0.22,
+      0.225,
+      0.235
+     ],
+     "roughness": 0.4,
+     "contrast": 0.9
+    },
+    {
+     "type": "grime",
+     "amount": 0.3
+    }
+   ]
+  },
+  "parkerized_steel": {
+   "base": [
+    0.06,
+    0.066,
+    0.06
+   ],
+   "metallic": 0.5,
+   "roughness": 0.72,
+   "procs": [
+    {
+     "type": "parkerized",
+     "color": [
+      0.06,
+      0.066,
+      0.06
+     ],
+     "roughness": 0.72,
+     "metallic": 0.5,
+     "mottle": 0.35,
+     "oil": 0.08
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0004
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.1,
+     "radius": 0.0004,
+     "color": [
+      0.2,
+      0.205,
+      0.2
+     ],
+     "roughness": 0.45,
+     "contrast": 0.9
+    },
+    {
+     "type": "grime",
+     "amount": 0.4
+    }
+   ]
+  },
+  "steel_phosphate_dark": "steel_phosphate_dark",
+  "polymer_black": {
+   "base": [
+    0.015,
+    0.015,
+    0.017
+   ],
+   "metallic": 0,
+   "roughness": 0.5,
+   "specular": 1.0,
+   "sheen": 0.12,
+   "sheen_roughness": 0.5,
+   "procs": [
+    {
+     "type": "polymer_fiber",
+     "color": [
+      0.015,
+      0.015,
+      0.017
+     ],
+     "roughness": 0.5,
+     "flecks": 0.1,
+     "fleck_color": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "texture": 0.3,
+     "flow": 0.3
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0008
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.04,
+     "radius": 0.0008,
+     "contrast": 0.1,
+     "color": [
+      -1,
+      -1,
+      -1
+     ]
+    }
+   ]
+  },
+  "rubber_black": "rubber_black",
+  "aluminum_mag_grey": {
+   "base": [
+    0.19,
+    0.195,
+    0.2
+   ],
+   "metallic": 0.85,
+   "roughness": 0.5,
+   "procs": [
+    {
+     "type": "anodized",
+     "color": [
+      0.19,
+      0.195,
+      0.2
+     ],
+     "roughness": 0.5,
+     "metallic": 0.85,
+     "blast": 0.35,
+     "lines": 0.05
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0008
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.06,
+     "radius": 0.0004,
+     "scuff": 0.0,
+     "color": [
+      0.32,
+      0.325,
+      0.33
+     ],
+     "roughness": 0.45,
+     "contrast": 0.9
+    },
+    {
+     "type": "scratches",
+     "density": 0.1,
+     "direction": [
+      0,
+      0,
+      1
+     ],
+     "reveal": 0.1,
+     "color": [
+      0.3,
+      0.3,
+      0.31
+     ]
+    },
+    {
+     "type": "grime",
+     "amount": 0.3
+    }
+   ]
+  },
+  "chrome_bolt": {
+   "base": [
+    0.55,
+    0.56,
+    0.57
+   ],
+   "metallic": 1,
+   "roughness": 0.13,
+   "procs": [
+    {
+     "type": "polished_metal",
+     "color": [
+      0.55,
+      0.56,
+      0.57
+     ],
+     "roughness": 0.13,
+     "haze": 0.45,
+     "scratches": 0.5
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    }
+   ]
+  },
+  "aluminum_heat_shield": {
+   "base": [
+    0.55,
+    0.56,
+    0.57
+   ],
+   "metallic": 1,
+   "roughness": 0.5,
+   "procs": [
+    {
+     "type": "sandblasted",
+     "color": [
+      0.55,
+      0.56,
+      0.57
+     ],
+     "metallic": 1,
+     "roughness": 0.5
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    }
+   ]
+  },
+  "stainless_steel": "stainless_bead_blasted",
+  "spring_steel": "spring_steel",
+  "paint_white_fill": "paint_white_fill",
+  "paint_red_fill": "paint_red_fill",
+  "nylon_webbing.*": {
+   "base": [
+    0.022,
+    0.023,
+    0.022
+   ],
+   "roughness": 0.8,
+   "specular": 0.5,
+   "sheen": 0.3,
+   "sheen_roughness": 0.4,
+   "procs": [
+    {
+     "type": "fabric_weave",
+     "style": 2,
+     "thread_size": 0.0011,
+     "depth": 0.8,
+     "color_var": 0.25,
+     "fuzz": 0.2,
+     "sheen": 0.3
+    }
+   ]
+  }
+ },
+ "look": {
+  "name": "catalog_white",
+  "exposure": -0.4
+ },
+ "size": [
+  1800,
+  1200
+ ],
+ "quality": {
+  "preset": "final",
+  "spp": 32,
+  "min_spp": 12,
+  "adaptive": 0.02,
+  "max_depth": 8,
+  "clamp": 5.0,
+  "time_limit": 45
+ },
+ "qa": {
+  "rounds": 0
+ },
+ "seed": 1,
+ "output": "out/showcase/m16/exploded.png"
+}

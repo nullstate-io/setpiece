@@ -1,0 +1,22 @@
+{
+  "render": {"width": 480, "height": 320, "spp": 12, "max_depth": 4, "denoise": "none"},
+  "camera": {"pos": [0.3, -5.0, 1.3], "target": [0.2, 0, 1.0], "fov": 38},
+  "materials": [{"name": "floor", "base": [0.35, 0.35, 0.37], "roughness": 0.6},
+                {"name": "slat", "base": [0.08, 0.08, 0.08], "roughness": 0.7},
+                {"name": "ball", "base": [0.8, 0.3, 0.2], "roughness": 0.4}],
+  "primitives": [
+    {"type": "plane", "pos": [0, 0, 0], "size": [20, 20], "material": "floor"},
+    {"type": "box", "pos": [-1.2, 0, 2.2], "size": [0.04, 3, 0.16], "material": "slat"},
+    {"type": "box", "pos": [-1.2, 0, 1.9], "size": [0.04, 3, 0.16], "material": "slat"},
+    {"type": "box", "pos": [-1.2, 0, 1.6], "size": [0.04, 3, 0.16], "material": "slat"},
+    {"type": "box", "pos": [-1.2, 0, 1.3], "size": [0.04, 3, 0.16], "material": "slat"},
+    {"type": "box", "pos": [-1.2, 0, 1.0], "size": [0.04, 3, 0.16], "material": "slat"},
+    {"type": "box", "pos": [-1.2, 0, 0.7], "size": [0.04, 3, 0.16], "material": "slat"},
+    {"type": "sphere", "pos": [1.0, 0.2, 0.35], "radius": 0.35, "material": "ball"}
+  ],
+  "lights": [{"type": "spot", "pos": [-3.2, 0, 3.4], "target": [1.2, 0, 0.2], "cone": 38, "blend": 0.2, "power": 9000, "color": [1, 0.93, 0.8]}],
+  "env": {"type": "color", "color": [0, 0, 0]},
+  "volumes": [{"type": "fog", "name": "haze", "density": 0.12, "albedo": 0.95, "g": 0.35, "bmin": [-6, -4, 0], "bmax": [6, 4, 5]}],
+  "post": {"exposure": 0.0, "tonemap": "filmic"},
+  "output": {"image": "../out/volumes_shafts.png", "stats": "../out/volumes_shafts.stats.json"}
+}

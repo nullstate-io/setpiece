@@ -1,0 +1,147 @@
+{
+ "render": {
+  "width": 480,
+  "height": 320,
+  "spp": 12,
+  "max_depth": 4,
+  "denoise": "auto"
+ },
+ "camera": {
+  "pos": [
+   0.42,
+   -0.62,
+   0.12
+  ],
+  "target": [
+   0.09,
+   0,
+   0.04
+  ],
+  "fov": 30
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "dark",
+   "base": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "roughness": 0.7
+  }
+ ],
+ "models": [
+  {
+   "file": "models/samples/m1911.glb"
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0.086,
+    0,
+    -0.0216
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "pos": [
+    -0.45,
+    0.5,
+    0.25
+   ],
+   "target": [
+    0.1,
+    0,
+    0.0
+   ],
+   "size": [
+    0.4,
+    0.3
+   ],
+   "power": 12
+  },
+  {
+   "type": "rect",
+   "pos": [
+    0.5,
+    -0.4,
+    0.5
+   ],
+   "target": [
+    0.1,
+    0,
+    0.05
+   ],
+   "size": [
+    0.4,
+    0.4
+   ],
+   "power": 10
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.01,
+   0.012,
+   0.016
+  ]
+ },
+ "volumes": [
+  {
+   "type": "procedural",
+   "shape": "layer",
+   "name": "dry_ice",
+   "center": [
+    0.086,
+    0.0,
+    -0.0216
+   ],
+   "size": [
+    1.04,
+    1.04,
+    0.078
+   ],
+   "density": 102.56410256410257,
+   "albedo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "g": 0.7,
+   "multiscatter": 0.9,
+   "seed": 2,
+   "time": 0.0,
+   "resolution": 128,
+   "turbulence": 0.8,
+   "noise_scale": 0.12,
+   "max_steps": 48
+  }
+ ],
+ "post": {
+  "exposure": 0.0,
+  "tonemap": "filmic"
+ },
+ "output": {
+  "image": "out/volumes_dry_ice.png",
+  "stats": "out/volumes_dry_ice.stats.json"
+ }
+}

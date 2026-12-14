@@ -1,0 +1,13 @@
+// A deliberately under-lit render for the "diagnose from QA, fix without re-tracing" exercise:
+//   python3 -m setpiece render examples/ux_pistol_too_dark.json        -> status qa_errors, EXPOSURE_UNDER
+//   python3 -m setpiece regrade out/ux_pistol_too_dark.png --apply-qa -o out/ux_pistol_fixed.png    (post only)
+{
+  "subject": "models/samples/m1911.glb",
+  "shot": "three_quarter",
+  "lighting": {"rig": "softbox_key", "intensity": 0.04},
+  "qa": {"autofix": false},
+  "keep_aovs": true,
+  "quality": "draft",
+  "size": [1000, 667],
+  "output": "out/ux_pistol_too_dark.png"
+}

@@ -1,0 +1,155 @@
+{
+ "render": {
+  "width": 480,
+  "height": 320,
+  "spp": 12,
+  "max_depth": 4,
+  "denoise": "auto"
+ },
+ "camera": {
+  "pos": [
+   0.42,
+   -0.95,
+   0.3
+  ],
+  "target": [
+   0.12,
+   0,
+   0.19
+  ],
+  "fov": 30
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "dark",
+   "base": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "roughness": 0.7
+  }
+ ],
+ "models": [
+  {
+   "file": "models/samples/m1911.glb"
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0.086,
+    0,
+    -0.0216
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "pos": [
+    -0.5,
+    0.25,
+    0.45
+   ],
+   "target": [
+    0.1,
+    0,
+    0.2
+   ],
+   "size": [
+    0.4,
+    0.4
+   ],
+   "power": 28
+  },
+  {
+   "type": "rect",
+   "pos": [
+    0.6,
+    0.5,
+    0.5
+   ],
+   "target": [
+    0.1,
+    0,
+    0.2
+   ],
+   "size": [
+    0.3,
+    0.3
+   ],
+   "power": 14
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.01,
+   0.012,
+   0.016
+  ]
+ },
+ "volumes": [
+  {
+   "name": "steam",
+   "albedo": [
+    0.97,
+    0.97,
+    0.98
+   ],
+   "g": 0.6,
+   "multiscatter": 0.9,
+   "density": 25.64102564102564,
+   "type": "procedural",
+   "shape": "plume",
+   "center": [
+    0.2,
+    0.0,
+    0.11
+   ],
+   "size": [
+    0.195,
+    0.195,
+    0.28600000000000003
+   ],
+   "seed": 2,
+   "time": 0.0,
+   "wind": [
+    0.08,
+    0.0
+   ],
+   "turbulence": 0.9,
+   "resolution": 80,
+   "noise_scale": 0.4,
+   "detail_noise": {
+    "amount": 0.3,
+    "scale": 0.021666666666666667,
+    "seed": 2
+   }
+  }
+ ],
+ "post": {
+  "exposure": 0.0,
+  "tonemap": "filmic"
+ },
+ "output": {
+  "image": "out/volumes_steam.png",
+  "stats": "out/volumes_steam.stats.json"
+ }
+}

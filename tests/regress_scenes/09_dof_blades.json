@@ -1,0 +1,212 @@
+{
+ "_test": {
+  "doc": "thin-lens DOF: f/1.4 85 mm focused on the middle sphere, 6 aperture blades (hexagonal bokeh on the emissive beads behind)"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.6,
+   0.3
+  ],
+  "target": [
+   0,
+   0,
+   0.08
+  ],
+  "focal_mm": 85,
+  "fstop": 1.4,
+  "focus_point": [
+   0,
+   0,
+   0.06
+  ],
+  "blades": 6,
+  "blade_rotation": 15
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.45,
+    0.45,
+    0.47
+   ],
+   "roughness": 0.6,
+   "no_clip": true
+  },
+  {
+   "name": "diffuse",
+   "base": [
+    0.8,
+    0.25,
+    0.2
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "metal",
+   "base": [
+    0.95,
+    0.75,
+    0.45
+   ],
+   "metallic": 1,
+   "roughness": 0.2
+  },
+  {
+   "name": "bead",
+   "base": [
+    0,
+    0,
+    0
+   ],
+   "emission": [
+    1,
+    0.8,
+    0.5
+   ],
+   "emission_strength": 60
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.1,
+    -0.5,
+    0.06
+   ],
+   "radius": 0.06,
+   "material": "diffuse"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0,
+    0,
+    0.06
+   ],
+   "radius": 0.06,
+   "material": "metal"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.45,
+    1.6,
+    0.1
+   ],
+   "radius": 0.008,
+   "material": "bead"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.27,
+    1.6,
+    0.16
+   ],
+   "radius": 0.008,
+   "material": "bead"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.09000000000000002,
+    1.6,
+    0.22
+   ],
+   "radius": 0.008,
+   "material": "bead"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.09000000000000002,
+    1.6,
+    0.1
+   ],
+   "radius": 0.008,
+   "material": "bead"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.26999999999999996,
+    1.6,
+    0.16
+   ],
+   "radius": 0.008,
+   "material": "bead"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.4499999999999999,
+    1.6,
+    0.22
+   ],
+   "radius": 0.008,
+   "material": "bead"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 90
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ }
+}

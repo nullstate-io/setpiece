@@ -1,0 +1,505 @@
+{
+ "doc": "Volumetric effect presets: setpiece.volumes.build_effect(name, center, radius, out_dir, seed=1, **options) -> {'volumes': [...], 'lights': [...], 'notes': str}. Sizes are relative to the subject's bounding sphere. Core JSON reference: docs/VOLUMES.md.",
+ "effects": [
+  {
+   "name": "haze",
+   "doc": "Thin uniform haze in a box around the subject: makes light beams faintly visible, softens distance. Noise-free (closed form).",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "extent",
+     "doc": "half-size of the haze box in subject radii (default 8)"
+    },
+    {
+     "name": "g",
+     "doc": "forward scattering 0..0.9 (default 0.4)"
+    }
+   ]
+  },
+  {
+   "name": "fog",
+   "doc": "Thick uniform fog around the subject; lights get soft glowing halos. Optional patchiness.",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "extent",
+     "doc": "half-size of the fog box in subject radii (default 8)"
+    },
+    {
+     "name": "patchy",
+     "doc": "0..1 fbm patchiness (default 0 = uniform, noise-free)"
+    },
+    {
+     "name": "g",
+     "doc": "forward scattering (default 0.6)"
+    }
+   ]
+  },
+  {
+   "name": "ground_mist",
+   "doc": "Low mist hugging the ground around the subject, with holes and a soft uneven top.",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "thickness",
+     "doc": "mist height in subject radii (default 0.3)"
+    },
+    {
+     "name": "extent",
+     "doc": "half-width in subject radii (default 5)"
+    },
+    {
+     "name": "style",
+     "doc": "'layer' (patchy, default) or 'smooth' (analytic exponential height fog, noise-free)"
+    },
+    {
+     "name": "time",
+     "doc": "animation phase"
+    }
+   ]
+  },
+  {
+   "name": "god_rays",
+   "doc": "Haze tuned for visible light shafts. Pair with a spot light or sun shining through/around an occluder (blinds, the subject itself), ideally aimed partly toward the camera.",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "extent",
+     "doc": "half-size of the haze box in subject radii (default 8)"
+    },
+    {
+     "name": "g",
+     "doc": "forward scattering (default 0.55; higher = brighter shafts when looking toward the light)"
+    }
+   ]
+  },
+  {
+   "name": "smoke_plume",
+   "doc": "Rising column of grey smoke that widens and breaks up with height (chimney, smouldering, exhaust).",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "source",
+     "doc": "[x,y,z] where the smoke starts (default: top of the subject)"
+    },
+    {
+     "name": "height",
+     "doc": "plume height in subject radii (default 4)"
+    },
+    {
+     "name": "width",
+     "doc": "plume width at the top in subject radii (default 1.8)"
+    },
+    {
+     "name": "wind",
+     "doc": "[x,y] sideways lean at the top as a fraction of the height (default [0.15,0])"
+    },
+    {
+     "name": "turbulence",
+     "doc": "0..1 (default 0.7)"
+    },
+    {
+     "name": "time",
+     "doc": "animation phase (smoke scrolls upward)"
+    },
+    {
+     "name": "method",
+     "doc": "'grid' (default: numpy curl-noise puff generator writes a .npy into out_dir; best look) or 'procedural' (core bakes it, no files)"
+    }
+   ]
+  },
+  {
+   "name": "smoke_wisps",
+   "doc": "Thin curling ribbons of smoke drifting upward (incense, cigarette, a just-extinguished candle).",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "source",
+     "doc": "[x,y,z] base of the wisps (default: top of the subject)"
+    },
+    {
+     "name": "height",
+     "doc": "in subject radii (default 2.5)"
+    },
+    {
+     "name": "width",
+     "doc": "in subject radii (default 1.4)"
+    },
+    {
+     "name": "wind",
+     "doc": "[x,y] lean (default [0.1,0.05])"
+    },
+    {
+     "name": "time",
+     "doc": "animation phase"
+    },
+    {
+     "name": "method",
+     "doc": "'grid' (default, numpy streak-line generator) or 'procedural'"
+    }
+   ]
+  },
+  {
+   "name": "steam",
+   "doc": "Soft white steam rising and dissolving quickly (hot drink, kettle, vents). Bright and diffuse (multiple scattering).",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "source",
+     "doc": "[x,y,z] (default: top of the subject)"
+    },
+    {
+     "name": "height",
+     "doc": "in subject radii (default 2.2)"
+    },
+    {
+     "name": "width",
+     "doc": "in subject radii (default 1.5)"
+    },
+    {
+     "name": "wind",
+     "doc": "[x,y] lean (default [0.08,0])"
+    },
+    {
+     "name": "time",
+     "doc": "animation phase"
+    }
+   ]
+  },
+  {
+   "name": "dust_cloud",
+   "doc": "Billowing tan dust cloud low to the ground (impact, wheels, footsteps).",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "source",
+     "doc": "[x,y,z] centre of the cloud base (default: on the ground beside the subject)"
+    },
+    {
+     "name": "size",
+     "doc": "cloud width in subject radii (default 2.5)"
+    }
+   ]
+  },
+  {
+   "name": "gun_smoke",
+   "doc": "Small thin drifting wisp near a point, e.g. just in front of a muzzle after a shot. Give `source` = the muzzle position.",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "source",
+     "doc": "[x,y,z] the point the smoke hangs around (default: center)"
+    },
+    {
+     "name": "size",
+     "doc": "wisp size in subject radii (default 0.7)"
+    },
+    {
+     "name": "wind",
+     "doc": "[x,y] drift lean (default [0.25,0.1])"
+    },
+    {
+     "name": "time",
+     "doc": "animation phase"
+    },
+    {
+     "name": "method",
+     "doc": "'procedural' (default) or 'grid'"
+    }
+   ]
+  },
+  {
+   "name": "cloud",
+   "doc": "Cumulus-like cloud: bright billowy top, flatter base, soft multiple scattering. Centred on `center` (use `offset` to lift it).",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "size",
+     "doc": "cloud width in subject radii (default 3)"
+    },
+    {
+     "name": "offset",
+     "doc": "[x,y,z] shift of the cloud centre in subject radii (default [0,0,0])"
+    }
+   ]
+  },
+  {
+   "name": "fire",
+   "doc": "Flame (blackbody emission) + warm companion light that illuminates the surroundings + faint glow haze around it.",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "source",
+     "doc": "[x,y,z] base of the flame (default: on the ground beside the subject)"
+    },
+    {
+     "name": "height",
+     "doc": "flame height in subject radii (default 1.0)"
+    },
+    {
+     "name": "intensity",
+     "doc": "brightness multiplier of flame and light (default 1)"
+    },
+    {
+     "name": "temperature",
+     "doc": "peak kelvin (default 1900; 1500 deep orange, 2400 yellow-white)"
+    },
+    {
+     "name": "light",
+     "doc": "true/false add the companion sphere light (default true)"
+    },
+    {
+     "name": "glow",
+     "doc": "true/false add the glow haze (default true)"
+    },
+    {
+     "name": "wind",
+     "doc": "[x,y] lean"
+    },
+    {
+     "name": "time",
+     "doc": "animation phase (flicker)"
+    }
+   ]
+  },
+  {
+   "name": "embers_glow",
+   "doc": "Low orange glow of embers / hot coals: a soft emissive bed with a dim warm light, no visible flame.",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "source",
+     "doc": "[x,y,z] centre of the ember bed (default: ground beside the subject)"
+    },
+    {
+     "name": "size",
+     "doc": "bed width in subject radii (default 1.2)"
+    },
+    {
+     "name": "intensity",
+     "doc": "brightness multiplier (default 1)"
+    }
+   ]
+  },
+  {
+   "name": "dry_ice",
+   "doc": "Dense white fog pouring over the floor (stage dry ice): thin, heavy, strongly lit, opaque in places.",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "thickness",
+     "doc": "layer height in subject radii (default 0.3)"
+    },
+    {
+     "name": "extent",
+     "doc": "half-width in subject radii (default 4)"
+    },
+    {
+     "name": "time",
+     "doc": "animation phase"
+    }
+   ]
+  },
+  {
+   "name": "underwater",
+   "doc": "Blue-green water volume: red light is absorbed first, distance fades to teal, sun/spot beams show as shafts.",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "extent",
+     "doc": "half-size of the water box in subject radii (default 10)"
+    },
+    {
+     "name": "visibility",
+     "doc": "distance in subject radii at which things fade out (default 12)"
+    }
+   ]
+  },
+  {
+   "name": "atmosphere_depth",
+   "doc": "Aerial perspective for large scenes: distant things get paler and bluer; thins out with height.",
+   "options": [
+    {
+     "name": "density",
+     "doc": "multiplier on the preset's density (default 1.0; 0.5 = thinner, 2 = thicker)"
+    },
+    {
+     "name": "albedo",
+     "doc": "[r,g,b] scattering colour override (white fog ~0.95, grey smoke ~0.5, black smoke ~0.15)"
+    },
+    {
+     "name": "ground_z",
+     "doc": "world height of the ground (default: center.z - radius)"
+    },
+    {
+     "name": "visibility",
+     "doc": "distance in subject radii with ~63% fade (default 40)"
+    },
+    {
+     "name": "scale_height",
+     "doc": "height in subject radii over which the air thins by e (default 15)"
+    }
+   ]
+  }
+ ],
+ "core_volume_types": {
+  "fog": "uniform / exponential-height / noisy fog: density, albedo, g, bmin, bmax, height_falloff, height_ref, noise_amount, noise_scale, noise_speed, time, seed",
+  "grid": "density grid from float32 .npy [nz,ny,nx]: file, bmin, bmax, density_scale, albedo, g, emission, emission_file, temperature_file, blackbody, detail_noise, interp",
+  "procedural": "built-in shapes baked at load: shape = plume | cloud | wisp | sphere_puff | layer | flame; center, size, seed, density, turbulence, noise_scale, wind, time, temperature, resolution",
+  "common": "extinction_tint, emission_strength, emission_visibility, multiscatter, max_distance, step_scale, max_steps, samples"
+ }
+}

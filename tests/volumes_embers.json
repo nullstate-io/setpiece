@@ -1,0 +1,155 @@
+{
+ "render": {
+  "width": 480,
+  "height": 320,
+  "spp": 12,
+  "max_depth": 4,
+  "denoise": "auto"
+ },
+ "camera": {
+  "pos": [
+   0.42,
+   -0.62,
+   0.12
+  ],
+  "target": [
+   0.09,
+   0,
+   0.04
+  ],
+  "fov": 30
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "dark",
+   "base": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "roughness": 0.7
+  }
+ ],
+ "models": [
+  {
+   "file": "models/samples/m1911.glb"
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0.086,
+    0,
+    -0.0216
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "pos": [
+    0.5,
+    -0.4,
+    0.5
+   ],
+   "target": [
+    0.1,
+    0,
+    0.05
+   ],
+   "size": [
+    0.4,
+    0.4
+   ],
+   "power": 1.5
+  },
+  {
+   "type": "disk",
+   "name": "embers_light",
+   "pos": [
+    -0.1,
+    -0.08,
+    -0.0138
+   ],
+   "target": [
+    -0.1,
+    -0.08,
+    0.9784
+   ],
+   "radius": 0.062400000000000004,
+   "color": [
+    1.0,
+    0.36,
+    0.09
+   ],
+   "power": 2.1902399999999997,
+   "camera_visible": false,
+   "reflect_visible": false
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.01,
+   0.012,
+   0.016
+  ]
+ },
+ "volumes": [
+  {
+   "type": "procedural",
+   "shape": "sphere_puff",
+   "name": "embers_glow",
+   "center": [
+    -0.1,
+    -0.08,
+    -0.0028800000000000006
+   ],
+   "size": [
+    0.156,
+    0.156,
+    0.0468
+   ],
+   "seed": 1,
+   "density": 9.615384615384615,
+   "albedo": [
+    0.3,
+    0.2,
+    0.15
+   ],
+   "emission": [
+    1.0,
+    0.33,
+    0.07
+   ],
+   "emission_strength": 115.38461538461539,
+   "turbulence": 1.0,
+   "noise_scale": 0.18,
+   "resolution": 64,
+   "emission_visibility": "camera"
+  }
+ ],
+ "post": {
+  "exposure": 0.0,
+  "tonemap": "filmic"
+ },
+ "output": {
+  "image": "out/volumes_embers.png",
+  "stats": "out/volumes_embers.stats.json"
+ }
+}

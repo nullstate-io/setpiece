@@ -1,0 +1,20 @@
+build/
+out/
+dist/
+assets/sets/
+__pycache__/
+*.pyc
+*.egg-info/
+# render buffers; test fixtures under tests/regress_scenes/assets are kept
+*.npy
+!tests/regress_scenes/assets/*.npy
+*.core.json
+*.result.json
+*.stats.json
+# large showcase models are fetched, not committed (scripts/fetch_models.sh)
+models/bust_a/bust_a.glb
+models/bust_b/bust_b.glb
+models/*/cache/
+models/*/third_party/
+setpiece/setpiece_core
+setpiece/setpiece_core.buildinfo.json

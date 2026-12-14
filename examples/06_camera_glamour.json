@@ -1,0 +1,11 @@
+// Two models that share a coordinate system (body + lens) stay assembled. Dark acrylic stage, strip lights,
+// focus on the front of the lens, a little haze if the effects modules are installed (skipped with a warning if not).
+{
+  "subject": ["camera_body", "camera_lens"],
+  "shot": "glamour_glass",
+  "view": {"azimuth": 38, "elevation": 12, "fill": 0.72, "focus_on": "glass_element_1"},
+  "effects": [{"type": "haze", "density": 0.3}],
+  "look": {"name": "glamour", "exposure": 0.2},
+  "quality": "draft",
+  "output": "out/ex_camera_glamour.png"
+}

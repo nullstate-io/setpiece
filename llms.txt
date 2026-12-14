@@ -1,0 +1,47 @@
+# Setpiece
+
+> Headless CPU path tracer and scene tool for AI callers. One JSON scene in (`python3 -m setpiece render scene.json`), one PNG plus one JSON result with machine QA out. Presets for shots, stages, 3D sets, lighting, materials, effects and looks; exact framing; post-only re-grading; errors with closest-match suggestions and paste-able fixes.
+
+Start with SKILL.md. Everything the tool knows about itself is also printed by `python3 -m setpiece spec [topic]` (topics: overview, scene, shots, stages, sets, lighting, environments, materials, procs, effects, looks, post, quality, qa, core; add `--json` for machine-readable output).
+
+## Start here
+
+- [SKILL.md](SKILL.md): the one file to load. Quick start, annotated scene, choosing shot / stage / lighting / materials / look per subject, reading `status` / `next` / QA issues, cheap iteration (dry-run, draft, regrade), measured timings, pitfalls, how to extend.
+- [docs/TUTORIAL.md](docs/TUTORIAL.md): eight jobs on one model with the real commands and result excerpts (hero, materials, catalogue + cut-out, exploded + section, haze / sparks, diagnose and fix exposure post-only, turntable + contact sheet, 3D set).
+- [docs/COOKBOOK.md](docs/COOKBOOK.md): 35 short recipes (framing, materials, light, sets, assemblies, effects, re-grading, time budget).
+- [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md): symptom, cause, fix; error and warning codes.
+
+## Commands
+
+- `python3 -m setpiece quick model.glb [--shot hero] [--size 900] [--out x.png] [--dry-run]`: zero-config render.
+- `python3 -m setpiece render scene.json [--set key=value] [--quality draft] [--out x.png] [--dry-run] [--time-limit N]`: render a scene file (`--time-limit`: best image in N seconds).
+- `python3 -m setpiece regrade x.png [--exposure +1] [--look name] [--set key=value] [--apply-qa] [-o y.png]`: post-only change, no re-trace (needs `"keep_aovs": true`).
+- `python3 -m setpiece check x.png`: re-run QA. `python3 -m setpiece info model.glb`: nodes, materials, size. `python3 -m setpiece materials <word>`: search presets.
+- `python3 -m setpiece sheet a.png b.png -o sheet.png`: contact sheet. `python3 -m setpiece turntable scene.json --frames 24 -o turn.mp4`: spin video.
+- `python3 -m setpiece doctor`: installation check. `python3 -m setpiece.mcp_server`: MCP server over stdio.
+
+## Reference
+
+- [docs/SCENE_SPEC.md](docs/SCENE_SPEC.md): the high-level scene format (what `setpiece render` accepts).
+- [docs/CORE_SCENE_FORMAT.md](docs/CORE_SCENE_FORMAT.md): the resolved low-level scene the C core renders (`result.core_scene`).
+- [docs/QA.md](docs/QA.md): QA report, issue codes, metrics, intent, fix actions, the fix loop.
+- [docs/LIGHTING.md](docs/LIGHTING.md): light types, rigs, procedural environments.
+- [docs/POST.md](docs/POST.md): tone mapping, grading, bloom, denoising, looks.
+- [docs/VOLUMES.md](docs/VOLUMES.md), [docs/PARTICLES.md](docs/PARTICLES.md): atmosphere and particle effects.
+- [docs/SETS.md](docs/SETS.md): built 3D environments.
+- [docs/MCP.md](docs/MCP.md): MCP tools. [docs/INSTALL.md](docs/INSTALL.md): build and install. [docs/PERF.md](docs/PERF.md): core performance.
+- [README.md](README.md): overview, architecture diagram, credits and licences.
+
+## Examples and tests
+
+- [examples/](examples/): `01_minimal_hero.json` ... `08_turntable.json`, `set_*.json`, and the tutorial scenes `ux_pistol_*.json`.
+- `python3 tests/ux_names_sweep.py`: every preset name resolves and the common mistakes give the documented messages.
+- `python3 tests/ux_docs_commands.py`: every scene block and command printed in the docs works.
+- `python3 tests/frontend_smoke.py`, `python3 tests/qa_selftest.py`: front-end and QA regression tests.
+
+## Optional
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): module ownership and rules for contributors.
+- [docs/MODELING_BRIEF.md](docs/MODELING_BRIEF.md): conventions for GLB models and manifests.
+- [docs/GUIDE.md](docs/GUIDE.md): the user guide, from install to finished image.
+- [docs/FEATURE_AUDIT.md](docs/FEATURE_AUDIT.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md), [CHANGELOG.md](CHANGELOG.md): what was verified, what is still weak, what changed.

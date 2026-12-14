@@ -1,0 +1,197 @@
+{
+ "_test": {
+  "doc": "surface procedural family: brushed_metal+edge_wear box, parkerized+scratches sphere, painted+dust sphere, knurl_bump"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.6,
+   0.55
+  ],
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.45,
+    0.45,
+    0.47
+   ],
+   "roughness": 0.6,
+   "no_clip": true
+  },
+  {
+   "name": "brushed",
+   "base": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "metallic": 1,
+   "roughness": 0.3,
+   "procs": [
+    {
+     "type": "brushed_metal"
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.8
+    }
+   ]
+  },
+  {
+   "name": "park",
+   "base": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "metallic": 1,
+   "roughness": 0.6,
+   "procs": [
+    {
+     "type": "parkerized"
+    },
+    {
+     "type": "scratches",
+     "density": 0.6
+    },
+    {
+     "type": "knurl_bump",
+     "pitch": 0.01
+    }
+   ]
+  },
+  {
+   "name": "paint",
+   "base": [
+    0.7,
+    0.1,
+    0.1
+   ],
+   "roughness": 0.3,
+   "procs": [
+    {
+     "type": "painted",
+     "color": [
+      0.7,
+      0.1,
+      0.1
+     ],
+     "flakes": 0.5
+    },
+    {
+     "type": "dust",
+     "amount": 0.6
+    }
+   ]
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "box",
+   "pos": [
+    -0.32,
+    0,
+    0.11
+   ],
+   "size": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "yaw": 30,
+   "material": "brushed"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "park"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "paint"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 90
+  }
+ ],
+ "env": {
+  "type": "gradient",
+  "top": [
+   0.3,
+   0.3,
+   0.35
+  ],
+  "bottom": [
+   0.05,
+   0.05,
+   0.05
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ }
+}

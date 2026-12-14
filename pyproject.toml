@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "setpiece"
+dynamic = ["version"]
+description = "Setpiece: studio renders of 3D models from one scene file. A headless CPU path tracer that checks its own images, built for AI agents (C core, Python front end, MCP server)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "The Setpiece authors" }]
+keywords = ["rendering", "path tracing", "product visualization", "glb", "gltf", "mcp", "ai agents", "headless"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Multimedia :: Graphics :: 3D Rendering",
+]
+dependencies = ["numpy>=1.22", "Pillow>=9.1"]
+
+[project.urls]
+Homepage = "https://github.com/nullstate-io/setpiece"
+Documentation = "https://github.com/nullstate-io/setpiece/blob/main/docs/GUIDE.md"
+Issues = "https://github.com/nullstate-io/setpiece/issues"
+
+[project.optional-dependencies]
+# each one is optional; `setpiece doctor` says what is lost without it
+render = ["opencv-python-headless", "pyyaml", "trimesh", "oidn"]
+yaml = ["pyyaml"]
+qa = ["opencv-python-headless"]
+sets = ["trimesh"]
+modeling = ["scipy", "scikit-image", "trimesh"]
+denoise = ["oidn"]
+all = ["opencv-python-headless", "pyyaml", "trimesh", "oidn", "scipy", "scikit-image"]
+
+[project.scripts]
+setpiece = "setpiece.cli:main"
+setpiece-mcp = "setpiece.mcp_server:main"
+
+[tool.setuptools]
+packages = ["setpiece"]
+
+[tool.setuptools.dynamic]
+version = { attr = "setpiece.__version__" }
+
+[tool.setuptools.package-data]
+# data presets, and the core binary when it has been copied next to the package (`make bundle-core`)
+setpiece = ["data/*.json", "setpiece_core", "setpiece_core.buildinfo.json"]

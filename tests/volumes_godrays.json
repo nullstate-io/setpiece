@@ -1,0 +1,208 @@
+{
+ "render": {
+  "width": 480,
+  "height": 320,
+  "spp": 12,
+  "max_depth": 4,
+  "denoise": "auto"
+ },
+ "camera": {
+  "pos": [
+   0.5,
+   -0.95,
+   0.22
+  ],
+  "target": [
+   0.05,
+   0,
+   0.14
+  ],
+  "fov": 30
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "dark",
+   "base": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "roughness": 0.7
+  }
+ ],
+ "models": [
+  {
+   "file": "models/samples/m1911.glb"
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0.086,
+    0,
+    -0.0216
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "box",
+   "pos": [
+    -0.22,
+    0.0,
+    0.1
+   ],
+   "size": [
+    0.012,
+    0.9,
+    0.035
+   ],
+   "material": "dark"
+  },
+  {
+   "type": "box",
+   "pos": [
+    -0.22,
+    0.0,
+    0.17
+   ],
+   "size": [
+    0.012,
+    0.9,
+    0.035
+   ],
+   "material": "dark"
+  },
+  {
+   "type": "box",
+   "pos": [
+    -0.22,
+    0.0,
+    0.24000000000000002
+   ],
+   "size": [
+    0.012,
+    0.9,
+    0.035
+   ],
+   "material": "dark"
+  },
+  {
+   "type": "box",
+   "pos": [
+    -0.22,
+    0.0,
+    0.31000000000000005
+   ],
+   "size": [
+    0.012,
+    0.9,
+    0.035
+   ],
+   "material": "dark"
+  },
+  {
+   "type": "box",
+   "pos": [
+    -0.22,
+    0.0,
+    0.38
+   ],
+   "size": [
+    0.012,
+    0.9,
+    0.035
+   ],
+   "material": "dark"
+  },
+  {
+   "type": "box",
+   "pos": [
+    -0.22,
+    0.0,
+    0.45000000000000007
+   ],
+   "size": [
+    0.012,
+    0.9,
+    0.035
+   ],
+   "material": "dark"
+  }
+ ],
+ "lights": [
+  {
+   "type": "spot",
+   "pos": [
+    -0.75,
+    0.1,
+    0.62
+   ],
+   "target": [
+    0.25,
+    -0.02,
+    0.0
+   ],
+   "cone": 40,
+   "blend": 0.2,
+   "power": 420,
+   "color": [
+    1,
+    0.92,
+    0.78
+   ]
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.004,
+   0.005,
+   0.008
+  ]
+ },
+ "volumes": [
+  {
+   "type": "fog",
+   "name": "god_rays",
+   "density": 0.38461538461538464,
+   "albedo": [
+    0.95,
+    0.96,
+    0.98
+   ],
+   "g": 0.55,
+   "bmin": [
+    -0.9540000000000001,
+    -1.04,
+    -0.0216
+   ],
+   "bmax": [
+    1.1260000000000001,
+    1.04,
+    2.0584000000000002
+   ]
+  }
+ ],
+ "post": {
+  "exposure": 0.0,
+  "tonemap": "filmic"
+ },
+ "output": {
+  "image": "out/volumes_godrays.png",
+  "stats": "out/volumes_godrays.stats.json"
+ }
+}

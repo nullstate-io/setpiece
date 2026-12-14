@@ -1,0 +1,9 @@
+{
+  // Rifle laid flat on the gunsmith bench under the pendant lamp.
+  "subject": [{"file": "models/m16/m16.glb", "lay_flat": true}],
+  "shot": "high_angle",
+  "set": "workshop_bench",
+  "view": {"azimuth": 20, "elevation": 32, "fill": 0.55},
+  "quality": "draft",
+  "output": "out/set_workshop_m16.png"
+}

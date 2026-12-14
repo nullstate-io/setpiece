@@ -1,0 +1,165 @@
+{
+ "_test": {
+  "doc": "homogeneous fog + .npy density grid lit by a spot light: visible cone shaft, puff shadows the floor"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.6,
+   0.55
+  ],
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.45,
+    0.45,
+    0.47
+   ],
+   "roughness": 0.6,
+   "no_clip": true
+  },
+  {
+   "name": "diffuse",
+   "base": [
+    0.8,
+    0.25,
+    0.2
+   ],
+   "roughness": 0.7
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.3,
+    0.1,
+    0.1
+   ],
+   "radius": 0.1,
+   "material": "diffuse"
+  }
+ ],
+ "lights": [
+  {
+   "type": "spot",
+   "pos": [
+    -0.7,
+    0,
+    1.0
+   ],
+   "target": [
+    0.1,
+    0,
+    0
+   ],
+   "cone": 28,
+   "blend": 0.3,
+   "power": 500
+  },
+  {
+   "type": "rect",
+   "pos": [
+    0.8,
+    -1.2,
+    0.9
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.5,
+    0.5
+   ],
+   "power": 15
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ },
+ "volumes": [
+  {
+   "type": "fog",
+   "name": "haze",
+   "density": 0.6,
+   "albedo": 0.9,
+   "g": 0.4,
+   "bmin": [
+    -1.5,
+    -1.5,
+    0
+   ],
+   "bmax": [
+    1.5,
+    1.5,
+    1.4
+   ]
+  },
+  {
+   "type": "grid",
+   "name": "puff",
+   "file": "assets/puff.npy",
+   "density": 25,
+   "albedo": [
+    0.9,
+    0.9,
+    0.95
+   ],
+   "bmin": [
+    -0.25,
+    -0.2,
+    0.05
+   ],
+   "bmax": [
+    0.15,
+    0.2,
+    0.45
+   ]
+  }
+ ]
+}

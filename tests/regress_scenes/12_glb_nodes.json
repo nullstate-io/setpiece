@@ -1,0 +1,173 @@
+{
+ "_test": {
+  "doc": "GLB load (Y-up -> Z-up) with a model transform, per-node transform (lid lifted), hide (green cube must be absent), node material override (tower -> metal), material_map, same-name replacement (mat_base)"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0.6,
+   -1.7,
+   0.9
+  ],
+  "target": [
+   0,
+   0,
+   0.15
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.45,
+    0.45,
+    0.47
+   ],
+   "roughness": 0.6,
+   "no_clip": true
+  },
+  {
+   "name": "metal",
+   "base": [
+    0.95,
+    0.75,
+    0.45
+   ],
+   "metallic": 1,
+   "roughness": 0.2
+  },
+  {
+   "name": "mat_base",
+   "base": [
+    0.15,
+    0.5,
+    0.2
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "purple",
+   "base": [
+    0.5,
+    0.1,
+    0.6
+   ],
+   "roughness": 0.4
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 90
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ },
+ "models": [
+  {
+   "file": "assets/parts.glb",
+   "transform": [
+    0.9,
+    0,
+    0,
+    0,
+    0,
+    0.9,
+    0,
+    0,
+    0,
+    0,
+    0.9,
+    0.0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "material_map": {
+    "mat_lid": "purple"
+   },
+   "nodes": {
+    "lid": {
+     "transform": [
+      1,
+      0,
+      0,
+      0.18,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0.16,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    "hidden_part": {
+     "hide": true
+    },
+    "tower": {
+     "material": "metal"
+    }
+   }
+  }
+ ]
+}

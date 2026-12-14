@@ -1,0 +1,9 @@
+// Dead-on catalogue profile on white with a soft contact shadow. For the cut-out variant run with
+//   --set 'stage={"name":"transparent","shadow":true}' --out out/ux_pistol_catalog_alpha.png
+{
+  "subject": "models/samples/m1911.glb",
+  "shot": "catalog_profile",
+  "quality": "draft",
+  "size": [1000, 667],
+  "output": "out/ux_pistol_catalog.png"
+}

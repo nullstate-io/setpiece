@@ -1,0 +1,75 @@
+{
+ "name": "bust_b",
+ "title": "Portrait bust of Julius Caesar (Tusculum/Chiaramonti type), marble",
+ "units": "m",
+ "up": "Z",
+ "files": [
+  "bust_b.glb"
+ ],
+ "bbox_mm": [
+  [
+   -196.9,
+   -144.6,
+   0.0
+  ],
+  [
+   209.0,
+   105.4,
+   626.8
+  ]
+ ],
+ "facing": "-Y",
+ "origin": "centre of the socle base, z=0 at its underside",
+ "parts": [
+  {
+   "node": "bust_portrait",
+   "group": "bust",
+   "material": "marble_carrara",
+   "triangles": 1461432,
+   "watertight": true,
+   "note": "head, neck, draped chest: one watertight sculpted surface (setpiece.meshsculpt)"
+  },
+  {
+   "node": "bust_socle",
+   "group": "bust",
+   "material": "marble_carrara_base",
+   "triangles": 13568,
+   "watertight": true,
+   "note": "turned socle: plinth, torus, scotia, torus"
+  },
+  {
+   "node": "bust_tabula",
+   "group": "bust",
+   "material": "marble_carrara_base",
+   "triangles": 211986,
+   "watertight": true,
+   "note": "name tablet, V-cut inscription C\u00b7IVLIVS\u00b7CAESAR"
+  }
+ ],
+ "explode_hints": {
+  "bust_portrait": [
+   0,
+   0,
+   0.12
+  ],
+  "bust_tabula": [
+   0,
+   -0.08,
+   0
+  ],
+  "bust_socle": [
+   0,
+   0,
+   -0.06
+  ]
+ },
+ "third_party": [
+  {
+   "name": "MediaPipe canonical face model (canonical_face_model.obj)",
+   "license": "Apache-2.0",
+   "source": "https://github.com/google-ai-edge/mediapipe (mediapipe/modules/face_geometry/data)",
+   "use": "468-vertex neutral face used only as the anatomical starting surface of the face region; cranium, ears, neck, bust and all sculpting are original"
+  }
+ ],
+ "generator": "models/bust_b/sculpt_bust.py + setpiece/meshsculpt.py"
+}

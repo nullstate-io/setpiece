@@ -1,0 +1,194 @@
+{
+ "_test": {
+  "doc": "optics procedural family: lens_coating on glass, seven_segment + lcd_screen emissive panels, iridescent, glitter"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 8,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.6,
+   0.55
+  ],
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.45,
+    0.45,
+    0.47
+   ],
+   "roughness": 0.6,
+   "no_clip": true
+  },
+  {
+   "name": "lens",
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.6,
+   "procs": [
+    {
+     "type": "lens_coating"
+    }
+   ]
+  },
+  {
+   "name": "seg",
+   "base": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "roughness": 0.3,
+   "procs": [
+    {
+     "type": "seven_segment",
+     "value": 1234,
+     "digits": 4,
+     "color": [
+      1,
+      0.15,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "name": "irid",
+   "base": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "roughness": 0.2,
+   "procs": [
+    {
+     "type": "iridescent"
+    }
+   ]
+  },
+  {
+   "name": "glit",
+   "base": [
+    0.1,
+    0.1,
+    0.3
+   ],
+   "roughness": 0.4,
+   "procs": [
+    {
+     "type": "glitter"
+    },
+    {
+     "type": "grid",
+     "cell": 0.05
+    }
+   ]
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "glit"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "lens"
+  },
+  {
+   "type": "box",
+   "pos": [
+    0,
+    0.05,
+    0.11
+   ],
+   "size": [
+    0.3,
+    0.04,
+    0.22
+   ],
+   "material": "seg"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "irid"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 90
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ }
+}

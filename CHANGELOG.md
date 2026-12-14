@@ -1,0 +1,56 @@
+# Changelog
+
+## 0.2.0 (2026-12-15)
+
+The project is renamed from Limn to **Setpiece**: the package, the `setpiece` command, the core binary
+(`setpiece_core`), the environment variables (`SETPIECE_*`) and the MCP server.
+
+### Faster
+
+- Standard and final quality now trace the full-size image once. Framing, focus, exposure, lighting and glass depth
+  are checked and fixed on a small scout render first. Measured on 2 cores: a 1800×1200 standard render of the sample
+  pistol went from 282 s to 49 s, the M16 from 210 s to 36 s.
+- The render core is 10 to 24 % faster per sample: lattice noise with hoisted hash rounds and AVX2 gradients, a
+  per-thread cache for the BSDF set-up, inline `fmaxf`/`fminf`, fewer probe rays at higher sample counts and none
+  behind blurry bounces.
+- Drafts are 1.2 to 2.4 times faster end to end (5 to 9 s at 900×600).
+
+### Better pictures
+
+- Intel Open Image Denoise is the default denoiser from draft quality up when the `oidn` package is installed, and
+  the installer installs it. `"quality": {"denoise": "auto|oidn|builtin|none"}` chooses explicitly.
+- Smoke, steam, fire and dust effects are anchored to the subject's real bounds and the default view widens to keep
+  them in frame.
+
+### Fixed
+
+- A second (and third) particle effect in one scene was dropped without a warning. Any number now render together.
+- QA no longer "corrects" lighting choices. Exposure is fixed automatically only when 2 % or more of the subject is
+  clipped or the subject is buried in darkness; otherwise it is reported as a warning with the fix attached. Sky and
+  daylight environments are no longer treated as colour casts.
+- Reflections of lights on polished metal are no longer counted as blown-out surfaces (gold and chrome subjects were
+  darkened by a stop).
+- `GLASS_BLACK` no longer re-traces repeatedly for glass in front of a dark cavity: one depth fix, then a warning.
+- A subject inside a display case is reported as `VIEW_BEHIND_GLASS` (a warning) and no longer as an empty render.
+- Macro crops and the detail grid no longer fail on background separation, and the detail grid result carries
+  `status` and `next` like every other result.
+- Noise under an explicit `time_limit` is reported as expected and no longer as an error.
+
+### New
+
+- `scripts/audit.py` renders every shot, stage, rig, environment, look, tone mapper, effect, set and material preset
+  once and checks each: 507 features, with one contact sheet per family.
+- `docs/GUIDE.md`, `docs/FEATURE_AUDIT.md`, `docs/KNOWN_ISSUES.md`, `NOTICE.md`, a CI workflow, and
+  `scripts/fetch_models.sh` for the two large bust models.
+- The installer adds the rendering extras (QA, YAML, 3D sets, denoiser) by default.
+
+### Changed behaviour to be aware of
+
+- An automatic QA re-trace at full size now happens at most once, and only for an error. Noise at standard quality
+  is reported with the sample count to ask for, not re-traced.
+- Images that 0.1.0 would have darkened or brightened toward its exposure target are now left as rendered.
+
+## 0.1.0 (2026-12-14)
+
+First version, under the name Limn: C path tracer with a Python front end, 18 shots, 23 stages, 11 sets, 30 rigs,
+25 environments, 316 material presets, 36 effects, 22 looks, QA with automatic fixes, and an MCP server.

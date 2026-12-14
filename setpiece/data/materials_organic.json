@@ -1,0 +1,3366 @@
+{
+ "materials": {
+  "marble_carrara": {
+   "doc": "Statuary Carrara / Luna marble for sculpture: warm white, faint grey veins, softly polished high points",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "sculpture",
+    "white"
+   ],
+   "match": [
+    "^marble_carrara$",
+    "^marble$",
+    "statuario",
+    "white.?marble",
+    "^(?!.*(nero|black|giallo|yellow|siena|verde|green|serpentin|rosso|red|pentel|parian|calacat|gr[ae]y|bardiglio|brown|emperador|base|socle|plinth|pedestal|aged|antique|old|patina|weathered)).*carrara",
+    "^(?!.*(nero|black|giallo|yellow|siena|verde|green|serpentin|rosso|red|pentel|parian|calacat|gr[ae]y|bardiglio|brown|emperador|base|socle|plinth|pedestal|aged|antique|old|patina|weathered)).*marble"
+   ],
+   "params": {
+    "base": [
+     0.83,
+     0.81,
+     0.77
+    ],
+    "roughness": 0.45,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.6,
+    "sss_radius": [
+     0.0028,
+     0.0022,
+     0.0017
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.36,
+       0.38,
+       0.42
+      ],
+      "vein_amount": 0.5,
+      "vein_scale": 0.11,
+      "vein_fine": 0.5,
+      "cloud_amount": 0.5,
+      "polish": 0.55
+     }
+    ]
+   }
+  },
+  "marble_carrara_aged": {
+   "doc": "Antique Carrara marble: yellowed patina, dust in the recesses, weathering pits, dulled polish",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "sculpture",
+    "aged"
+   ],
+   "match": [
+    "marble.*(aged|antique|old|patina|weathered)",
+    "(aged|antique|old).*marble"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.77,
+     0.71
+    ],
+    "roughness": 0.5,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.6,
+    "sss_radius": [
+     0.0028,
+     0.0022,
+     0.0017
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_amount": 0.42,
+      "vein_scale": 0.1,
+      "vein_fine": 0.5,
+      "cloud_amount": 0.45,
+      "polish": 0.35,
+      "patina": 0.6,
+      "pits": 0.5
+     }
+    ]
+   }
+  },
+  "marble_carrara_base": {
+   "doc": "Carrara 'ordinario' for socles and plinths: greyer ground, more veining, honed polish",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "architecture"
+   ],
+   "match": [
+    "^marble_carrara_base$",
+    "marble.*(base|socle|plinth|pedestal)",
+    "(base|socle|plinth|pedestal).*marble"
+   ],
+   "params": {
+    "base": [
+     0.74,
+     0.74,
+     0.73
+    ],
+    "roughness": 0.4,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.6,
+    "sss_radius": [
+     0.0028,
+     0.0022,
+     0.0017
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_amount": 0.55,
+      "vein_scale": 0.09,
+      "vein_width": 1.3,
+      "vein_fine": 0.7,
+      "cloud_amount": 0.55,
+      "cloud_color": [
+       0.5,
+       0.53,
+       0.58
+      ],
+      "polish": 0.75,
+      "seed": 3
+     }
+    ]
+   }
+  },
+  "marble_calacatta": {
+   "doc": "Calacatta: bright white ground with bold grey-gold veins",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "architecture",
+    "white"
+   ],
+   "match": [
+    "calacatta",
+    "calacata"
+   ],
+   "params": {
+    "base": [
+     0.86,
+     0.85,
+     0.82
+    ],
+    "roughness": 0.35,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.6,
+    "sss_radius": [
+     0.0028,
+     0.0022,
+     0.0017
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.36,
+       0.33,
+       0.27
+      ],
+      "vein_amount": 0.75,
+      "vein_scale": 0.22,
+      "vein_width": 2.2,
+      "vein_fine": 0.6,
+      "cloud_amount": 0.15,
+      "polish": 0.85
+     }
+    ]
+   }
+  },
+  "marble_nero": {
+   "doc": "Nero Marquina: black marble with crisp white calcite veins",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "black"
+   ],
+   "match": [
+    "nero",
+    "marquina",
+    "black.?marble",
+    "marble.?black"
+   ],
+   "params": {
+    "base": [
+     0.018,
+     0.018,
+     0.02
+    ],
+    "roughness": 0.3,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.0,
+    "sss_radius": [
+     0.0028,
+     0.0022,
+     0.0017
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.85,
+       0.85,
+       0.83
+      ],
+      "vein_amount": 0.55,
+      "vein_scale": 0.14,
+      "vein_width": 0.6,
+      "vein_fine": 0.6,
+      "warp": 1.3,
+      "cloud_color": [
+       0.07,
+       0.07,
+       0.08
+      ],
+      "cloud_amount": 0.4,
+      "polish": 0.9,
+      "sparkle": 0.2
+     }
+    ]
+   }
+  },
+  "marble_giallo": {
+   "doc": "Giallo antico (Numidian yellow): golden-yellow marble with rosy clouds and thin red-brown veins",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "yellow"
+   ],
+   "match": [
+    "giallo",
+    "yellow.?marble",
+    "marble.?yellow",
+    "numidian",
+    "siena"
+   ],
+   "params": {
+    "base": [
+     0.78,
+     0.56,
+     0.24
+    ],
+    "roughness": 0.4,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.5,
+    "sss_radius": [
+     0.0028,
+     0.0017,
+     0.0008
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.42,
+       0.14,
+       0.08
+      ],
+      "vein_amount": 0.5,
+      "vein_scale": 0.1,
+      "vein_width": 1.2,
+      "vein_fine": 0.7,
+      "cloud_color": [
+       0.74,
+       0.4,
+       0.26
+      ],
+      "cloud_amount": 0.55,
+      "cloud_scale": 0.08,
+      "polish": 0.75
+     }
+    ]
+   }
+  },
+  "marble_rosso": {
+   "doc": "Rosso antico / Rosso Levanto: deep red marble with white and dark veins",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "red"
+   ],
+   "match": [
+    "rosso",
+    "red.?marble",
+    "marble.?red",
+    "porphyry"
+   ],
+   "params": {
+    "base": [
+     0.36,
+     0.06,
+     0.045
+    ],
+    "roughness": 0.35,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.25,
+    "sss_radius": [
+     0.0025,
+     0.0009,
+     0.0006
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.8,
+       0.74,
+       0.7
+      ],
+      "vein_amount": 0.45,
+      "vein_scale": 0.11,
+      "vein_width": 1.3,
+      "vein_fine": 0.8,
+      "cloud_color": [
+       0.16,
+       0.03,
+       0.03
+      ],
+      "cloud_amount": 0.6,
+      "cloud_scale": 0.07,
+      "polish": 0.85
+     }
+    ]
+   }
+  },
+  "marble_verde": {
+   "doc": "Verde antico / serpentine: dark green marble with pale green and white veining",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "green"
+   ],
+   "match": [
+    "verde",
+    "serpentin",
+    "green.?marble",
+    "marble.?green"
+   ],
+   "params": {
+    "base": [
+     0.035,
+     0.11,
+     0.065
+    ],
+    "roughness": 0.35,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.3,
+    "sss_radius": [
+     0.0012,
+     0.0024,
+     0.0012
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.62,
+       0.74,
+       0.62
+      ],
+      "vein_amount": 0.7,
+      "vein_scale": 0.07,
+      "vein_width": 1.6,
+      "vein_fine": 0.9,
+      "cloud_color": [
+       0.012,
+       0.035,
+       0.022
+      ],
+      "cloud_amount": 0.7,
+      "cloud_scale": 0.05,
+      "warp": 1.5,
+      "polish": 0.9
+     }
+    ]
+   }
+  },
+  "marble_pentelic": {
+   "doc": "Pentelic marble (Parthenon): fine white marble with a warm honey tone and almost no veins",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "sculpture",
+    "white"
+   ],
+   "match": [
+    "pentel",
+    "parian",
+    "greek.?marble",
+    "thasos"
+   ],
+   "params": {
+    "base": [
+     0.84,
+     0.8,
+     0.71
+    ],
+    "roughness": 0.5,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.75,
+    "sss_radius": [
+     0.0036,
+     0.0028,
+     0.002
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.55,
+       0.52,
+       0.44
+      ],
+      "vein_amount": 0.12,
+      "vein_scale": 0.2,
+      "vein_fine": 0.3,
+      "cloud_color": [
+       0.74,
+       0.66,
+       0.5
+      ],
+      "cloud_amount": 0.35,
+      "grain_size": 0.0009,
+      "sparkle": 0.8,
+      "polish": 0.4
+     }
+    ]
+   }
+  },
+  "marble_grey": {
+   "doc": "Bardiglio grey marble: blue-grey ground with darker streaks",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "grey"
+   ],
+   "match": [
+    "gr[ae]y.?marble",
+    "marble.?gr[ae]y",
+    "bardiglio"
+   ],
+   "params": {
+    "base": [
+     0.4,
+     0.42,
+     0.45
+    ],
+    "roughness": 0.35,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.3,
+    "sss_radius": [
+     0.0028,
+     0.0022,
+     0.0017
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.14,
+       0.15,
+       0.17
+      ],
+      "vein_amount": 0.7,
+      "vein_scale": 0.08,
+      "vein_width": 2.0,
+      "cloud_color": [
+       0.24,
+       0.26,
+       0.3
+      ],
+      "cloud_amount": 0.7,
+      "polish": 0.8
+     }
+    ]
+   }
+  },
+  "marble_emperador": {
+   "doc": "Emperador brown marble: chocolate ground with a net of light veins",
+   "tags": [
+    "stone",
+    "marble",
+    "sss",
+    "brown"
+   ],
+   "match": [
+    "emperador",
+    "brown.?marble",
+    "marble.?brown"
+   ],
+   "params": {
+    "base": [
+     0.17,
+     0.1,
+     0.06
+    ],
+    "roughness": 0.3,
+    "specular": 1.0,
+    "ior": 1.49,
+    "subsurface": 0.15,
+    "sss_radius": [
+     0.0028,
+     0.0022,
+     0.0017
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.7,
+       0.58,
+       0.42
+      ],
+      "vein_amount": 0.8,
+      "vein_scale": 0.05,
+      "vein_width": 1.2,
+      "vein_fine": 1.0,
+      "cloud_color": [
+       0.08,
+       0.045,
+       0.03
+      ],
+      "cloud_amount": 0.6,
+      "cloud_scale": 0.06,
+      "warp": 1.6,
+      "polish": 0.9
+     }
+    ]
+   }
+  },
+  "alabaster": {
+   "doc": "Alabaster: milky, strongly translucent white stone with faint honey veins",
+   "tags": [
+    "stone",
+    "sss",
+    "sculpture"
+   ],
+   "match": [
+    "alabaster"
+   ],
+   "params": {
+    "base": [
+     0.86,
+     0.82,
+     0.74
+    ],
+    "roughness": 0.3,
+    "ior": 1.52,
+    "subsurface": 0.95,
+    "sss_radius": [
+     0.022,
+     0.015,
+     0.009
+    ],
+    "procs": [
+     {
+      "type": "alabaster"
+     }
+    ]
+   }
+  },
+  "onyx_honey": {
+   "doc": "Honey onyx: translucent banded amber/brown/white stone",
+   "tags": [
+    "stone",
+    "sss",
+    "banded"
+   ],
+   "match": [
+    "onyx",
+    "agate"
+   ],
+   "params": {
+    "base": [
+     0.82,
+     0.66,
+     0.38
+    ],
+    "roughness": 0.15,
+    "ior": 1.55,
+    "subsurface": 0.85,
+    "sss_radius": [
+     0.02,
+     0.011,
+     0.004
+    ],
+    "procs": [
+     {
+      "type": "onyx"
+     }
+    ]
+   }
+  },
+  "jade": {
+   "doc": "Nephrite jade: mottled green translucent stone, waxy polish",
+   "tags": [
+    "stone",
+    "sss",
+    "green"
+   ],
+   "match": [
+    "jade",
+    "nephrite"
+   ],
+   "params": {
+    "base": [
+     0.12,
+     0.36,
+     0.17
+    ],
+    "roughness": 0.2,
+    "ior": 1.61,
+    "subsurface": 0.85,
+    "sss_radius": [
+     0.004,
+     0.011,
+     0.005
+    ],
+    "procs": [
+     {
+      "type": "jade"
+     }
+    ]
+   }
+  },
+  "granite_grey": {
+   "doc": "Grey granite, polished: white feldspar, grey quartz, black mica",
+   "tags": [
+    "stone",
+    "granite"
+   ],
+   "match": [
+    "^granite$",
+    "^(?!.*(black|pink|red|flamed|rough|paving)).*granite"
+   ],
+   "params": {
+    "base": [
+     0.62,
+     0.61,
+     0.59
+    ],
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "granite"
+     }
+    ]
+   }
+  },
+  "granite_black": {
+   "doc": "Absolute black granite / gabbro, polished, with fine glinting crystals",
+   "tags": [
+    "stone",
+    "granite",
+    "black"
+   ],
+   "match": [
+    "black.?granite",
+    "granite.?black",
+    "gabbro",
+    "basalt"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.03,
+     0.032
+    ],
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "granite",
+      "color2": [
+       0.09,
+       0.09,
+       0.1
+      ],
+      "color3": [
+       0.008,
+       0.008,
+       0.01
+      ],
+      "grain_size": 0.0015,
+      "color2_amount": 0.35,
+      "dark_amount": 0.3,
+      "polish": 0.92,
+      "sparkle": 0.8
+     }
+    ]
+   }
+  },
+  "granite_pink": {
+   "doc": "Pink/red granite (Aswan, Balmoral): salmon feldspar, grey quartz, black mica",
+   "tags": [
+    "stone",
+    "granite",
+    "red"
+   ],
+   "match": [
+    "pink.?granite",
+    "red.?granite",
+    "granite.?(pink|red)",
+    "aswan"
+   ],
+   "params": {
+    "base": [
+     0.6,
+     0.3,
+     0.22
+    ],
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "granite",
+      "grain_size": 0.005,
+      "color2": [
+       0.5,
+       0.48,
+       0.47
+      ],
+      "color2_amount": 0.28,
+      "dark_amount": 0.14,
+      "polish": 0.85
+     }
+    ]
+   }
+  },
+  "granite_flamed": {
+   "doc": "Flamed (rough) grey granite paving",
+   "tags": [
+    "stone",
+    "granite",
+    "ground"
+   ],
+   "match": [
+    "granite.?(flamed|rough|paving)"
+   ],
+   "params": {
+    "base": [
+     0.48,
+     0.47,
+     0.46
+    ],
+    "roughness": 0.85,
+    "procs": [
+     {
+      "type": "granite",
+      "polish": 0.0,
+      "sparkle": 0.3
+     },
+     {
+      "type": "sandstone",
+      "bed_amount": 0,
+      "grain_size": 0.0015,
+      "grain_amount": 0.1,
+      "grain_bump": 1.0,
+      "fleck_amount": 0
+     }
+    ]
+   }
+  },
+  "travertine": {
+   "doc": "Roman travertine, honed, open pores: cream stone with tan beds",
+   "tags": [
+    "stone",
+    "architecture"
+   ],
+   "match": [
+    "^(?!.*(filled|polished)).*travertin"
+   ],
+   "params": {
+    "base": [
+     0.74,
+     0.66,
+     0.53
+    ],
+    "roughness": 0.55,
+    "procs": [
+     {
+      "type": "travertine"
+     }
+    ]
+   }
+  },
+  "travertine_filled": {
+   "doc": "Travertine with filled pores, polished (floors, cladding)",
+   "tags": [
+    "stone",
+    "architecture"
+   ],
+   "match": [
+    "travertin.*(filled|polished)"
+   ],
+   "params": {
+    "base": [
+     0.74,
+     0.66,
+     0.53
+    ],
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "travertine",
+      "pore_fill": 1.0,
+      "polish": 0.8
+     }
+    ]
+   }
+  },
+  "limestone": {
+   "doc": "Pale buff limestone (Portland / Indiana): fine grain, soft bedding, shell flecks",
+   "tags": [
+    "stone",
+    "architecture"
+   ],
+   "match": [
+    "limestone",
+    "portland.?stone",
+    "^stone$",
+    "^stone_",
+    "_stone$"
+   ],
+   "params": {
+    "base": [
+     0.7,
+     0.66,
+     0.56
+    ],
+    "roughness": 0.8,
+    "procs": [
+     {
+      "type": "limestone"
+     }
+    ]
+   }
+  },
+  "sandstone": {
+   "doc": "Warm buff sandstone with visible bedding and sandy grain",
+   "tags": [
+    "stone",
+    "architecture"
+   ],
+   "match": [
+    "^(?!.*red).*sandstone",
+    "brownstone"
+   ],
+   "params": {
+    "base": [
+     0.66,
+     0.5,
+     0.33
+    ],
+    "roughness": 0.9,
+    "procs": [
+     {
+      "type": "sandstone"
+     }
+    ]
+   }
+  },
+  "sandstone_red": {
+   "doc": "Red sandstone (Agra / Old Red): iron-rich beds",
+   "tags": [
+    "stone",
+    "red"
+   ],
+   "match": [
+    "red.?sandstone",
+    "sandstone.?red"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.2,
+     0.12
+    ],
+    "roughness": 0.9,
+    "procs": [
+     {
+      "type": "sandstone",
+      "bed_color": [
+       0.36,
+       0.11,
+       0.07
+      ],
+      "bed_amount": 0.6,
+      "fleck_color": [
+       0.75,
+       0.6,
+       0.45
+      ]
+     }
+    ]
+   }
+  },
+  "slate": {
+   "doc": "Riven dark grey slate (roofing, flooring, plinths)",
+   "tags": [
+    "stone",
+    "dark"
+   ],
+   "match": [
+    "slate",
+    "schist"
+   ],
+   "params": {
+    "base": [
+     0.085,
+     0.09,
+     0.1
+    ],
+    "roughness": 0.55,
+    "procs": [
+     {
+      "type": "slate"
+     }
+    ]
+   }
+  },
+  "concrete": {
+   "doc": "Smooth cast concrete: mottled grey, bug holes, faint stains",
+   "tags": [
+    "concrete",
+    "architecture"
+   ],
+   "match": [
+    "^concrete$",
+    "^(?!.*(board|form|polish|ground|floor|dark|old|weathered|dirty)).*concrete",
+    "cement",
+    "beton"
+   ],
+   "params": {
+    "base": [
+     0.48,
+     0.47,
+     0.45
+    ],
+    "roughness": 0.8,
+    "procs": [
+     {
+      "type": "concrete"
+     }
+    ]
+   }
+  },
+  "concrete_board_formed": {
+   "doc": "Board-formed concrete: horizontal plank lines and tone steps (boards stack along Z)",
+   "tags": [
+    "concrete",
+    "architecture"
+   ],
+   "match": [
+    "concrete.?(board|form)",
+    "beton.?brut"
+   ],
+   "params": {
+    "base": [
+     0.45,
+     0.44,
+     0.42
+    ],
+    "roughness": 0.85,
+    "procs": [
+     {
+      "type": "concrete",
+      "form_spacing": 0.12,
+      "form_amount": 0.7,
+      "pinholes": 0.6,
+      "stain_amount": 0.35
+     }
+    ]
+   }
+  },
+  "concrete_polished": {
+   "doc": "Polished / ground concrete floor with exposed aggregate",
+   "tags": [
+    "concrete",
+    "ground"
+   ],
+   "match": [
+    "concrete.?(polish|ground|floor)",
+    "terrazzo"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.49,
+     0.47
+    ],
+    "roughness": 0.25,
+    "procs": [
+     {
+      "type": "concrete",
+      "aggregate_amount": 0.9,
+      "aggregate_size": 0.01,
+      "pinholes": 0.1,
+      "grain_bump": 0.0,
+      "stain_amount": 0.05
+     }
+    ]
+   }
+  },
+  "concrete_dark": {
+   "doc": "Dark weathered concrete with heavy staining",
+   "tags": [
+    "concrete",
+    "dark"
+   ],
+   "match": [
+    "concrete.?(dark|old|weathered|dirty)"
+   ],
+   "params": {
+    "base": [
+     0.26,
+     0.26,
+     0.25
+    ],
+    "roughness": 0.85,
+    "procs": [
+     {
+      "type": "concrete",
+      "mottle": 0.8,
+      "stain_amount": 0.6,
+      "pinholes": 0.6
+     }
+    ]
+   }
+  },
+  "plaster_white": {
+   "doc": "White gypsum plaster, hand-trowelled, matte",
+   "tags": [
+    "plaster",
+    "wall"
+   ],
+   "match": [
+    "^(?!.*(rough|venetian)).*plaster",
+    "gypsum",
+    "gesso",
+    "stucco",
+    "wall.?white",
+    "white.?wall"
+   ],
+   "params": {
+    "base": [
+     0.82,
+     0.81,
+     0.78
+    ],
+    "roughness": 0.85,
+    "procs": [
+     {
+      "type": "plaster"
+     }
+    ]
+   }
+  },
+  "plaster_venetian": {
+   "doc": "Venetian polished plaster (marmorino): burnished, cloudy warm grey",
+   "tags": [
+    "plaster",
+    "wall"
+   ],
+   "match": [
+    "venetian",
+    "marmorino",
+    "tadelakt"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.52,
+     0.47
+    ],
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "plaster",
+      "trowel_amount": 0.15,
+      "mottle": 0.7,
+      "mottle_color": [
+       0.4,
+       0.37,
+       0.33
+      ],
+      "burnish": 0.9,
+      "grain_amount": 0.1,
+      "pits": 0.02
+     }
+    ]
+   }
+  },
+  "plaster_rough": {
+   "doc": "Rough rustic lime render",
+   "tags": [
+    "plaster",
+    "wall"
+   ],
+   "match": [
+    "lime.?render",
+    "rough.?plaster",
+    "lime.?wash"
+   ],
+   "params": {
+    "base": [
+     0.74,
+     0.7,
+     0.62
+    ],
+    "roughness": 0.95,
+    "procs": [
+     {
+      "type": "plaster",
+      "trowel_amount": 1.0,
+      "trowel_scale": 0.2,
+      "grain_size": 0.0012,
+      "grain_amount": 1.0,
+      "pits": 0.4,
+      "burnish": 0.0
+     }
+    ]
+   }
+  },
+  "terracotta": {
+   "doc": "Unglazed terracotta: orange fired clay with fire marks and grog",
+   "tags": [
+    "ceramic",
+    "clay"
+   ],
+   "match": [
+    "terra.?cotta",
+    "clay",
+    "earthenware",
+    "brick"
+   ],
+   "params": {
+    "base": [
+     0.56,
+     0.24,
+     0.13
+    ],
+    "roughness": 0.8,
+    "procs": [
+     {
+      "type": "terracotta"
+     }
+    ]
+   }
+  },
+  "ceramic_bisque": {
+   "doc": "White unglazed bisque / matte porcelain",
+   "tags": [
+    "ceramic"
+   ],
+   "match": [
+    "bisque",
+    "biscuit",
+    "unglazed"
+   ],
+   "params": {
+    "base": [
+     0.84,
+     0.83,
+     0.8
+    ],
+    "roughness": 0.7,
+    "subsurface": 0.3,
+    "sss_radius": [
+     0.002,
+     0.0017,
+     0.0014
+    ],
+    "procs": [
+     {
+      "type": "terracotta",
+      "mottle": 0.1,
+      "mottle_color": [
+       0.7,
+       0.68,
+       0.64
+      ],
+      "grain_size": 0.0003,
+      "grain_amount": 0.25,
+      "pits": 0.05,
+      "trowel_amount": 0.05
+     }
+    ]
+   }
+  },
+  "walnut": {
+   "doc": "American black walnut, satin lacquer: chocolate brown with darker streaks, semi-open pores",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "^walnut$",
+    "^wood$",
+    "^(?!.*(oil|stock|grip)).*walnut",
+    "^(?!.*(oak|maple|sycamore|cherry|mahogany|sapele|ebony|pine|spruce|birch|beech|alder|rosewood|teak|weathered|barn|drift|old|gr[ae]y|pallet|ply|cork|bark|raw|black|piano|oil|stock|grip)).*wood"
+   ],
+   "params": {
+    "base": [
+     0.2,
+     0.115,
+     0.062
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.075,
+       0.04,
+       0.022
+      ],
+      "ring_width": 0.0035,
+      "ring_contrast": 0.6,
+      "pore_amount": 0.5,
+      "pore_size": 0.0003,
+      "figure": 0.35,
+      "color_var": 0.8,
+      "lacquer": 0.7
+     }
+    ],
+    "clearcoat_roughness": 0.22
+   }
+  },
+  "walnut_oiled": {
+   "doc": "Oiled walnut (gun stocks, tool handles): deep warm brown, open pores, soft sheen",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "walnut.*(oil|stock|grip)",
+    "(oil|stock|grip).*walnut",
+    "oiled.?wood",
+    "wood.?(grip|stock)",
+    "(grip|stock).?wood",
+    "gun.?stock"
+   ],
+   "params": {
+    "base": [
+     0.21,
+     0.12,
+     0.065
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.075,
+       0.04,
+       0.022
+      ],
+      "ring_width": 0.003,
+      "ring_contrast": 0.6,
+      "pore_amount": 0.55,
+      "pore_size": 0.0003,
+      "figure": 0.5,
+      "color_var": 0.85,
+      "oil": 1.0,
+      "grain_bump": 0.7
+     }
+    ]
+   }
+  },
+  "oak": {
+   "doc": "European oak, satin: straw-tan, ring-porous with strong grain and ray flecks",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "^oak$",
+    "^(?!.*(raw|natural|unfinished|dark|fumed|stained|bog)).*oak"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.36,
+     0.2
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.3,
+       0.19,
+       0.09
+      ],
+      "ring_width": 0.003,
+      "ring_contrast": 0.6,
+      "pore_amount": 0.8,
+      "pore_size": 0.0004,
+      "ray_amount": 0.7,
+      "figure": 0.15,
+      "lacquer": 0.5
+     }
+    ],
+    "clearcoat_roughness": 0.22
+   }
+  },
+  "oak_raw": {
+   "doc": "Raw sanded oak: pale, matte, open pores",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "oak.?(raw|natural|unfinished)",
+    "raw.?wood"
+   ],
+   "params": {
+    "base": [
+     0.56,
+     0.42,
+     0.26
+    ],
+    "roughness": 0.75,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.36,
+       0.24,
+       0.12
+      ],
+      "ring_width": 0.003,
+      "ring_contrast": 0.55,
+      "pore_amount": 0.8,
+      "pore_size": 0.0004,
+      "ray_amount": 0.7,
+      "figure": 0.1,
+      "grain_bump": 1.0
+     }
+    ]
+   }
+  },
+  "oak_dark": {
+   "doc": "Fumed / stained dark oak, oiled",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "(dark|fumed|stained|bog).?oak",
+    "oak.?dark"
+   ],
+   "params": {
+    "base": [
+     0.14,
+     0.085,
+     0.045
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.06,
+       0.035,
+       0.02
+      ],
+      "ring_width": 0.003,
+      "ring_contrast": 0.6,
+      "pore_amount": 0.8,
+      "pore_size": 0.0004,
+      "ray_amount": 0.5,
+      "figure": 0.15,
+      "oil": 0.8
+     }
+    ]
+   }
+  },
+  "maple": {
+   "doc": "Hard maple, satin: pale cream, tight diffuse-porous grain, light curl",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "^(?!.*(curly|flame|fiddleback|figured)).*maple",
+    "sycamore"
+   ],
+   "params": {
+    "base": [
+     0.72,
+     0.56,
+     0.36
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.56,
+       0.4,
+       0.23
+      ],
+      "ring_width": 0.002,
+      "ring_contrast": 0.35,
+      "pore_amount": 0.05,
+      "figure": 0.5,
+      "color_var": 0.3,
+      "lacquer": 0.6
+     }
+    ],
+    "clearcoat_roughness": 0.22
+   }
+  },
+  "maple_curly": {
+   "doc": "Curly / fiddleback maple under gloss lacquer (instrument backs): strong chatoyant stripes",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "(curly|flame|fiddleback|figured).?maple"
+   ],
+   "params": {
+    "base": [
+     0.66,
+     0.44,
+     0.2
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.52,
+       0.32,
+       0.13
+      ],
+      "ring_width": 0.002,
+      "ring_contrast": 0.3,
+      "pore_amount": 0.03,
+      "figure": 1.0,
+      "color_var": 0.3,
+      "lacquer": 1.0
+     }
+    ],
+    "clearcoat_roughness": 0.04
+   }
+  },
+  "cherry": {
+   "doc": "American cherry, satin: warm reddish brown, fine smooth grain",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "cherry"
+   ],
+   "params": {
+    "base": [
+     0.44,
+     0.21,
+     0.1
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.3,
+       0.12,
+       0.055
+      ],
+      "ring_width": 0.003,
+      "ring_contrast": 0.45,
+      "pore_amount": 0.12,
+      "pore_size": 0.0002,
+      "figure": 0.3,
+      "color_var": 0.5,
+      "lacquer": 0.6
+     }
+    ],
+    "clearcoat_roughness": 0.22
+   }
+  },
+  "mahogany": {
+   "doc": "Mahogany, gloss lacquer: deep red-brown with ribbon figure",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "mahogany",
+    "sapele"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.11,
+     0.05
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.17,
+       0.055,
+       0.028
+      ],
+      "ring_width": 0.004,
+      "ring_contrast": 0.35,
+      "pore_amount": 0.45,
+      "pore_size": 0.00028,
+      "figure": 0.7,
+      "color_var": 0.5,
+      "lacquer": 0.9
+     }
+    ],
+    "clearcoat_roughness": 0.04
+   }
+  },
+  "ebony": {
+   "doc": "Ebony, polished: near-black with faint brown streaks",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "ebony",
+    "black.?wood",
+    "grenadilla"
+   ],
+   "params": {
+    "base": [
+     0.022,
+     0.018,
+     0.016
+    ],
+    "roughness": 0.35,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.01,
+       0.008,
+       0.007
+      ],
+      "ring_width": 0.002,
+      "ring_contrast": 0.5,
+      "pore_amount": 0.25,
+      "pore_size": 0.0002,
+      "figure": 0.15,
+      "color_var": 0.9,
+      "oil": 0.6
+     }
+    ]
+   }
+  },
+  "pine": {
+   "doc": "Pine / spruce softwood, raw: yellow-cream with wide amber latewood bands",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "pine",
+    "spruce",
+    "(^|_)fir($|_)",
+    "softwood",
+    "plywood",
+    "lumber",
+    "crate"
+   ],
+   "params": {
+    "base": [
+     0.7,
+     0.52,
+     0.28
+    ],
+    "roughness": 0.7,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.5,
+       0.28,
+       0.1
+      ],
+      "ring_width": 0.006,
+      "ring_contrast": 0.85,
+      "ring_wobble": 0.8,
+      "pore_amount": 0.0,
+      "figure": 0.1,
+      "color_var": 0.4,
+      "grain_bump": 0.6
+     }
+    ]
+   }
+  },
+  "birch": {
+   "doc": "Birch, satin: pale, even, fine-textured",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "^(?!.*bark).*birch",
+    "beech",
+    "(^|_)ash($|_)",
+    "alder"
+   ],
+   "params": {
+    "base": [
+     0.7,
+     0.58,
+     0.4
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.58,
+       0.45,
+       0.28
+      ],
+      "ring_width": 0.0025,
+      "ring_contrast": 0.3,
+      "pore_amount": 0.1,
+      "pore_size": 0.0002,
+      "ray_amount": 0.2,
+      "figure": 0.25,
+      "color_var": 0.3,
+      "lacquer": 0.5
+     }
+    ],
+    "clearcoat_roughness": 0.22
+   }
+  },
+  "rosewood": {
+   "doc": "Rosewood, oiled: dark purple-brown with black ink lines",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "rosewood",
+    "palisander",
+    "cocobolo",
+    "wenge"
+   ],
+   "params": {
+    "base": [
+     0.19,
+     0.075,
+     0.045
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.02,
+       0.012,
+       0.012
+      ],
+      "ring_width": 0.0045,
+      "ring_contrast": 0.8,
+      "ring_wobble": 1.3,
+      "pore_amount": 0.45,
+      "pore_size": 0.00035,
+      "figure": 0.3,
+      "color_var": 1.0,
+      "oil": 1.0
+     }
+    ]
+   }
+  },
+  "teak": {
+   "doc": "Teak, oiled: golden brown, coarse open grain",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "teak",
+    "iroko",
+    "decking"
+   ],
+   "params": {
+    "base": [
+     0.38,
+     0.23,
+     0.1
+    ],
+    "roughness": 0.6,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.21,
+       0.12,
+       0.05
+      ],
+      "ring_width": 0.004,
+      "ring_contrast": 0.6,
+      "pore_amount": 0.6,
+      "pore_size": 0.0004,
+      "figure": 0.25,
+      "color_var": 0.6,
+      "oil": 0.8
+     }
+    ]
+   }
+  },
+  "wood_weathered": {
+   "doc": "Weathered silver-grey barn wood: eroded grain ridges and drying checks",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "weathered.?wood",
+    "barn",
+    "drift.?wood",
+    "old.?wood",
+    "gr[ae]y.?wood",
+    "pallet"
+   ],
+   "params": {
+    "base": [
+     0.52,
+     0.4,
+     0.26
+    ],
+    "roughness": 0.9,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.3,
+       0.2,
+       0.11
+      ],
+      "ring_width": 0.005,
+      "ring_contrast": 0.8,
+      "ring_wobble": 0.9,
+      "pore_amount": 0.2,
+      "figure": 0.0,
+      "color_var": 0.6,
+      "weathering": 0.9,
+      "grain_bump": 1.0
+     }
+    ]
+   }
+  },
+  "wood_black_lacquer": {
+   "doc": "Black piano-lacquered wood (grain barely visible)",
+   "tags": [
+    "wood"
+   ],
+   "match": [
+    "piano",
+    "black.?lacquer"
+   ],
+   "params": {
+    "base": [
+     0.012,
+     0.012,
+     0.013
+    ],
+    "roughness": 0.3,
+    "specular": 0.8,
+    "procs": [
+     {
+      "type": "wood",
+      "late_color": [
+       0.006,
+       0.006,
+       0.007
+      ],
+      "ring_width": 0.003,
+      "ring_contrast": 0.3,
+      "pore_amount": 0.2,
+      "figure": 0.0,
+      "lacquer": 1.0,
+      "grain_bump": 0.1
+     }
+    ],
+    "clearcoat_roughness": 0.04
+   }
+  },
+  "leather_black": {
+   "doc": "Black full-grain leather (straps, cases, seats): fine pebble grain, light wear",
+   "tags": [
+    "leather"
+   ],
+   "match": [
+    "leather.?black",
+    "black.?leather",
+    "^leather$",
+    "^(?!.*(ette|faux|brown|saddle|tan|natural|oxblood|burgundy|red|worn|old|distressed|vintage|white|cream|suede)).*leather",
+    "leather.?strap",
+    "holster"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.019,
+     0.018
+    ],
+    "roughness": 0.45,
+    "specular": 0.9,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "leather",
+      "wear": 0.15,
+      "wear_color": [
+       0.1,
+       0.08,
+       0.07
+      ],
+      "color_var": 0.2
+     }
+    ]
+   }
+  },
+  "leather_brown": {
+   "doc": "Brown saddle leather: warm mid-brown, visible grain, burnished wear on edges",
+   "tags": [
+    "leather"
+   ],
+   "match": [
+    "leather.?brown",
+    "brown.?leather",
+    "saddle"
+   ],
+   "params": {
+    "base": [
+     0.19,
+     0.075,
+     0.032
+    ],
+    "roughness": 0.5,
+    "specular": 0.9,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "leather",
+      "wear": 0.35,
+      "wear_color": [
+       0.46,
+       0.27,
+       0.13
+      ],
+      "wrinkles": 0.35,
+      "color_var": 0.5
+     }
+    ]
+   }
+  },
+  "leather_tan": {
+   "doc": "Natural veg-tan leather: pale tan, fine grain, patina blotches",
+   "tags": [
+    "leather"
+   ],
+   "match": [
+    "leather.?tan",
+    "tan.?leather",
+    "veg.?tan",
+    "natural.?leather"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.29,
+     0.14
+    ],
+    "roughness": 0.55,
+    "specular": 0.9,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "leather",
+      "grain_size": 0.0005,
+      "grain_depth": 0.45,
+      "wear": 0.25,
+      "wear_color": [
+       0.62,
+       0.42,
+       0.24
+      ],
+      "color_var": 0.6
+     }
+    ]
+   }
+  },
+  "leather_oxblood": {
+   "doc": "Oxblood / burgundy polished leather (shoes, upholstery)",
+   "tags": [
+    "leather"
+   ],
+   "match": [
+    "oxblood",
+    "burgundy",
+    "cordovan",
+    "red.?leather",
+    "leather.?red"
+   ],
+   "params": {
+    "base": [
+     0.16,
+     0.02,
+     0.018
+    ],
+    "roughness": 0.3,
+    "specular": 0.9,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "leather",
+      "grain_size": 0.0004,
+      "grain_depth": 0.35,
+      "pores": 0.25,
+      "wear": 0.2,
+      "wear_color": [
+       0.34,
+       0.08,
+       0.05
+      ],
+      "sheen": 0.15
+     }
+    ]
+   }
+  },
+  "leather_worn": {
+   "doc": "Old distressed brown leather: deep creases, heavy lightened wear",
+   "tags": [
+    "leather"
+   ],
+   "match": [
+    "(worn|old|distressed|vintage).?leather",
+    "leather.?(worn|old)"
+   ],
+   "params": {
+    "base": [
+     0.13,
+     0.065,
+     0.035
+    ],
+    "roughness": 0.6,
+    "specular": 0.9,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "leather",
+      "grain_size": 0.0009,
+      "grain_depth": 0.8,
+      "wrinkles": 0.9,
+      "wrinkle_scale": 0.014,
+      "wear": 0.6,
+      "wear_color": [
+       0.44,
+       0.3,
+       0.18
+      ],
+      "color_var": 0.8
+     }
+    ]
+   }
+  },
+  "leather_white": {
+   "doc": "White / cream upholstery leather",
+   "tags": [
+    "leather"
+   ],
+   "match": [
+    "white.?leather",
+    "cream.?leather",
+    "leather.?(white|cream)"
+   ],
+   "params": {
+    "base": [
+     0.76,
+     0.73,
+     0.66
+    ],
+    "roughness": 0.5,
+    "specular": 0.9,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "leather",
+      "grain_size": 0.0008,
+      "wear": 0.05,
+      "wear_color": [
+       0.6,
+       0.55,
+       0.45
+      ],
+      "color_var": 0.2
+     }
+    ]
+   }
+  },
+  "leatherette_black": {
+   "doc": "Black camera-body leatherette: fine regular pebble grain, satin",
+   "tags": [
+    "leatherette",
+    "camera",
+    "synthetic"
+   ],
+   "match": [
+    "leatherette",
+    "vulcanite",
+    "covering",
+    "grip.?cover",
+    "body.?cover",
+    "faux.?leather"
+   ],
+   "params": {
+    "base": [
+     0.022,
+     0.022,
+     0.023
+    ],
+    "roughness": 0.5,
+    "specular": 1.0,
+    "procs": [
+     {
+      "type": "leatherette",
+      "style": 0,
+      "size": 0.0009,
+      "depth": 0.7,
+      "gloss": 0.35
+     }
+    ]
+   }
+  },
+  "leatherette_sharkskin": {
+   "doc": "Black sharkskin-pattern camera covering: elongated pointed grain",
+   "tags": [
+    "leatherette",
+    "camera",
+    "synthetic"
+   ],
+   "match": [
+    "sharkskin",
+    "shark.?skin"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.021
+    ],
+    "roughness": 0.5,
+    "specular": 1.0,
+    "procs": [
+     {
+      "type": "leatherette",
+      "style": 1,
+      "size": 0.0011,
+      "depth": 0.8,
+      "gloss": 0.4
+     }
+    ]
+   }
+  },
+  "leatherette_diamond": {
+   "doc": "Black diamond-embossed rubberised covering / grip",
+   "tags": [
+    "leatherette",
+    "camera",
+    "synthetic"
+   ],
+   "match": [
+    "diamond.?(grip|cover|emboss|leatherette)"
+   ],
+   "params": {
+    "base": [
+     0.025,
+     0.025,
+     0.026
+    ],
+    "roughness": 0.6,
+    "specular": 1.0,
+    "procs": [
+     {
+      "type": "leatherette",
+      "style": 2,
+      "size": 0.0016,
+      "depth": 0.8,
+      "gloss": 0.2
+     }
+    ]
+   }
+  },
+  "leatherette_vulcanite": {
+   "doc": "Vintage vulcanite (hard rubber) camera covering: crinkled morocco grain, slightly brown-black, dusty grooves",
+   "tags": [
+    "leatherette",
+    "camera",
+    "synthetic"
+   ],
+   "match": [
+    "(old|vintage).?vulcanite",
+    "vulcanite.?(old|vintage)",
+    "ebonite",
+    "morocco",
+    "hard.?rubber"
+   ],
+   "params": {
+    "base": [
+     0.028,
+     0.024,
+     0.021
+    ],
+    "roughness": 0.42,
+    "specular": 1.0,
+    "procs": [
+     {
+      "type": "leatherette",
+      "style": 3,
+      "size": 0.0012,
+      "depth": 0.8,
+      "gloss": 0.5,
+      "dust": 0.25
+     }
+    ]
+   }
+  },
+  "bookcloth_red": {
+   "doc": "Red book cloth / embossed cover material",
+   "tags": [
+    "leatherette",
+    "camera",
+    "synthetic"
+   ],
+   "match": [
+    "book.?cloth",
+    "book.?cover",
+    "buckram"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.03,
+     0.03
+    ],
+    "roughness": 0.65,
+    "specular": 1.0,
+    "procs": [
+     {
+      "type": "leatherette",
+      "style": 0,
+      "size": 0.0005,
+      "depth": 0.5,
+      "gloss": 0.1
+     }
+    ]
+   }
+  },
+  "suede_tan": {
+   "doc": "Tan suede / nubuck with brushed nap marks",
+   "tags": [
+    "leather",
+    "textile",
+    "soft"
+   ],
+   "match": [
+    "suede",
+    "nubuck",
+    "alcantara",
+    "chamois"
+   ],
+   "params": {
+    "base": [
+     0.42,
+     0.27,
+     0.15
+    ],
+    "roughness": 0.95,
+    "specular": 0.3,
+    "sheen_roughness": 0.35,
+    "procs": [
+     {
+      "type": "suede"
+     }
+    ]
+   }
+  },
+  "linen_natural": {
+   "doc": "Natural linen: plain weave, slubby undyed flax",
+   "tags": [
+    "textile",
+    "fabric"
+   ],
+   "match": [
+    "linen",
+    "flax",
+    "^fabric$",
+    "^(?!.*(black|military|olive|book)).*(fabric|cloth|textile|drape)"
+   ],
+   "params": {
+    "base": [
+     0.62,
+     0.55,
+     0.42
+    ],
+    "roughness": 0.85,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 0,
+      "thread_size": 0.0005,
+      "color_var": 0.6,
+      "fuzz": 0.4,
+      "sheen": 0.2
+     }
+    ]
+   }
+  },
+  "cotton_white": {
+   "doc": "White cotton shirting: fine plain weave",
+   "tags": [
+    "textile",
+    "fabric"
+   ],
+   "match": [
+    "cotton",
+    "shirt",
+    "bed.?sheet",
+    "muslin"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.8,
+     0.78
+    ],
+    "roughness": 0.85,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 0,
+      "thread_size": 0.00025,
+      "depth": 0.4,
+      "color_var": 0.15,
+      "fuzz": 0.5,
+      "sheen": 0.25
+     }
+    ]
+   }
+  },
+  "canvas": {
+   "doc": "Heavy cotton canvas / duck: basket weave, ecru",
+   "tags": [
+    "textile",
+    "fabric"
+   ],
+   "match": [
+    "^(?!.*(olive|military)).*canvas",
+    "tarp",
+    "sailcloth"
+   ],
+   "params": {
+    "base": [
+     0.56,
+     0.5,
+     0.38
+    ],
+    "roughness": 0.85,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 2,
+      "thread_size": 0.0007,
+      "depth": 0.8,
+      "color_var": 0.4,
+      "fuzz": 0.3,
+      "sheen": 0.1
+     }
+    ]
+   }
+  },
+  "canvas_olive": {
+   "doc": "Olive-drab military canvas",
+   "tags": [
+    "textile",
+    "fabric"
+   ],
+   "match": [
+    "olive.?(canvas|drab|cloth)",
+    "military.?(canvas|cloth|fabric)",
+    "od.?green"
+   ],
+   "params": {
+    "base": [
+     0.13,
+     0.14,
+     0.07
+    ],
+    "roughness": 0.85,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 2,
+      "thread_size": 0.0007,
+      "depth": 0.8,
+      "color_var": 0.4,
+      "fuzz": 0.3,
+      "sheen": 0.1
+     }
+    ]
+   }
+  },
+  "denim": {
+   "doc": "Indigo denim: 2/2 twill, blue warp over white weft",
+   "tags": [
+    "textile",
+    "fabric"
+   ],
+   "match": [
+    "denim",
+    "jeans",
+    "twill"
+   ],
+   "params": {
+    "base": [
+     0.035,
+     0.07,
+     0.19
+    ],
+    "roughness": 0.85,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 1,
+      "thread_size": 0.0005,
+      "depth": 0.7,
+      "weft_color": [
+       0.62,
+       0.64,
+       0.66
+      ],
+      "weft_mix": 0.45,
+      "color_var": 0.5,
+      "fuzz": 0.3,
+      "sheen": 0.15
+     }
+    ]
+   }
+  },
+  "wool_suiting_grey": {
+   "doc": "Charcoal wool suiting: fine twill, soft and fuzzy",
+   "tags": [
+    "textile",
+    "fabric"
+   ],
+   "match": [
+    "wool",
+    "suiting",
+    "tweed",
+    "flannel"
+   ],
+   "params": {
+    "base": [
+     0.07,
+     0.07,
+     0.075
+    ],
+    "roughness": 0.85,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 1,
+      "thread_size": 0.0004,
+      "depth": 0.5,
+      "weft_color": [
+       0.13,
+       0.13,
+       0.14
+      ],
+      "weft_mix": 1.0,
+      "color_var": 0.5,
+      "fuzz": 0.8,
+      "sheen": 0.5
+     }
+    ]
+   }
+  },
+  "burlap": {
+   "doc": "Burlap / hessian: coarse open plain weave jute",
+   "tags": [
+    "textile",
+    "fabric"
+   ],
+   "match": [
+    "burlap",
+    "hessian",
+    "jute",
+    "sack"
+   ],
+   "params": {
+    "base": [
+     0.42,
+     0.3,
+     0.16
+    ],
+    "roughness": 0.95,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 0,
+      "thread_size": 0.0018,
+      "depth": 1.0,
+      "color_var": 0.8,
+      "fuzz": 0.6,
+      "sheen": 0.1
+     }
+    ]
+   }
+  },
+  "satin_ivory": {
+   "doc": "Ivory silk satin: smooth glossy floats",
+   "tags": [
+    "textile",
+    "fabric"
+   ],
+   "match": [
+    "satin.?(fabric|cloth|silk)",
+    "(^|_)silk($|_)"
+   ],
+   "params": {
+    "base": [
+     0.78,
+     0.72,
+     0.6
+    ],
+    "roughness": 0.35,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 3,
+      "thread_size": 0.0002,
+      "depth": 0.3,
+      "color_var": 0.1,
+      "fuzz": 0.0,
+      "sheen": 0.6
+     }
+    ]
+   }
+  },
+  "backdrop_black": {
+   "doc": "Black cotton stage / photo backdrop cloth (duvetyne-like)",
+   "tags": [
+    "textile",
+    "fabric"
+   ],
+   "match": [
+    "backdrop",
+    "duvetyne",
+    "black.?(cloth|fabric)",
+    "curtain"
+   ],
+   "params": {
+    "base": [
+     0.012,
+     0.012,
+     0.013
+    ],
+    "roughness": 0.95,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 1,
+      "thread_size": 0.0004,
+      "depth": 0.5,
+      "color_var": 0.2,
+      "fuzz": 1.0,
+      "sheen": 0.3
+     }
+    ]
+   }
+  },
+  "felt_green": {
+   "doc": "Green wool felt / baize (display tables, case linings)",
+   "tags": [
+    "textile",
+    "soft"
+   ],
+   "match": [
+    "^(?!.*gr[ae]y).*felt",
+    "baize"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.16,
+     0.07
+    ],
+    "roughness": 1.0,
+    "specular": 0.2,
+    "sheen_roughness": 0.5,
+    "procs": [
+     {
+      "type": "felt"
+     }
+    ]
+   }
+  },
+  "felt_grey": {
+   "doc": "Grey industrial wool felt",
+   "tags": [
+    "textile",
+    "soft"
+   ],
+   "match": [
+    "gr[ae]y.?felt",
+    "felt.?gr[ae]y"
+   ],
+   "params": {
+    "base": [
+     0.22,
+     0.22,
+     0.22
+    ],
+    "roughness": 1.0,
+    "specular": 0.2,
+    "sheen_roughness": 0.5,
+    "procs": [
+     {
+      "type": "felt",
+      "color_var": 0.5
+     }
+    ]
+   }
+  },
+  "velvet_red": {
+   "doc": "Deep red velvet (museum drapes, jewellery trays): strong sheen, crushed pile marks",
+   "tags": [
+    "textile",
+    "soft",
+    "sheen"
+   ],
+   "match": [
+    "^(?!.*black).*velvet",
+    "velour",
+    "plush"
+   ],
+   "params": {
+    "base": [
+     0.16,
+     0.008,
+     0.012
+    ],
+    "roughness": 1.0,
+    "specular": 0.1,
+    "sheen_roughness": 0.3,
+    "procs": [
+     {
+      "type": "velvet",
+      "sheen_tint": [
+       1.0,
+       0.45,
+       0.4
+      ]
+     }
+    ]
+   }
+  },
+  "velvet_black": {
+   "doc": "Black velvet display cloth: near-total absorption with a faint grazing sheen",
+   "tags": [
+    "textile",
+    "soft",
+    "sheen",
+    "black"
+   ],
+   "match": [
+    "black.?velvet",
+    "velvet.?black",
+    "flock"
+   ],
+   "params": {
+    "base": [
+     0.006,
+     0.006,
+     0.007
+    ],
+    "roughness": 1.0,
+    "specular": 0.05,
+    "sheen_roughness": 0.3,
+    "procs": [
+     {
+      "type": "velvet",
+      "sheen": 0.5,
+      "sheen_tint": [
+       0.6,
+       0.6,
+       0.65
+      ]
+     }
+    ]
+   }
+  },
+  "paper_white": {
+   "doc": "White uncoated paper: slight fibre tooth and formation",
+   "tags": [
+    "paper"
+   ],
+   "match": [
+    "^paper$",
+    "^(?!.*(backdrop|seamless|old|sand|kraft)).*paper",
+    "(^|_)page"
+   ],
+   "params": {
+    "base": [
+     0.82,
+     0.81,
+     0.78
+    ],
+    "roughness": 0.85,
+    "specular": 0.5,
+    "subsurface": 0.2,
+    "sss_radius": [
+     0.0006,
+     0.0006,
+     0.0005
+    ],
+    "procs": [
+     {
+      "type": "paper"
+     }
+    ]
+   }
+  },
+  "paper_backdrop": {
+   "doc": "Seamless photo-studio backdrop paper, neutral light grey",
+   "tags": [
+    "paper",
+    "studio",
+    "ground"
+   ],
+   "match": [
+    "seamless",
+    "backdrop.?paper",
+    "paper.?backdrop",
+    "^cyc$",
+    "cyclorama"
+   ],
+   "params": {
+    "base": [
+     0.62,
+     0.62,
+     0.62
+    ],
+    "roughness": 0.9,
+    "specular": 0.4,
+    "procs": [
+     {
+      "type": "paper",
+      "fiber_amount": 0.2,
+      "mottle": 0.08
+     }
+    ]
+   }
+  },
+  "paper_parchment": {
+   "doc": "Aged parchment / laid paper: yellowed, cloudy, laid lines",
+   "tags": [
+    "paper",
+    "aged"
+   ],
+   "match": [
+    "parchment",
+    "vellum",
+    "old.?paper",
+    "manuscript"
+   ],
+   "params": {
+    "base": [
+     0.72,
+     0.6,
+     0.4
+    ],
+    "roughness": 0.8,
+    "specular": 0.5,
+    "procs": [
+     {
+      "type": "paper",
+      "fiber_amount": 0.7,
+      "mottle": 1.0,
+      "fleck_amount": 0.2,
+      "fleck_color": [
+       0.35,
+       0.22,
+       0.1
+      ],
+      "rib_spacing": 0.001,
+      "rib_amount": 0.5
+     }
+    ]
+   }
+  },
+  "cardboard": {
+   "doc": "Brown kraft corrugated cardboard: coarse fibres, flecks, faint flute ribs along X",
+   "tags": [
+    "paper",
+    "packaging"
+   ],
+   "match": [
+    "cardboard",
+    "kraft",
+    "carton"
+   ],
+   "params": {
+    "base": [
+     0.46,
+     0.33,
+     0.19
+    ],
+    "roughness": 0.9,
+    "specular": 0.4,
+    "procs": [
+     {
+      "type": "cardboard"
+     }
+    ]
+   }
+  },
+  "cork": {
+   "doc": "Natural cork sheet: tan granules with dark pits",
+   "tags": [
+    "wood",
+    "soft"
+   ],
+   "match": [
+    "cork"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.34,
+     0.19
+    ],
+    "roughness": 0.9,
+    "specular": 0.4,
+    "procs": [
+     {
+      "type": "cork"
+     }
+    ]
+   }
+  },
+  "bark": {
+   "doc": "Rough furrowed tree bark (oak / pine) with lichen",
+   "tags": [
+    "nature",
+    "wood"
+   ],
+   "match": [
+    "^(?!.*birch).*(^|_)bark",
+    "tree.?trunk",
+    "(^|_)log($|_)"
+   ],
+   "params": {
+    "base": [
+     0.2,
+     0.15,
+     0.11
+    ],
+    "roughness": 0.95,
+    "procs": [
+     {
+      "type": "bark"
+     }
+    ]
+   }
+  },
+  "bark_birch": {
+   "doc": "Smooth-plated pale bark with dark fissures (birch-like)",
+   "tags": [
+    "nature",
+    "wood"
+   ],
+   "match": [
+    "birch.?bark"
+   ],
+   "params": {
+    "base": [
+     0.72,
+     0.7,
+     0.64
+    ],
+    "roughness": 0.8,
+    "procs": [
+     {
+      "type": "bark",
+      "furrow_color": [
+       0.04,
+       0.035,
+       0.03
+      ],
+      "plate_size": 0.05,
+      "elongation": 0.35,
+      "depth": 0.002,
+      "flake": 0.3,
+      "lichen_amount": 0.05
+     }
+    ]
+   }
+  },
+  "moss": {
+   "doc": "Thick green moss carpet",
+   "tags": [
+    "nature",
+    "ground"
+   ],
+   "match": [
+    "^moss",
+    "moss$",
+    "lichen"
+   ],
+   "params": {
+    "base": [
+     0.07,
+     0.13,
+     0.025
+    ],
+    "roughness": 0.95,
+    "procs": [
+     {
+      "type": "moss"
+     }
+    ]
+   }
+  },
+  "stone_mossy": {
+   "doc": "Weathered grey limestone partly overgrown with moss on tops and in crevices",
+   "tags": [
+    "nature",
+    "stone",
+    "ground"
+   ],
+   "match": [
+    "mossy",
+    "moss.?stone",
+    "garden.?stone",
+    "ruin"
+   ],
+   "params": {
+    "base": [
+     0.4,
+     0.39,
+     0.35
+    ],
+    "roughness": 0.9,
+    "procs": [
+     {
+      "type": "limestone",
+      "bed_color": [
+       0.3,
+       0.29,
+       0.25
+      ],
+      "fleck_amount": 0.1
+     },
+     {
+      "type": "moss",
+      "coverage": 0.45
+     }
+    ]
+   }
+  },
+  "soil": {
+   "doc": "Dark brown garden soil with clods and a few stones",
+   "tags": [
+    "ground",
+    "nature"
+   ],
+   "match": [
+    "^(?!.*dry).*(soil|dirt|earth)",
+    "(^|_)mud($|_)",
+    "^ground$"
+   ],
+   "params": {
+    "base": [
+     0.1,
+     0.065,
+     0.04
+    ],
+    "roughness": 0.95,
+    "procs": [
+     {
+      "type": "soil"
+     }
+    ]
+   }
+  },
+  "soil_dry": {
+   "doc": "Dry pale dusty earth with scattered stones",
+   "tags": [
+    "ground",
+    "nature"
+   ],
+   "match": [
+    "dry.?(soil|earth|dirt)",
+    "dusty.?ground",
+    "desert.?floor"
+   ],
+   "params": {
+    "base": [
+     0.36,
+     0.27,
+     0.18
+    ],
+    "roughness": 1.0,
+    "procs": [
+     {
+      "type": "soil",
+      "stone_color": [
+       0.45,
+       0.4,
+       0.33
+      ],
+      "stone_color2": [
+       0.28,
+       0.22,
+       0.16
+      ],
+      "stone_amount": 0.25,
+      "wetness": 0.0
+     }
+    ]
+   }
+  },
+  "sand": {
+   "doc": "Beach / desert sand with wind ripples",
+   "tags": [
+    "ground",
+    "nature"
+   ],
+   "match": [
+    "^sand$",
+    "(^|_)sand($|_)(?!.*(flat|fine|raked))",
+    "dune",
+    "beach"
+   ],
+   "params": {
+    "base": [
+     0.62,
+     0.5,
+     0.33
+    ],
+    "roughness": 0.9,
+    "procs": [
+     {
+      "type": "sand"
+     }
+    ]
+   }
+  },
+  "sand_flat": {
+   "doc": "Fine pale raked sand without ripples (display stages, zen gardens)",
+   "tags": [
+    "ground",
+    "nature",
+    "studio"
+   ],
+   "match": [
+    "sand.?(flat|fine|raked)"
+   ],
+   "params": {
+    "base": [
+     0.7,
+     0.62,
+     0.48
+    ],
+    "roughness": 0.9,
+    "procs": [
+     {
+      "type": "sand",
+      "ripple_length": 0.0,
+      "dunes": 0.1,
+      "grain_size": 0.0003
+     }
+    ]
+   }
+  },
+  "gravel": {
+   "doc": "Grey mixed gravel / river pebbles",
+   "tags": [
+    "ground",
+    "nature"
+   ],
+   "match": [
+    "gravel",
+    "pebbles",
+    "shingle",
+    "ballast"
+   ],
+   "params": {
+    "base": [
+     0.1,
+     0.09,
+     0.08
+    ],
+    "roughness": 0.8,
+    "procs": [
+     {
+      "type": "gravel"
+     }
+    ]
+   }
+  },
+  "asphalt": {
+   "doc": "Road asphalt: dark binder, grey aggregate, slight glints",
+   "tags": [
+    "ground",
+    "urban"
+   ],
+   "match": [
+    "^(?!.*wet).*(asphalt|tarmac)",
+    "(^|_)road($|_)",
+    "bitumen"
+   ],
+   "params": {
+    "base": [
+     0.025,
+     0.025,
+     0.027
+    ],
+    "roughness": 0.85,
+    "procs": [
+     {
+      "type": "asphalt"
+     }
+    ]
+   }
+  },
+  "asphalt_wet": {
+   "doc": "Wet asphalt with glossy damp patches",
+   "tags": [
+    "ground",
+    "urban"
+   ],
+   "match": [
+    "wet.?(asphalt|road|tarmac)"
+   ],
+   "params": {
+    "base": [
+     0.018,
+     0.018,
+     0.02
+    ],
+    "roughness": 0.7,
+    "procs": [
+     {
+      "type": "asphalt",
+      "wetness": 0.8
+     }
+    ]
+   }
+  },
+  "snow": {
+   "doc": "Fresh snow: bright, soft, sparkling, blue-tinted hollows",
+   "tags": [
+    "ground",
+    "nature",
+    "sss"
+   ],
+   "match": [
+    "snow"
+   ],
+   "params": {
+    "base": [
+     0.9,
+     0.91,
+     0.93
+    ],
+    "roughness": 0.85,
+    "specular": 0.6,
+    "ior": 1.31,
+    "subsurface": 0.9,
+    "sss_radius": [
+     0.01,
+     0.014,
+     0.018
+    ],
+    "procs": [
+     {
+      "type": "snow"
+     }
+    ]
+   }
+  },
+  "ice": {
+   "doc": "Clear lake ice with frost patches, fractures and bubbles",
+   "tags": [
+    "ground",
+    "nature",
+    "transmissive"
+   ],
+   "match": [
+    "(^|_)ice($|_)",
+    "frozen"
+   ],
+   "params": {
+    "base": [
+     0.92,
+     0.96,
+     0.98
+    ],
+    "roughness": 0.06,
+    "ior": 1.31,
+    "transmission": 0.92,
+    "absorption_color": [
+     0.55,
+     0.8,
+     0.9
+    ],
+    "absorption_dist": 0.4,
+    "procs": [
+     {
+      "type": "ice"
+     }
+    ]
+   }
+  },
+  "water_pond": {
+   "doc": "Calm pond / pool water surface with light ripples (put it on a plane above a darker floor)",
+   "tags": [
+    "ground",
+    "nature",
+    "transmissive",
+    "water"
+   ],
+   "match": [
+    "^water",
+    "water$",
+    "pond",
+    "(^|_)pool",
+    "(^|_)lake"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "roughness": 0.02,
+    "ior": 1.333,
+    "transmission": 1.0,
+    "absorption_color": [
+     0.3,
+     0.62,
+     0.66
+    ],
+    "absorption_dist": 1.5,
+    "procs": [
+     {
+      "type": "water_surface",
+      "wave_length": 0.35,
+      "wave_height": 0.004,
+      "ripple_height": 0.0006
+     }
+    ]
+   }
+  },
+  "water_sea": {
+   "doc": "Open sea surface: larger wave trains and wind chop, deep blue-green",
+   "tags": [
+    "ground",
+    "nature",
+    "transmissive",
+    "water"
+   ],
+   "match": [
+    "(^|_)sea($|_)",
+    "sea.?water",
+    "ocean"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "roughness": 0.03,
+    "ior": 1.34,
+    "transmission": 1.0,
+    "absorption_color": [
+     0.08,
+     0.32,
+     0.42
+    ],
+    "absorption_dist": 2.0,
+    "procs": [
+     {
+      "type": "water_surface",
+      "wave_length": 4.0,
+      "wave_height": 0.18,
+      "ripple_length": 0.15,
+      "ripple_height": 0.006,
+      "spread": 0.8
+     }
+    ]
+   }
+  },
+  "skin_light": {
+   "doc": "Simple light skin with pores and subsurface (mannequins, hands)",
+   "tags": [
+    "organic",
+    "sss"
+   ],
+   "match": [
+    "^(?!.*(dark|shark)).*skin",
+    "flesh"
+   ],
+   "params": {
+    "base": [
+     0.62,
+     0.42,
+     0.32
+    ],
+    "roughness": 0.45,
+    "specular": 0.9,
+    "ior": 1.4,
+    "subsurface": 0.8,
+    "sss_radius": [
+     0.0037,
+     0.0014,
+     0.0007
+    ],
+    "procs": [
+     {
+      "type": "skin"
+     }
+    ]
+   }
+  },
+  "skin_dark": {
+   "doc": "Simple dark skin with pores and subsurface",
+   "tags": [
+    "organic",
+    "sss"
+   ],
+   "match": [
+    "dark.?skin",
+    "skin.?dark"
+   ],
+   "params": {
+    "base": [
+     0.16,
+     0.085,
+     0.055
+    ],
+    "roughness": 0.42,
+    "specular": 1.0,
+    "ior": 1.4,
+    "subsurface": 0.6,
+    "sss_radius": [
+     0.003,
+     0.0011,
+     0.0006
+    ],
+    "procs": [
+     {
+      "type": "skin",
+      "blotch": 0.15,
+      "blotch_color": [
+       0.22,
+       0.07,
+       0.05
+      ]
+     }
+    ]
+   }
+  },
+  "webbing_black": {
+   "doc": "Black nylon webbing (slings, camera straps): tight basket weave with a synthetic sheen",
+   "tags": [
+    "textile",
+    "fabric",
+    "synthetic",
+    "black"
+   ],
+   "match": [
+    "webbing",
+    "nylon.?(strap|sling)",
+    "(^|_)sling($|_)",
+    "camera.?strap"
+   ],
+   "params": {
+    "base": [
+     0.018,
+     0.018,
+     0.02
+    ],
+    "roughness": 0.55,
+    "specular": 0.5,
+    "sheen_roughness": 0.4,
+    "procs": [
+     {
+      "type": "fabric_weave",
+      "style": 2,
+      "thread_size": 0.0009,
+      "depth": 0.9,
+      "color_var": 0.15,
+      "fuzz": 0.05,
+      "sheen": 0.35
+     }
+    ]
+   }
+  }
+ }
+}

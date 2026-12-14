@@ -1,0 +1,429 @@
+{
+ "render": {
+  "width": 480,
+  "height": 250,
+  "spp": 32,
+  "min_spp": 32,
+  "adaptive": 0,
+  "max_depth": 6,
+  "transmission_depth": 16,
+  "clamp": 3.0,
+  "seed": 1,
+  "threads": 2,
+  "denoise": "auto"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -0.95,
+   0.42
+  ],
+  "target": [
+   0,
+   0.07,
+   0.03
+  ],
+  "fov": 27
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.35,
+    0.35,
+    0.36
+   ],
+   "roughness": 0.6
+  },
+  {
+   "name": "steel_r05",
+   "base": [
+    0.62,
+    0.61,
+    0.59
+   ],
+   "metallic": 1,
+   "roughness": 0.05
+  },
+  {
+   "name": "steel_r25",
+   "base": [
+    0.62,
+    0.61,
+    0.59
+   ],
+   "metallic": 1,
+   "roughness": 0.25
+  },
+  {
+   "name": "gold_r50",
+   "base": [
+    1.0,
+    0.77,
+    0.34
+   ],
+   "metallic": 1,
+   "roughness": 0.5
+  },
+  {
+   "name": "alu_r90",
+   "base": [
+    0.91,
+    0.92,
+    0.92
+   ],
+   "metallic": 1,
+   "roughness": 0.9
+  },
+  {
+   "name": "brushed",
+   "base": [
+    0.91,
+    0.92,
+    0.92
+   ],
+   "metallic": 1,
+   "roughness": 0.35,
+   "anisotropy": 0.85,
+   "aniso_dir": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "blued",
+   "base": [
+    0.56,
+    0.57,
+    0.58
+   ],
+   "metallic": 1,
+   "roughness": 0.22,
+   "thin_film": 62,
+   "thin_film_ior": 2.4
+  },
+  {
+   "name": "oil",
+   "base": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "roughness": 0.08,
+   "thin_film": 380,
+   "thin_film_ior": 1.45
+  },
+  {
+   "name": "glass",
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.52
+  },
+  {
+   "name": "glass_ar",
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.52,
+   "thin_film": 100,
+   "thin_film_ior": 1.38
+  },
+  {
+   "name": "frosted",
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0.35,
+   "ior": 1.5
+  },
+  {
+   "name": "lacquer",
+   "base": [
+    0.55,
+    0.03,
+    0.03
+   ],
+   "roughness": 0.55,
+   "clearcoat": 1,
+   "clearcoat_roughness": 0.03
+  },
+  {
+   "name": "velvet",
+   "base": [
+    0.05,
+    0.02,
+    0.09
+   ],
+   "roughness": 0.9,
+   "specular": 0.3,
+   "sheen": 1,
+   "sheen_tint": [
+    0.85,
+    0.7,
+    1.0
+   ],
+   "sheen_roughness": 0.5
+  },
+  {
+   "name": "marble",
+   "base": [
+    0.92,
+    0.9,
+    0.86
+   ],
+   "roughness": 0.3,
+   "subsurface": 1,
+   "sss_radius": [
+    0.006,
+    0.0045,
+    0.003
+   ]
+  },
+  {
+   "name": "wax",
+   "base": [
+    0.9,
+    0.62,
+    0.38
+   ],
+   "roughness": 0.4,
+   "subsurface": 1,
+   "sss_radius": [
+    0.03,
+    0.012,
+    0.005
+   ]
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    4,
+    4
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.39,
+    0.16,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "steel_r05"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.39,
+    0.0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "glass"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.26,
+    0.16,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "steel_r25"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.26,
+    0.0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "glass_ar"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.13,
+    0.16,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "gold_r50"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.13,
+    0.0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "frosted"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.0,
+    0.16,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "alu_r90"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.0,
+    0.0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "lacquer"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.13,
+    0.16,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "brushed"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.13,
+    0.0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "velvet"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.26,
+    0.16,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "blued"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.26,
+    0.0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "marble"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.39,
+    0.16,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "oil"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.39,
+    0.0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "wax"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.5,
+    -0.7,
+    0.9
+   ],
+   "target": [
+    0,
+    0.05,
+    0.05
+   ],
+   "size": [
+    0.6,
+    0.6
+   ],
+   "power": 11
+  },
+  {
+   "type": "rect",
+   "name": "back",
+   "pos": [
+    0.25,
+    0.75,
+    0.22
+   ],
+   "target": [
+    0,
+    0.05,
+    0.05
+   ],
+   "size": [
+    0.9,
+    0.25
+   ],
+   "power": 16
+  }
+ ],
+ "env": {
+  "type": "gradient",
+  "top": [
+   0.3,
+   0.33,
+   0.4
+  ],
+  "bottom": [
+   0.1,
+   0.1,
+   0.1
+  ],
+  "strength": 1.0
+ },
+ "post": {
+  "exposure": 0.0,
+  "tonemap": "agx"
+ },
+ "output": {
+  "image": "out/bsdf_spheres.png",
+  "stats": "out/bsdf_spheres.stats.json"
+ }
+}

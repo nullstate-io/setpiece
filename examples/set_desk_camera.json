@@ -1,0 +1,9 @@
+{
+  // Camera body + lens on the writing desk by the window (notebook, pen, coffee around the leather mat).
+  "subject": ["models/camera_body/camera_body.glb", "models/camera_lens/camera_lens.glb"],
+  "shot": "hero",
+  "set": "desk_scene",
+  "view": {"azimuth": 25, "elevation": 24, "fill": 0.4, "dof": "natural"},
+  "quality": "draft",
+  "output": "out/set_desk_camera.png"
+}

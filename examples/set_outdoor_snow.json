@@ -1,0 +1,9 @@
+{
+  // Outdoor variant with its own sky and sun; "desert" and "forest_floor" are the other variants.
+  "subject": "models/bust_a/bust_a.glb",
+  "shot": "hero",
+  "set": {"name": "outdoor_ground", "variant": "snow"},
+  "view": {"azimuth": 30, "elevation": 10, "fill": 0.4},
+  "quality": "draft",
+  "output": "out/set_outdoor_snow.png"
+}

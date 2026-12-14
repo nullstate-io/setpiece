@@ -1,0 +1,14 @@
+// Haze with light shafts + dust motes: a hard patterned key (window_blinds) shining through thin `god_rays` haze on
+// a black stage. Volumes are the slowest feature: keep "size" small while iterating. Thicker haze (density > 1)
+// veils the subject; QA reports that as EXPOSURE_BLOWN (warning) and leaves the image alone.
+{
+  "subject": "models/samples/m1911.glb",
+  "shot": "hero",
+  "stage": "seamless_black",
+  "lighting": "window_blinds",
+  "look": "product_dark",
+  "effects": [{"type": "god_rays", "density": 0.6}, {"type": "dust_motes", "amount": 0.5, "size": 0.6}],
+  "quality": "draft",
+  "size": [1000, 667],
+  "output": "out/ux_pistol_light_shaft.png"
+}

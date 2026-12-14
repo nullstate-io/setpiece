@@ -1,0 +1,9 @@
+{
+  // Rifle on a wall rack: the two padded cradles are fitted to the real underside of the mesh.
+  "subject": "models/m16/m16.glb",
+  "shot": "catalog_profile",
+  "set": {"name": "armory_rack", "mount_height": 1.25, "cradle_positions": [0.22, 0.74]},
+  "view": {"fill": 0.6},
+  "quality": "draft",
+  "output": "out/set_armory_rack_m16.png"
+}

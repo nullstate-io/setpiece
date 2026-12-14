@@ -1,0 +1,456 @@
+{
+ "name": "M16A1 catalogue profile, right side, orthographic",
+ "subject": "models/m16/m16.glb",
+ "shot": "catalog_profile",
+ "view": {
+  "azimuth": 0,
+  "elevation": 0,
+  "ortho": true,
+  "fill": 0.96,
+  "dof": "deep"
+ },
+ "hide": [
+  "^sling_"
+ ],
+ "stage": "infinite_white",
+ "lighting": {
+  "lights": [
+   {
+    "type": "rect",
+    "name": "key",
+    "pos": [
+     1.3,
+     -0.74,
+     0.89
+    ],
+    "target": [
+     0.49,
+     0.0,
+     0.13
+    ],
+    "size": [
+     1.43,
+     1.43
+    ],
+    "power": 24,
+    "color": [
+     1.05,
+     1.0,
+     0.95
+    ],
+    "style": "softbox",
+    "spread": 1.0
+   },
+   {
+    "type": "rect",
+    "name": "kicker",
+    "pos": [
+     -0.31,
+     0.95,
+     1.18
+    ],
+    "target": [
+     0.49,
+     0.0,
+     0.13
+    ],
+    "size": [
+     0.46,
+     1.02
+    ],
+    "power": 16,
+    "color": [
+     1.02,
+     1.0,
+     0.97
+    ],
+    "style": "strip",
+    "spread": 0.5
+   },
+   {
+    "type": "rect",
+    "name": "rake_top",
+    "pos": [
+     0.47,
+     -0.4,
+     1.15
+    ],
+    "target": [
+     0.43,
+     -0.016,
+     0.12
+    ],
+    "size": [
+     1.3,
+     0.14
+    ],
+    "power": 9,
+    "color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "style": "strip",
+    "spread": 0.5
+   }
+  ],
+  "env": {
+   "type": "studio",
+   "emitters": [
+    {
+     "az": -160.0,
+     "el": 20,
+     "size": [
+      80,
+      70
+     ],
+     "intensity": 0.22,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "shape": "rect",
+     "soft": 0.22
+    },
+    {
+     "az": -90.0,
+     "el": 85,
+     "size": [
+      100,
+      70
+     ],
+     "intensity": 0.25,
+     "color": [
+      1,
+      1,
+      1
+     ],
+     "shape": "rect",
+     "soft": 0.22
+    }
+   ],
+   "walls": [
+    0.09,
+    0.09,
+    0.09
+   ],
+   "floor": [
+    0.09,
+    0.09,
+    0.09
+   ],
+   "ceiling": [
+    0.09,
+    0.09,
+    0.09
+   ],
+   "strength": 1.0,
+   "background": {
+    "mode": "color",
+    "color": [
+     0.92,
+     0.92,
+     0.92
+    ]
+   }
+  }
+ },
+ "materials": {
+  "anodized_grey_black": {
+   "base": [
+    0.085,
+    0.088,
+    0.096
+   ],
+   "metallic": 0.8,
+   "roughness": 0.37,
+   "procs": [
+    {
+     "type": "anodized",
+     "color": [
+      0.085,
+      0.088,
+      0.096
+     ],
+     "roughness": 0.37,
+     "metallic": 0.8,
+     "blast": 0.6,
+     "lines": 0.12,
+     "mottle": 0.25
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0004
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.1,
+     "radius": 0.0004,
+     "scuff": 0.0,
+     "color": [
+      0.22,
+      0.225,
+      0.235
+     ],
+     "roughness": 0.4,
+     "contrast": 0.9
+    },
+    {
+     "type": "grime",
+     "amount": 0.3
+    }
+   ]
+  },
+  "parkerized_steel": {
+   "base": [
+    0.06,
+    0.066,
+    0.06
+   ],
+   "metallic": 0.5,
+   "roughness": 0.72,
+   "procs": [
+    {
+     "type": "parkerized",
+     "color": [
+      0.06,
+      0.066,
+      0.06
+     ],
+     "roughness": 0.72,
+     "metallic": 0.5,
+     "mottle": 0.35,
+     "oil": 0.08
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0004
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.1,
+     "radius": 0.0004,
+     "color": [
+      0.2,
+      0.205,
+      0.2
+     ],
+     "roughness": 0.45,
+     "contrast": 0.9
+    },
+    {
+     "type": "grime",
+     "amount": 0.4
+    }
+   ]
+  },
+  "steel_phosphate_dark": "steel_phosphate_dark",
+  "polymer_black": {
+   "base": [
+    0.015,
+    0.015,
+    0.017
+   ],
+   "metallic": 0,
+   "roughness": 0.5,
+   "specular": 1.0,
+   "sheen": 0.12,
+   "sheen_roughness": 0.5,
+   "procs": [
+    {
+     "type": "polymer_fiber",
+     "color": [
+      0.015,
+      0.015,
+      0.017
+     ],
+     "roughness": 0.5,
+     "flecks": 0.1,
+     "fleck_color": [
+      0.1,
+      0.1,
+      0.1
+     ],
+     "texture": 0.3,
+     "flow": 0.3
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0008
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.04,
+     "radius": 0.0008,
+     "contrast": 0.1,
+     "color": [
+      -1,
+      -1,
+      -1
+     ]
+    }
+   ]
+  },
+  "rubber_black": "rubber_black",
+  "aluminum_mag_grey": {
+   "base": [
+    0.19,
+    0.195,
+    0.2
+   ],
+   "metallic": 0.85,
+   "roughness": 0.5,
+   "procs": [
+    {
+     "type": "anodized",
+     "color": [
+      0.19,
+      0.195,
+      0.2
+     ],
+     "roughness": 0.5,
+     "metallic": 0.85,
+     "blast": 0.35,
+     "lines": 0.05
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0008
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.06,
+     "radius": 0.0004,
+     "scuff": 0.0,
+     "color": [
+      0.32,
+      0.325,
+      0.33
+     ],
+     "roughness": 0.45,
+     "contrast": 0.9
+    },
+    {
+     "type": "scratches",
+     "density": 0.1,
+     "direction": [
+      0,
+      0,
+      1
+     ],
+     "reveal": 0.1,
+     "color": [
+      0.3,
+      0.3,
+      0.31
+     ]
+    },
+    {
+     "type": "grime",
+     "amount": 0.3
+    }
+   ]
+  },
+  "chrome_bolt": {
+   "base": [
+    0.55,
+    0.56,
+    0.57
+   ],
+   "metallic": 1,
+   "roughness": 0.13,
+   "procs": [
+    {
+     "type": "polished_metal",
+     "color": [
+      0.55,
+      0.56,
+      0.57
+     ],
+     "roughness": 0.13,
+     "haze": 0.45,
+     "scratches": 0.5
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    }
+   ]
+  },
+  "aluminum_heat_shield": {
+   "base": [
+    0.55,
+    0.56,
+    0.57
+   ],
+   "metallic": 1,
+   "roughness": 0.5,
+   "procs": [
+    {
+     "type": "sandblasted",
+     "color": [
+      0.55,
+      0.56,
+      0.57
+     ],
+     "metallic": 1,
+     "roughness": 0.5
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    }
+   ]
+  },
+  "stainless_steel": "stainless_bead_blasted",
+  "spring_steel": "spring_steel",
+  "paint_white_fill": "paint_white_fill",
+  "paint_red_fill": "paint_red_fill",
+  "nylon_webbing.*": {
+   "base": [
+    0.022,
+    0.023,
+    0.022
+   ],
+   "roughness": 0.8,
+   "specular": 0.5,
+   "sheen": 0.3,
+   "sheen_roughness": 0.4,
+   "procs": [
+    {
+     "type": "fabric_weave",
+     "style": 2,
+     "thread_size": 0.0011,
+     "depth": 0.8,
+     "color_var": 0.25,
+     "fuzz": 0.2,
+     "sheen": 0.3
+    }
+   ]
+  }
+ },
+ "look": {
+  "name": "catalog_white",
+  "exposure": -0.2,
+  "contrast": 1.08
+ },
+ "size": [
+  1800,
+  760
+ ],
+ "quality": {
+  "preset": "final",
+  "spp": 64,
+  "min_spp": 12,
+  "adaptive": 0.02,
+  "max_depth": 8,
+  "clamp": 5.0,
+  "time_limit": 25
+ },
+ "qa": {
+  "rounds": 0
+ },
+ "seed": 1,
+ "output": "out/showcase/m16/profile_right.png"
+}

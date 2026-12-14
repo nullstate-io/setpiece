@@ -1,0 +1,10 @@
+// Catalogue page: dead-on broadside with a long lens on a white sweep. `fill` 0.9 = the rifle spans 90% of the width.
+{
+  "subject": "m16",                       // bare model name -> models/m16/m16.glb
+  "shot": "catalog_profile",
+  "view": {"fill": 0.9},
+  "stage": "seamless_white",
+  "size": [1800, 800],                    // wide strip suits a long thin subject
+  "quality": "draft",
+  "output": "out/ex_m16_catalog.png"
+}

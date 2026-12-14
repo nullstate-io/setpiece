@@ -1,0 +1,206 @@
+{
+ "render": {
+  "width": 440,
+  "height": 150,
+  "spp": 40,
+  "min_spp": 40,
+  "adaptive": 0,
+  "max_depth": 6,
+  "transmission_depth": 12,
+  "clamp": 4.0,
+  "seed": 1,
+  "threads": 2,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -0.9,
+   0.12
+  ],
+  "target": [
+   0,
+   0,
+   0.05
+  ],
+  "fov": 15
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "g0",
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.52
+  },
+  {
+   "name": "g1",
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.52,
+   "thin_film": 100,
+   "thin_film_ior": 1.38
+  },
+  {
+   "name": "g2",
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.52,
+   "thin_film": 110,
+   "thin_film_ior": 1.25
+  },
+  {
+   "name": "g3",
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.52,
+   "thin_film": 330,
+   "thin_film_ior": 1.38
+  },
+  {
+   "name": "blk",
+   "base": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "roughness": 0.9,
+   "specular": 0.2
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    4,
+    4
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "box",
+   "pos": [
+    0,
+    0.25,
+    0.1
+   ],
+   "size": [
+    1.2,
+    0.02,
+    0.3
+   ],
+   "material": "blk"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.195,
+    0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "g0"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.065,
+    0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "g1"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.065,
+    0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "g2"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.195,
+    0,
+    0.05
+   ],
+   "radius": 0.05,
+   "material": "g3"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "soft",
+   "pos": [
+    -0.25,
+    -0.8,
+    0.55
+   ],
+   "target": [
+    0,
+    0,
+    0.05
+   ],
+   "size": [
+    0.35,
+    0.5
+   ],
+   "power": 30,
+   "camera_visible": false
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.01,
+   0.01,
+   0.012
+  ]
+ },
+ "post": {
+  "exposure": 2.5,
+  "tonemap": "agx"
+ },
+ "output": {
+  "image": "out/bsdf_coatings.png"
+ }
+}

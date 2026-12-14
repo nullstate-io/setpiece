@@ -1,0 +1,123 @@
+{
+ "01_materials_rect": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9315,
+  "mean_luminance": 0.55246,
+  "png_mean": 0.6419603228569031
+ },
+ "02_spot_sun_point": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9267,
+  "mean_luminance": 0.86387,
+  "png_mean": 0.5968186855316162
+ },
+ "03_env_mis": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9315,
+  "mean_luminance": 0.75838,
+  "png_mean": 0.6889960169792175
+ },
+ "04_textures": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9315,
+  "mean_luminance": 0.41196,
+  "png_mean": 0.5177342891693115
+ },
+ "05_procs_surface": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9315,
+  "mean_luminance": 0.47934,
+  "png_mean": 0.6173587441444397
+ },
+ "06_procs_organic": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9315,
+  "mean_luminance": 0.49594,
+  "png_mean": 0.5618119239807129
+ },
+ "07_procs_optics": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9315,
+  "mean_luminance": 0.09277,
+  "png_mean": 0.31997957825660706
+ },
+ "08_sss_film_coat": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9315,
+  "mean_luminance": 1.11785,
+  "png_mean": 0.5772404074668884
+ },
+ "09_dof_blades": {
+  "alpha_mean": 1.0,
+  "coverage": 0.8581,
+  "mean_luminance": 0.41966,
+  "png_mean": 0.5118483304977417
+ },
+ "10_ortho_clip": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9976,
+  "mean_luminance": 0.87837,
+  "png_mean": 0.7108712196350098
+ },
+ "11_shadow_catcher_alpha": {
+  "alpha_mean": 0.20986603200435638,
+  "coverage": 0.1865,
+  "mean_luminance": 0.09673,
+  "png_mean": 0.5110757946968079
+ },
+ "12_glb_nodes": {
+  "alpha_mean": 1.0,
+  "coverage": 1.0,
+  "mean_luminance": 0.45144,
+  "png_mean": 0.5988906621932983
+ },
+ "13_volume_fog_grid_spot": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9315,
+  "mean_luminance": 0.17889,
+  "png_mean": 0.4439663887023926
+ },
+ "14_particles": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9219,
+  "mean_luminance": 0.4456,
+  "png_mean": 0.4822784960269928
+ },
+ "15_post_pipeline": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9294,
+  "mean_luminance": 0.50657,
+  "png_mean": 0.5737586617469788
+ },
+ "16_tonemaps": {
+  "alpha_mean": 1.0,
+  "coverage": 0.9294,
+  "mean_luminance": 1.37751,
+  "png_mean": 0.6724230051040649,
+  "png_mean_aces": 0.7104482650756836,
+  "png_mean_agx": 0.6724230051040649,
+  "png_mean_agx_punchy": 0.6058626174926758,
+  "png_mean_filmic": 0.6962904334068298,
+  "png_mean_linear": 0.7342142462730408,
+  "png_mean_neutral": 0.6785730123519897,
+  "png_mean_reinhard": 0.4250261187553406
+ },
+ "fe_exploded": {
+  "alpha_mean": 1.0,
+  "coverage": 1.0,
+  "mean_luminance": 0.22752,
+  "png_mean": 0.5174249410629272
+ },
+ "fe_hero": {
+  "alpha_mean": 1.0,
+  "coverage": 1.0,
+  "mean_luminance": 0.44726,
+  "png_mean": 0.6378394961357117
+ },
+ "fe_section": {
+  "alpha_mean": 1.0,
+  "coverage": 1.0,
+  "mean_luminance": 0.33893,
+  "png_mean": 0.5808764696121216
+ }
+}

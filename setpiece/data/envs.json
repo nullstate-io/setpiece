@@ -1,0 +1,247 @@
+{
+ "about": "Named environment presets for the Setpiece core (`\"env\": <params>`). Azimuths are degrees counter-clockwise from +X seen from above; presets assume the camera on the -Y side looking toward +Y: add \"rotation\" (degrees about Z) = camera_azimuth + 90 to turn them with the camera. Every preset accepts \"strength\", \"rotation\" and \"background\": {\"mode\": env|color|gradient|transparent|blur|backplate, ...}.",
+ "param_docs": {
+  "studio": "preset: soft_overhead|two_strips|three_softboxes|tent|black_studio|white_cove; emitters: [{az, el, size:[w_deg,h_deg], intensity, color, shape: rect|round|window, soft, roll}] (replaces the preset's emitters); floor/walls/ceiling: grey or [r,g,b] tones; resolution (map width, default 1024).",
+  "room / museum / workshop": "same keys as studio (emitters, floor, walls, ceiling); defaults give the named interior.",
+  "sky": "sun_elevation (deg), sun_azimuth (deg), turbidity 1.7..10 (3 clear, 7 hazy), ground_albedo, sun_disc (default true; false when you add a sun light), sun_irradiance (3.2), sun_angle (0.53 deg).",
+  "golden_hour / sunset": "sky with a low sun (9 / 2.5 deg) plus a warm horizon band; same keys as sky.",
+  "overcast": "tint [r,g,b], ground_albedo.",
+  "night": "moon_azimuth, moon_elevation, moon_color, moon_irradiance (1.3), moon_disc (true), moon_angle.",
+  "gradient": "top, bottom, optional horizon colours.",
+  "color": "color.",
+  "hdr": "file (.hdr or .npy float32 HxWx3 equirect)."
+ },
+ "envs": {
+  "studio_soft_overhead": {
+   "doc": "Dark studio with one large overhead softbox: soft top light, gentle floor shadow; neutral default for look-dev.",
+   "params": {
+    "type": "studio",
+    "preset": "soft_overhead",
+    "background": {
+     "mode": "blur",
+     "blur": 0.6
+    }
+   }
+  },
+  "studio_two_strips": {
+   "doc": "Black studio with two tall strip lights left and right of the camera: clean edge highlights on glass, bottles, chrome.",
+   "params": {
+    "type": "studio",
+    "preset": "two_strips",
+    "background": {
+     "mode": "color",
+     "color": [
+      0.01,
+      0.01,
+      0.012
+     ]
+    }
+   }
+  },
+  "studio_three_softboxes": {
+   "doc": "Key (front-left, high), fill (front-right, low) and back/top softbox baked into the environment: a three-point rig without lights.",
+   "params": {
+    "type": "studio",
+    "preset": "three_softboxes",
+    "background": {
+     "mode": "blur",
+     "blur": 0.6
+    }
+   }
+  },
+  "studio_tent": {
+   "doc": "White light tent: everything around the subject is a bright diffuser; shadowless, for jewellery, watches and mirror-like parts.",
+   "params": {
+    "type": "studio",
+    "preset": "tent",
+    "strength": 0.9,
+    "background": {
+     "mode": "color",
+     "color": [
+      0.9,
+      0.9,
+      0.9
+     ]
+    }
+   }
+  },
+  "studio_black": {
+   "doc": "Nearly black studio with two rim strips behind the subject and a faint top strip: low-key metal, firearms, cameras.",
+   "params": {
+    "type": "studio",
+    "preset": "black_studio",
+    "background": {
+     "mode": "color",
+     "color": [
+      0.005,
+      0.005,
+      0.006
+     ]
+    }
+   }
+  },
+  "studio_white_cove": {
+   "doc": "White infinity cove with a big ceiling softbox: bright high-key catalogue environment.",
+   "params": {
+    "type": "studio",
+    "preset": "white_cove",
+    "background": {
+     "mode": "color",
+     "color": [
+      0.9,
+      0.9,
+      0.9
+     ]
+    }
+   }
+  },
+  "sky_noon": {
+   "doc": "Clear midday sky (Preetham) with the sun disc at 60 deg elevation: hard shadows, blue fill.",
+   "params": {
+    "type": "sky",
+    "sun_elevation": 60,
+    "sun_azimuth": -135,
+    "turbidity": 3
+   }
+  },
+  "sky_morning": {
+   "doc": "Clear sky with the sun at 25 deg: longer shadows, slightly warm sun.",
+   "params": {
+    "type": "sky",
+    "sun_elevation": 25,
+    "sun_azimuth": -150,
+    "turbidity": 3
+   }
+  },
+  "sky_hazy": {
+   "doc": "Hazy bright sky (turbidity 7): softer shadows, whiter sky, less contrast than sky_noon.",
+   "params": {
+    "type": "sky",
+    "sun_elevation": 50,
+    "sun_azimuth": -135,
+    "turbidity": 7
+   }
+  },
+  "sky_only": {
+   "doc": "Clear blue sky without the sun disc: open shade; combine with your own sun light.",
+   "params": {
+    "type": "sky",
+    "sun_elevation": 45,
+    "sun_azimuth": -135,
+    "sun_disc": false,
+    "strength": 2.5
+   }
+  },
+  "overcast": {
+   "doc": "Uniform overcast sky (CIE): giant soft source from above, no hard shadows.",
+   "params": {
+    "type": "overcast",
+    "strength": 2.0
+   }
+  },
+  "golden_hour": {
+   "doc": "Low warm sun (9 deg) behind-right of the subject with an orange horizon glow and cool zenith.",
+   "params": {
+    "type": "golden_hour",
+    "sun_azimuth": 160,
+    "strength": 1.6
+   }
+  },
+  "sunset": {
+   "doc": "Sun on the horizon: deep orange band toward the sun, magenta-blue opposite, dim overall.",
+   "params": {
+    "type": "sunset",
+    "sun_azimuth": 160,
+    "strength": 1.8
+   }
+  },
+  "night_moon": {
+   "doc": "Dark blue night sky with a bright moon (cool key at 38 deg elevation); day-for-night exposure.",
+   "params": {
+    "type": "night",
+    "moon_azimuth": -140,
+    "moon_elevation": 38
+   }
+  },
+  "room_window": {
+   "doc": "Interior room: two paned windows (camera-left and behind-left), warm ceiling bounce, dim walls and floor.",
+   "params": {
+    "type": "room",
+    "background": {
+     "mode": "blur",
+     "blur": 0.6
+    }
+   }
+  },
+  "museum_gallery": {
+   "doc": "Dim warm gallery: cool skylight overhead and small warm track spots; for sculpture and artefacts.",
+   "params": {
+    "type": "museum",
+    "background": {
+     "mode": "blur",
+     "blur": 0.6
+    }
+   }
+  },
+  "workshop": {
+   "doc": "Workshop with fluorescent ceiling tubes, a small window and a warm bench lamp over a wooden bench tone.",
+   "params": {
+    "type": "workshop",
+    "background": {
+     "mode": "blur",
+     "blur": 0.6
+    }
+   }
+  },
+  "gradient_neutral": {
+   "doc": "Simple neutral gradient: light grey above, dark grey below; cheapest soft ambient.",
+   "params": {
+    "type": "gradient",
+    "top": [
+     0.9,
+     0.92,
+     1.0
+    ],
+    "bottom": [
+     0.2,
+     0.2,
+     0.22
+    ],
+    "strength": 0.6
+   }
+  },
+  "grey_neutral": {
+   "doc": "Constant mid-grey environment (0.5): flat ambient reference / furnace light.",
+   "params": {
+    "type": "color",
+    "color": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "white_void": {
+   "doc": "Constant white environment (1.0): shadowless void for diagrams and exploded views.",
+   "params": {
+    "type": "color",
+    "color": [
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  "black": {
+   "doc": "No environment light at all: only your lights contribute.",
+   "params": {
+    "type": "color",
+    "color": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

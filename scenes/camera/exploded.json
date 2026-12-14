@@ -1,0 +1,1141 @@
+{
+ "name": "HALDEN R1: lens removed and exploded along the optical axis",
+ "subject": [
+  "models/camera_body/camera_body.glb",
+  "models/camera_lens/camera_lens.glb"
+ ],
+ "shot": "exploded",
+ "explode": {
+  "amount": 1.0,
+  "auto": false,
+  "groups": {
+   "^lens_mount_bayonet$": [
+    0,
+    -0.025,
+    0
+   ],
+   "^lens_mount_shim$": [
+    0,
+    -0.03832,
+    0
+   ],
+   "^lens_rf_cam_ring$": [
+    0,
+    -0.06015,
+    0
+   ],
+   "^lens_barrel_rear$": [
+    0,
+    -0.07239,
+    0
+   ],
+   "^lens_helicoid_outer$": [
+    0,
+    -0.09463,
+    0
+   ],
+   "^lens_helicoid_inner$": [
+    0,
+    -0.12281,
+    0
+   ],
+   "^lens_focus_ring$": [
+    0,
+    -0.14571,
+    0
+   ],
+   "^lens_rear_baffle$": [
+    0,
+    -0.18862,
+    0
+   ],
+   "^lens_retainer_rear$": [
+    0,
+    -0.19259,
+    0
+   ],
+   "^glass_element_9$": [
+    0,
+    -0.20142,
+    0
+   ],
+   "^lens_cell_rear$": [
+    0,
+    -0.21529,
+    0
+   ],
+   "^glass_element_8$": [
+    0,
+    -0.25093,
+    0
+   ],
+   "^glass_element_7$": [
+    0,
+    -0.26386,
+    0
+   ],
+   "^lens_spacer_b$": [
+    0,
+    -0.2742,
+    0
+   ],
+   "^glass_element_6$": [
+    0,
+    -0.28563,
+    0
+   ],
+   "^lens_spacer_a$": [
+    0,
+    -0.29504,
+    0
+   ],
+   "^glass_element_5$": [
+    0,
+    -0.30701,
+    0
+   ],
+   "^glass_element_4$": [
+    0,
+    -0.3179,
+    0
+   ],
+   "^lens_retainer_g3$": [
+    0,
+    -0.32731,
+    0
+   ],
+   "^iris_actuator_ring$": [
+    0,
+    -0.33162,
+    0
+   ],
+   "^iris_blade_10$": [
+    0,
+    -0.33424,
+    0
+   ],
+   "^iris_blade_09$": [
+    0,
+    -0.33584,
+    0
+   ],
+   "^iris_blade_08$": [
+    0,
+    -0.33744,
+    0
+   ],
+   "^iris_blade_07$": [
+    0,
+    -0.33904,
+    0
+   ],
+   "^iris_blade_06$": [
+    0,
+    -0.34064,
+    0
+   ],
+   "^iris_blade_05$": [
+    0,
+    -0.34224,
+    0
+   ],
+   "^iris_blade_04$": [
+    0,
+    -0.34384,
+    0
+   ],
+   "^iris_blade_03$": [
+    0,
+    -0.34544,
+    0
+   ],
+   "^iris_blade_02$": [
+    0,
+    -0.34704,
+    0
+   ],
+   "^iris_blade_01$": [
+    0,
+    -0.34864,
+    0
+   ],
+   "^iris_carrier_ring$": [
+    0,
+    -0.35339,
+    0
+   ],
+   "^lens_cell_front$": [
+    0,
+    -0.36507,
+    0
+   ],
+   "^glass_element_3$": [
+    0,
+    -0.39131,
+    0
+   ],
+   "^glass_element_2$": [
+    0,
+    -0.40252,
+    0
+   ],
+   "^lens_retainer_g2$": [
+    0,
+    -0.41672,
+    0
+   ],
+   "^lens_dof_ring$": [
+    0,
+    -0.43129,
+    0
+   ],
+   "^lens_aperture_ring$": [
+    0,
+    -0.43906,
+    0
+   ],
+   "^lens_barrel_front$": [
+    0,
+    -0.46407,
+    0
+   ],
+   "^glass_element_1$": [
+    0,
+    -0.49495,
+    0
+   ],
+   "^lens_name_ring$": [
+    0,
+    -0.51265,
+    0
+   ],
+   "^hood_mount_ring$": [
+    0,
+    -0.51824,
+    0
+   ],
+   "^hood_shade$": [
+    0,
+    -0.52651,
+    0
+   ],
+   "^iris_actuator_arm$": [
+    0,
+    -0.33162,
+    0
+   ],
+   "^lens_focus_tab$": [
+    0,
+    -0.14571,
+    0
+   ],
+   "^lens_mount_index$": [
+    0,
+    -0.07239,
+    0
+   ],
+   "^lens_aperture_detent_ball$": [
+    0,
+    -0.46407,
+    0
+   ],
+   "^lens_aperture_detent_spring$": [
+    0,
+    -0.46407,
+    0
+   ],
+   "^lens_helicoid_key$": [
+    0,
+    -0.09463,
+    0
+   ],
+   "^lens_helicoid_key_screw_1$": [
+    0,
+    -0.09463,
+    0
+   ],
+   "^lens_helicoid_key_screw_2$": [
+    0,
+    -0.09463,
+    0
+   ],
+   "^lens_focus_stop_pin$": [
+    0,
+    -0.09463,
+    0
+   ],
+   "^lens_rf_cam_screw_1$": [
+    0,
+    -0.06015,
+    0
+   ],
+   "^lens_rf_cam_screw_2$": [
+    0,
+    -0.06015,
+    0
+   ],
+   "^lens_rf_cam_screw_3$": [
+    0,
+    -0.06015,
+    0
+   ],
+   "^lens_mount_screw_1$": [
+    0,
+    -0.025,
+    0
+   ],
+   "^lens_mount_screw_2$": [
+    0,
+    -0.025,
+    0
+   ],
+   "^lens_mount_screw_3$": [
+    0,
+    -0.025,
+    0
+   ],
+   "^lens_mount_screw_4$": [
+    0,
+    -0.025,
+    0
+   ],
+   "^lens_focus_grub_screw_1$": [
+    0,
+    -0.14571,
+    0
+   ],
+   "^lens_focus_grub_screw_2$": [
+    0,
+    -0.14571,
+    0
+   ],
+   "^lens_focus_grub_screw_3$": [
+    0,
+    -0.14571,
+    0
+   ],
+   "^lens_paint_aperture_scale$": [
+    0,
+    -0.43906,
+    0
+   ],
+   "^lens_paint_index$": [
+    0,
+    -0.43129,
+    0
+   ],
+   "^lens_paint_dof_scale$": [
+    0,
+    -0.43129,
+    0
+   ],
+   "^lens_paint_distance_m$": [
+    0,
+    -0.14571,
+    0
+   ],
+   "^lens_paint_distance_ft$": [
+    0,
+    -0.14571,
+    0
+   ],
+   "^lens_paint_name_ring$": [
+    0,
+    -0.51265,
+    0
+   ]
+  }
+ },
+ "view": {
+  "azimuth": 56,
+  "elevation": 33,
+  "focal_mm": 135,
+  "fill": 0.95,
+  "dof": "deep"
+ },
+ "stage": {
+  "name": "gradient_backdrop",
+  "top": [
+   0.4,
+   0.42,
+   0.46
+  ],
+  "bottom": [
+   0.9,
+   0.9,
+   0.89
+  ]
+ },
+ "lighting": {
+  "rig": "product_white",
+  "intensity": 0.8
+ },
+ "materials": {
+  "leatherette_black": {
+   "base": [
+    0.022,
+    0.022,
+    0.024
+   ],
+   "roughness": 0.5,
+   "specular": 0.9,
+   "procs": [
+    {
+     "type": "leatherette",
+     "style": 0,
+     "size": 0.00098,
+     "depth": 1.0,
+     "gloss": 0.55,
+     "dust": 0.05
+    }
+   ]
+  },
+  "aluminum_silver_chrome": {
+   "base": [
+    0.78,
+    0.79,
+    0.8
+   ],
+   "metallic": 1,
+   "roughness": 0.24,
+   "procs": [
+    {
+     "type": "brushed_metal",
+     "color": [
+      0.78,
+      0.79,
+      0.8
+     ],
+     "roughness": 0.24,
+     "anisotropy": 0.4,
+     "streak_var": 0.22,
+     "streak_width": 6e-05,
+     "bump": 0.3
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    },
+    {
+     "type": "fingerprints",
+     "amount": 0.06
+    }
+   ]
+  },
+  "chrome_polished": "chrome",
+  "magnesium_chassis_black": {
+   "preset": "aluminum_cast",
+   "override": {
+    "base": [
+     0.42,
+     0.42,
+     0.43
+    ]
+   }
+  },
+  "shutter_blade_dark": "steel_phosphate_dark",
+  "shutter_blade_grey": {
+   "base": [
+    0.3,
+    0.3,
+    0.31
+   ],
+   "metallic": 1,
+   "roughness": 0.42,
+   "procs": [
+    {
+     "type": "sandblasted",
+     "roughness": 0.42,
+     "size": 0.0001,
+     "depth": 0.3
+    }
+   ]
+  },
+  "led_lens_green": "led_green",
+  "pcb_green": {
+   "base": [
+    0.015,
+    0.16,
+    0.06
+   ],
+   "roughness": 0.3,
+   "clearcoat": 0.6,
+   "clearcoat_roughness": 0.1
+  },
+  "ceramic_black": {
+   "base": [
+    0.03,
+    0.03,
+    0.034
+   ],
+   "roughness": 0.55
+  },
+  "^lcd_panel$": "lcd_panel_off",
+  "lcd_screen_active": {
+   "preset": "lcd_panel",
+   "override": {
+    "procs": [
+     {
+      "type": "lcd_screen",
+      "brightness": 1.6
+     }
+    ]
+   }
+  },
+  "^stainless_steel$": "stainless_brushed",
+  "node:^mount_ring$": {
+   "base": [
+    0.62,
+    0.62,
+    0.63
+   ],
+   "metallic": 1,
+   "roughness": 0.2,
+   "procs": [
+    {
+     "type": "machined",
+     "color": [
+      0.62,
+      0.62,
+      0.63
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "center": [
+      0,
+      0,
+      0
+     ],
+     "pitch": 0.00012,
+     "depth": 0.3,
+     "roughness": 0.2
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0002
+    }
+   ]
+  },
+  "node:^dial_shutter$": {
+   "base": [
+    0.78,
+    0.79,
+    0.8
+   ],
+   "metallic": 1,
+   "roughness": 0.24,
+   "procs": [
+    {
+     "type": "brushed_metal",
+     "color": [
+      0.78,
+      0.79,
+      0.8
+     ],
+     "roughness": 0.24,
+     "anisotropy": 0.4,
+     "streak_var": 0.22,
+     "streak_width": 6e-05,
+     "bump": 0.3,
+     "circular": 1,
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "center": [
+      -0.027,
+      0.019,
+      0.049
+     ]
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    },
+    {
+     "type": "fingerprints",
+     "amount": 0.06
+    }
+   ]
+  },
+  "node:^dial_iso$": {
+   "base": [
+    0.78,
+    0.79,
+    0.8
+   ],
+   "metallic": 1,
+   "roughness": 0.24,
+   "procs": [
+    {
+     "type": "brushed_metal",
+     "color": [
+      0.78,
+      0.79,
+      0.8
+     ],
+     "roughness": 0.24,
+     "anisotropy": 0.4,
+     "streak_var": 0.22,
+     "streak_width": 6e-05,
+     "bump": 0.3,
+     "circular": 1,
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "center": [
+      0.0595,
+      0.019,
+      0.047
+     ]
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    },
+    {
+     "type": "fingerprints",
+     "amount": 0.06
+    }
+   ]
+  },
+  "node:^rear_thumb_wheel$": {
+   "base": [
+    0.78,
+    0.79,
+    0.8
+   ],
+   "metallic": 1,
+   "roughness": 0.24,
+   "procs": [
+    {
+     "type": "brushed_metal",
+     "color": [
+      0.78,
+      0.79,
+      0.8
+     ],
+     "roughness": 0.24,
+     "anisotropy": 0.4,
+     "streak_var": 0.22,
+     "streak_width": 6e-05,
+     "bump": 0.3,
+     "circular": 1,
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "center": [
+      -0.04,
+      0.0295,
+      0.039
+     ]
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0003
+    },
+    {
+     "type": "fingerprints",
+     "amount": 0.06
+    }
+   ]
+  },
+  "node:^(lens_(aperture_ring|barrel_front|barrel_rear|dof_ring|focus_ring|focus_tab|name_ring)|hood_.*)$": {
+   "base": [
+    0.03,
+    0.03,
+    0.032
+   ],
+   "metallic": 0.3,
+   "roughness": 0.3,
+   "procs": [
+    {
+     "type": "anodized",
+     "color": [
+      0.03,
+      0.03,
+      0.032
+     ],
+     "roughness": 0.3,
+     "lines": 0.45,
+     "metallic": 0.3,
+     "line_pitch": 0.00016,
+     "line_axis": [
+      0,
+      1,
+      0
+     ],
+     "mottle": 0.08,
+     "blast": 0.2
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.00025
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.04,
+     "radius": 0.0006,
+     "scuff": 0,
+     "color": [
+      0.75,
+      0.76,
+      0.78
+     ]
+    },
+    {
+     "type": "fingerprints",
+     "amount": 0.08
+    }
+   ]
+  },
+  "anodized_black_matte": {
+   "base": [
+    0.024,
+    0.024,
+    0.026
+   ],
+   "metallic": 0.3,
+   "roughness": 0.55,
+   "procs": [
+    {
+     "type": "anodized",
+     "color": [
+      0.024,
+      0.024,
+      0.026
+     ],
+     "roughness": 0.55,
+     "metallic": 0.3,
+     "blast": 0.7,
+     "lines": 0.12,
+     "line_axis": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0002
+    }
+   ]
+  },
+  "steel_blued_blade": {
+   "base": [
+    0.15,
+    0.165,
+    0.2175
+   ],
+   "metallic": 1,
+   "roughness": 0.3,
+   "procs": [
+    {
+     "type": "sandblasted",
+     "roughness": 0.3,
+     "size": 6e-05,
+     "depth": 0.2,
+     "sparkle": 0.05
+    },
+    {
+     "type": "round_edges",
+     "radius": 6e-05
+    },
+    {
+     "type": "edge_wear",
+     "amount": 0.6,
+     "radius": 0.00028,
+     "scuff": 0,
+     "roughness": 0.2,
+     "color": [
+      0.86,
+      0.88,
+      0.92
+     ]
+    }
+   ]
+  },
+  "chrome_mount": {
+   "base": [
+    0.66,
+    0.66,
+    0.67
+   ],
+   "metallic": 1,
+   "roughness": 0.12,
+   "procs": [
+    {
+     "type": "machined",
+     "color": [
+      0.66,
+      0.66,
+      0.67
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "center": [
+      0,
+      0,
+      0
+     ],
+     "pitch": 0.00012,
+     "depth": 0.3,
+     "roughness": 0.12
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0002
+    }
+   ]
+  },
+  "aluminum_machined": {
+   "base": [
+    0.91,
+    0.92,
+    0.92
+   ],
+   "metallic": 1,
+   "roughness": 0.26,
+   "procs": [
+    {
+     "type": "machined",
+     "color": [
+      0.91,
+      0.92,
+      0.92
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "pitch": 0.00015
+    },
+    {
+     "type": "round_edges",
+     "radius": 0.0002
+    }
+   ]
+  },
+  "^brass$": {
+   "preset": "brass",
+   "override": {
+    "roughness": 0.25
+   }
+  },
+  "node:^glass_element_1$": {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.788,
+   "absorption_color": [
+    0.975,
+    0.995,
+    0.985
+   ],
+   "absorption_dist": 0.012,
+   "procs": [
+    {
+     "type": "lens_coating",
+     "style": 1,
+     "strength": 1.0,
+     "per_surface": 1,
+     "variation": 0.04
+    },
+    {
+     "type": "glass_imperfections",
+     "dust": 0.04,
+     "smudges": 0.03,
+     "wipe_marks": 0.03
+    }
+   ]
+  },
+  "node:^glass_element_2$": {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.713,
+   "absorption_color": [
+    0.975,
+    0.995,
+    0.985
+   ],
+   "absorption_dist": 0.012,
+   "procs": [
+    {
+     "type": "lens_coating",
+     "style": 1,
+     "strength": 1.0,
+     "per_surface": 1,
+     "variation": 0.04
+    },
+    {
+     "type": "glass_imperfections",
+     "dust": 0.04,
+     "smudges": 0.03,
+     "wipe_marks": 0.03
+    }
+   ]
+  },
+  "node:^glass_element_3$": {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.673,
+   "absorption_color": [
+    0.985,
+    0.975,
+    0.94
+   ],
+   "absorption_dist": 0.012,
+   "procs": [
+    {
+     "type": "lens_coating",
+     "style": 1,
+     "strength": 1.0,
+     "per_surface": 1,
+     "variation": 0.04
+    },
+    {
+     "type": "glass_imperfections",
+     "dust": 0.04,
+     "smudges": 0.03,
+     "wipe_marks": 0.03
+    }
+   ]
+  },
+  "node:^glass_element_4$": {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.728,
+   "absorption_color": [
+    0.985,
+    0.975,
+    0.94
+   ],
+   "absorption_dist": 0.012,
+   "procs": [
+    {
+     "type": "lens_coating",
+     "style": 1,
+     "strength": 1.0,
+     "per_surface": 1,
+     "variation": 0.04
+    },
+    {
+     "type": "glass_imperfections",
+     "dust": 0.04,
+     "smudges": 0.03,
+     "wipe_marks": 0.03
+    }
+   ]
+  },
+  "node:^glass_element_5$": {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.788,
+   "absorption_color": [
+    0.975,
+    0.995,
+    0.985
+   ],
+   "absorption_dist": 0.012,
+   "procs": [
+    {
+     "type": "lens_coating",
+     "style": 1,
+     "strength": 1.0,
+     "per_surface": 1,
+     "variation": 0.04
+    },
+    {
+     "type": "glass_imperfections",
+     "dust": 0.04,
+     "smudges": 0.03,
+     "wipe_marks": 0.03
+    }
+   ]
+  },
+  "node:^glass_element_6$": {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.788,
+   "absorption_color": [
+    0.975,
+    0.995,
+    0.985
+   ],
+   "absorption_dist": 0.012,
+   "procs": [
+    {
+     "type": "lens_coating",
+     "style": 1,
+     "strength": 1.0,
+     "per_surface": 1,
+     "variation": 0.04
+    },
+    {
+     "type": "glass_imperfections",
+     "dust": 0.04,
+     "smudges": 0.03,
+     "wipe_marks": 0.03
+    }
+   ]
+  },
+  "node:^glass_element_7$": {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.713,
+   "absorption_color": [
+    0.975,
+    0.995,
+    0.985
+   ],
+   "absorption_dist": 0.012,
+   "procs": [
+    {
+     "type": "lens_coating",
+     "style": 1,
+     "strength": 1.0,
+     "per_surface": 1,
+     "variation": 0.04
+    },
+    {
+     "type": "glass_imperfections",
+     "dust": 0.04,
+     "smudges": 0.03,
+     "wipe_marks": 0.03
+    }
+   ]
+  },
+  "node:^glass_element_8$": {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.805,
+   "absorption_color": [
+    0.985,
+    0.975,
+    0.94
+   ],
+   "absorption_dist": 0.012,
+   "procs": [
+    {
+     "type": "lens_coating",
+     "style": 1,
+     "strength": 1.0,
+     "per_surface": 1,
+     "variation": 0.04
+    },
+    {
+     "type": "glass_imperfections",
+     "dust": 0.04,
+     "smudges": 0.03,
+     "wipe_marks": 0.03
+    }
+   ]
+  },
+  "node:^glass_element_9$": {
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0,
+   "ior": 1.755,
+   "absorption_color": [
+    0.975,
+    0.995,
+    0.985
+   ],
+   "absorption_dist": 0.012,
+   "procs": [
+    {
+     "type": "lens_coating",
+     "style": 1,
+     "strength": 1.0,
+     "per_surface": 1,
+     "variation": 0.04
+    },
+    {
+     "type": "glass_imperfections",
+     "dust": 0.04,
+     "smudges": 0.03,
+     "wipe_marks": 0.03
+    }
+   ]
+  }
+ },
+ "look": {
+  "name": "product_clean",
+  "exposure": -0.1
+ },
+ "size": [
+  1800,
+  1200
+ ],
+ "seed": 2,
+ "qa": {
+  "rounds": 0
+ },
+ "quality": {
+  "preset": "final",
+  "spp": 24,
+  "min_spp": 8,
+  "adaptive": 0.03,
+  "max_depth": 12,
+  "transmission_depth": 48,
+  "clamp": 6.0,
+  "threads": 2,
+  "time_limit": 240
+ },
+ "output": "out/showcase/camera/exploded.png"
+}

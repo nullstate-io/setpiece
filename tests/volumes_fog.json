@@ -1,0 +1,153 @@
+{
+ "render": {
+  "width": 480,
+  "height": 320,
+  "spp": 12,
+  "max_depth": 4,
+  "denoise": "auto"
+ },
+ "camera": {
+  "pos": [
+   0.42,
+   -0.62,
+   0.12
+  ],
+  "target": [
+   0.09,
+   0,
+   0.04
+  ],
+  "fov": 30
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "dark",
+   "base": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "roughness": 0.7
+  }
+ ],
+ "models": [
+  {
+   "file": "models/samples/m1911.glb"
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0.086,
+    0,
+    -0.0216
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "pos": [
+    -0.45,
+    0.5,
+    0.25
+   ],
+   "target": [
+    0.1,
+    0,
+    0.0
+   ],
+   "size": [
+    0.4,
+    0.3
+   ],
+   "power": 12
+  },
+  {
+   "type": "rect",
+   "pos": [
+    0.5,
+    -0.4,
+    0.5
+   ],
+   "target": [
+    0.1,
+    0,
+    0.05
+   ],
+   "size": [
+    0.4,
+    0.4
+   ],
+   "power": 10
+  },
+  {
+   "type": "point",
+   "pos": [
+    -0.15,
+    0.25,
+    0.2
+   ],
+   "power": 6,
+   "color": [
+    1,
+    0.6,
+    0.3
+   ]
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.01,
+   0.012,
+   0.016
+  ]
+ },
+ "volumes": [
+  {
+   "type": "fog",
+   "name": "fog",
+   "density": 0.7211538461538461,
+   "albedo": [
+    0.95,
+    0.96,
+    0.98
+   ],
+   "g": 0.6,
+   "bmin": [
+    -0.9540000000000001,
+    -1.04,
+    -0.0216
+   ],
+   "bmax": [
+    1.1260000000000001,
+    1.04,
+    2.0584000000000002
+   ]
+  }
+ ],
+ "post": {
+  "exposure": 0.0,
+  "tonemap": "filmic"
+ },
+ "output": {
+  "image": "out/volumes_fog.png",
+  "stats": "out/volumes_fog.stats.json"
+ }
+}

@@ -1,0 +1,12 @@
+// A built 3D set instead of a stage: the pistol on the cutting mat of the gunsmith bench, lit by the set's own
+// pendant lamp. "fill": 0.45 leaves room to see the bench; the default fill would show the mat only.
+{
+  "subject": "models/samples/m1911.glb",
+  "shot": "bench_flatlay",
+  "set": "workshop_bench",
+  "view": {"fill": 0.45},
+  "materials": {"parkerized.*": "parkerized_worn", "walnut": "walnut_oiled"},
+  "quality": "draft",
+  "size": [1000, 667],
+  "output": "out/ux_pistol_workshop_set.png"
+}

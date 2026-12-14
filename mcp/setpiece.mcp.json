@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "setpiece": {
+      "command": "python3",
+      "args": ["-m", "setpiece.mcp_server"],
+      "env": {
+        "PYTHONPATH": "/ABSOLUTE/PATH/TO/setpiece",
+        "SETPIECE_OUT": "/ABSOLUTE/PATH/TO/setpiece_out",
+        "SETPIECE_THREADS": "4"
+      }
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+ "name": "hero_bust_b",
+ "subject": "models/bust_b/bust_b.glb",
+ "shot": "portrait",
+ "materials": {
+  "^marble_carrara$": {
+   "preset": "marble_carrara",
+   "override": {
+    "base": [
+     0.83,
+     0.8,
+     0.74
+    ],
+    "roughness": 0.55,
+    "subsurface": 0.6,
+    "sss_radius": [
+     0.0034,
+     0.0026,
+     0.0019
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_color": [
+       0.36,
+       0.37,
+       0.4
+      ],
+      "vein_amount": 0.5,
+      "vein_scale": 0.12,
+      "vein_width": 1.7,
+      "vein_fine": 0.6,
+      "cloud_color": [
+       0.6,
+       0.55,
+       0.46
+      ],
+      "cloud_amount": 1.0,
+      "cloud_scale": 0.12,
+      "sparkle": 1.0,
+      "grain_size": 0.0012,
+      "polish": 0.45,
+      "patina": 0.9,
+      "patina_color": [
+       0.94,
+       0.89,
+       0.8
+      ],
+      "pits": 0.2,
+      "seed": 4
+     }
+    ]
+   }
+  },
+  "marble_carrara_base": {
+   "preset": "marble_carrara_base",
+   "override": {
+    "base": [
+     0.56,
+     0.56,
+     0.565
+    ],
+    "roughness": 0.5,
+    "subsurface": 0.35,
+    "sss_radius": [
+     0.002,
+     0.0016,
+     0.0013
+    ],
+    "procs": [
+     {
+      "type": "marble",
+      "vein_amount": 0.5,
+      "vein_scale": 0.07,
+      "vein_width": 1.2,
+      "vein_fine": 0.6,
+      "cloud_amount": 0.7,
+      "cloud_color": [
+       0.36,
+       0.39,
+       0.44
+      ],
+      "polish": 0.5,
+      "patina": 0.45,
+      "sparkle": 0.6,
+      "seed": 3
+     }
+    ]
+   }
+  }
+ },
+ "quality": {
+  "preset": "final",
+  "spp": 40,
+  "max_depth": 6,
+  "time_limit": 360
+ },
+ "seed": 7,
+ "qa": {
+  "rounds": 0
+ },
+ "output": "out/showcase/bust/hero_bust_b.png",
+ "view": {
+  "azimuth": -20,
+  "elevation": 1,
+  "focal_mm": 100,
+  "fill": 0.86,
+  "dof": "natural",
+  "focus_on": [
+   0.0,
+   -0.1,
+   0.505
+  ]
+ },
+ "stage": {
+  "name": "seamless_charcoal",
+  "color": [
+   0.085,
+   0.076,
+   0.066
+  ]
+ },
+ "lighting": {
+  "lights": [
+   {
+    "type": "rect",
+    "name": "key",
+    "pos": [
+     -0.9745,
+     -0.6389,
+     1.4642
+    ],
+    "target": [
+     0.0,
+     -0.03,
+     0.5
+    ],
+    "size": [
+     0.75,
+     0.75
+    ],
+    "color": [
+     1.155,
+     0.971,
+     0.828
+    ],
+    "power": 15.551,
+    "style": "softbox",
+    "camera_visible": false,
+    "spread": 0.6
+   },
+   {
+    "type": "rect",
+    "name": "fill",
+    "pos": [
+     1.2588,
+     -1.8277,
+     0.6535
+    ],
+    "target": [
+     0.0,
+     -0.03,
+     0.5
+    ],
+    "size": [
+     1.8,
+     1.4
+    ],
+    "color": [
+     1.044,
+     0.994,
+     0.932
+    ],
+    "power": 1.064,
+    "style": "softbox",
+    "camera_visible": false
+   },
+   {
+    "type": "rect",
+    "name": "rim",
+    "pos": [
+     1.1507,
+     0.689,
+     1.3479
+    ],
+    "target": [
+     0.0,
+     -0.03,
+     0.5
+    ],
+    "size": [
+     0.3,
+     0.9
+    ],
+    "color": [
+     1.069,
+     0.989,
+     0.908
+    ],
+    "power": 16.085,
+    "style": "strip",
+    "camera_visible": false,
+    "spread": 0.5
+   },
+   {
+    "type": "spot",
+    "name": "background",
+    "pos": [
+     0.154,
+     0.423,
+     1.75
+    ],
+    "target": [
+     0.701,
+     1.926,
+     0.5
+    ],
+    "cone": 80,
+    "blend": 0.9,
+    "radius": 0.08,
+    "color": [
+     1.124,
+     0.978,
+     0.856
+    ],
+    "power": 51.78
+   }
+  ],
+  "env": {
+   "type": "color",
+   "color": [
+    1.0,
+    0.95,
+    0.88
+   ],
+   "strength": 0.006,
+   "background": {
+    "mode": "color",
+    "color": [
+     0.05,
+     0.046,
+     0.042
+    ]
+   }
+  }
+ },
+ "look": {
+  "name": "museum",
+  "temperature": 0.1,
+  "contrast": 1.08,
+  "vignette": 0.25,
+  "bloom": 0.03
+ },
+ "size": [
+  1440,
+  1800
+ ]
+}

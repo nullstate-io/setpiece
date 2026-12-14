@@ -1,0 +1,5 @@
+// The smallest useful scene: one model, everything else defaulted (hero shot, grey sweep, automatic materials).
+// Render:  setpiece render examples/01_minimal_hero.json --quality draft
+{
+  "subject": "models/samples/m1911.glb"
+}

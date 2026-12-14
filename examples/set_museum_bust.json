@@ -1,0 +1,9 @@
+{
+  // A marble bust in the sculpture gallery: the set brings plinth, niche, window, skylight and track spots.
+  "subject": "models/bust_a/bust_a.glb",
+  "shot": "portrait",
+  "set": {"name": "museum_gallery", "floor": "herringbone", "rope": true},
+  "view": {"azimuth": 20, "elevation": 4, "fill": 0.55},
+  "quality": "draft",
+  "output": "out/set_museum_bust.png"
+}

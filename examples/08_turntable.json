@@ -1,0 +1,10 @@
+// Still + turntable video: the subject spins under a fixed camera, lights and stage.
+{
+  "subject": "m16",
+  "shot": "turntable",
+  "stage": "seamless_charcoal",
+  "size": [960, 640],
+  "quality": "draft",
+  "output": "out/ex_m16_turn.png",
+  "animation": {"turntable": {"frames": 24, "fps": 12, "output": "out/ex_m16_turn.mp4", "quality": "preview"}}
+}

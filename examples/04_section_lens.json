@@ -1,0 +1,10 @@
+// Cutaway of the lens: the half facing the camera is removed and capped. "auto" reads the optical axis from the
+// manifest and cuts through it. Glass raises the path depth automatically.
+{
+  "subject": "camera_lens",
+  "shot": "section",
+  "section": {"axis": "auto", "offset": 0.0},
+  "view": {"elevation": 10, "fill": 0.85},
+  "quality": "draft",
+  "output": "out/ex_lens_section.png"
+}

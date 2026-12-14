@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install (portable build, rendering extras, no OIDN so the tests exercise the built-in denoiser)
+        run: SETPIECE_PORTABLE=1 SETPIECE_OIDN=0 ./install.sh
+      - name: Quick test suite
+        run: bash tests/run_all.sh --quick
+      - name: MCP server test
+        run: SETPIECE_THREADS=2 python3 tests/mcp_client_test.py
+      - name: Documentation commands
+        run: python3 tests/ux_docs_commands.py
+      - name: Feature audit (every shot, stage, rig, environment, look, effect and set)
+        run: python3 scripts/audit.py --quick
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-sheets
+          path: |
+            out/audit/AUDIT.md
+            out/audit/sheet_*.png

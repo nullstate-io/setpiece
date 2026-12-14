@@ -1,0 +1,184 @@
+{
+ "_test": {
+  "doc": "orthographic camera + clip plane (y < 0 removed): solid sphere with a nested core sphere and a box cut open; caps closed and shaded; floor has no_clip"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "ortho",
+  "ortho_height": 0.5,
+  "pos": [
+   0.3,
+   -2,
+   0.7
+  ],
+  "target": [
+   0,
+   0,
+   0.14
+  ]
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.45,
+    0.45,
+    0.47
+   ],
+   "roughness": 0.6,
+   "no_clip": true
+  },
+  {
+   "name": "diffuse",
+   "base": [
+    0.8,
+    0.25,
+    0.2
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "metal",
+   "base": [
+    0.95,
+    0.75,
+    0.45
+   ],
+   "metallic": 1,
+   "roughness": 0.2
+  },
+  {
+   "name": "core",
+   "base": [
+    0.9,
+    0.8,
+    0.2
+   ],
+   "roughness": 0.5
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.2,
+    0,
+    0.16
+   ],
+   "radius": 0.16,
+   "material": "diffuse"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.2,
+    0,
+    0.16
+   ],
+   "radius": 0.07,
+   "material": "core"
+  },
+  {
+   "type": "box",
+   "pos": [
+    0.22,
+    0,
+    0.12
+   ],
+   "size": [
+    0.24,
+    0.24,
+    0.24
+   ],
+   "yaw": 0,
+   "material": "metal"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 90
+  },
+  {
+   "type": "rect",
+   "pos": [
+    0.8,
+    -1.2,
+    0.8
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.6,
+    0.6
+   ],
+   "power": 40
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ },
+ "clip_plane": {
+  "point": [
+   0,
+   0,
+   0
+  ],
+  "normal": [
+   0,
+   -1,
+   0
+  ]
+ }
+}

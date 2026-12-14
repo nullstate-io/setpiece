@@ -1,0 +1,185 @@
+{
+ "_test": {
+  "doc": "subsurface (skin-like, back-lit), thin-film interference on metal, clearcoat over rough paint, sheen, anisotropy on the floor"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.6,
+   0.55
+  ],
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.45,
+    0.45,
+    0.47
+   ],
+   "roughness": 0.35,
+   "metallic": 1,
+   "anisotropy": 0.8
+  },
+  {
+   "name": "sss",
+   "base": [
+    0.85,
+    0.6,
+    0.5
+   ],
+   "roughness": 0.4,
+   "subsurface": 1.0,
+   "sss_radius": [
+    0.05,
+    0.02,
+    0.01
+   ]
+  },
+  {
+   "name": "film",
+   "base": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "metallic": 1,
+   "roughness": 0.15,
+   "thin_film": 420,
+   "thin_film_ior": 1.4
+  },
+  {
+   "name": "coat",
+   "base": [
+    0.05,
+    0.2,
+    0.6
+   ],
+   "roughness": 0.6,
+   "clearcoat": 1.0,
+   "clearcoat_roughness": 0.03,
+   "sheen": 0.5
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "sss"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "film"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "coat"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 90
+  },
+  {
+   "type": "rect",
+   "name": "rim",
+   "pos": [
+    -0.5,
+    1.2,
+    0.6
+   ],
+   "target": [
+    -0.32,
+    0,
+    0.13
+   ],
+   "size": [
+    0.4,
+    0.4
+   ],
+   "power": 60
+  }
+ ],
+ "env": {
+  "type": "gradient",
+  "top": [
+   0.3,
+   0.3,
+   0.3
+  ],
+  "bottom": [
+   0.05,
+   0.05,
+   0.05
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ }
+}

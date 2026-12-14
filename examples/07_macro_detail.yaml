@@ -1,0 +1,10 @@
+# YAML works too. Macro on one part with shallow depth of field; everything else may fall out of frame.
+subject: models/samples/m1911.glb
+shot: macro
+view:
+  look_at: "hammer|rear_sight"
+  azimuth: 150
+  elevation: 25
+stage: bench_dark
+quality: draft
+output: out/ex_m1911_macro.png

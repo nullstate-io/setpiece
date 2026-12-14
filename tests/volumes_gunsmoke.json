@@ -1,0 +1,150 @@
+{
+ "render": {
+  "width": 480,
+  "height": 320,
+  "spp": 12,
+  "max_depth": 4,
+  "denoise": "auto"
+ },
+ "camera": {
+  "pos": [
+   0.42,
+   -0.62,
+   0.12
+  ],
+  "target": [
+   0.09,
+   0,
+   0.04
+  ],
+  "fov": 30
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "dark",
+   "base": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "roughness": 0.7
+  }
+ ],
+ "models": [
+  {
+   "file": "models/samples/m1911.glb"
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0.086,
+    0,
+    -0.0216
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "pos": [
+    -0.5,
+    0.25,
+    0.45
+   ],
+   "target": [
+    0.1,
+    0,
+    0.2
+   ],
+   "size": [
+    0.4,
+    0.4
+   ],
+   "power": 28
+  },
+  {
+   "type": "rect",
+   "pos": [
+    0.6,
+    0.5,
+    0.5
+   ],
+   "target": [
+    0.1,
+    0,
+    0.2
+   ],
+   "size": [
+    0.3,
+    0.3
+   ],
+   "power": 14
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.01,
+   0.012,
+   0.016
+  ]
+ },
+ "volumes": [
+  {
+   "name": "gun_smoke",
+   "albedo": [
+    0.8,
+    0.82,
+    0.86
+   ],
+   "g": 0.5,
+   "multiscatter": 0.3,
+   "density": 69.23076923076923,
+   "type": "procedural",
+   "shape": "wisp",
+   "center": [
+    0.235,
+    0.0,
+    0.07275000000000001
+   ],
+   "size": [
+    0.13,
+    0.13,
+    0.169
+   ],
+   "seed": 5,
+   "time": 0.0,
+   "wind": [
+    0.25,
+    0.1
+   ],
+   "turbulence": 0.8,
+   "resolution": 96,
+   "noise_scale": 0.45
+  }
+ ],
+ "post": {
+  "exposure": 0.0,
+  "tonemap": "filmic"
+ },
+ "output": {
+  "image": "out/volumes_gunsmoke.png",
+  "stats": "out/volumes_gunsmoke.stats.json"
+ }
+}

@@ -1,0 +1,13 @@
+// Warm filmic grade under a tungsten bench lamp; render the still with `setpiece render`, the spin with
+//   python3 -m setpiece turntable examples/ux_pistol_warm_turntable.json --frames 12 --fps 12 -o out/ux_pistol_turn.mp4
+{
+  "subject": "models/samples/m1911.glb",
+  "shot": "turntable",
+  "stage": "bench_dark",
+  "lighting": "bench_tungsten",
+  "look": "filmic_warm",
+  "materials": {"parkerized.*": "parkerized_worn", "walnut": "walnut_oiled"},
+  "quality": "draft",
+  "size": [720, 480],
+  "output": "out/ux_pistol_warm.png"
+}

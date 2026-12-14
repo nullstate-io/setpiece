@@ -1,0 +1,110 @@
+{
+ "render": {
+  "width": 480,
+  "height": 320,
+  "spp": 12,
+  "max_depth": 3,
+  "denoise": "auto"
+ },
+ "camera": {
+  "pos": [
+   0,
+   -3.2,
+   0.3
+  ],
+  "target": [
+   0,
+   0,
+   0.55
+  ],
+  "fov": 30
+ },
+ "materials": [
+  {
+   "name": "k",
+   "base": [
+    0.2,
+    0.2,
+    0.2
+   ]
+  }
+ ],
+ "primitives": [
+  {
+   "type": "sphere",
+   "pos": [
+    0,
+    0,
+    -50
+   ],
+   "radius": 0.1,
+   "material": "k"
+  }
+ ],
+ "lights": [
+  {
+   "type": "sun",
+   "dir": [
+    0.5,
+    0.35,
+    -0.7
+   ],
+   "irradiance": 5.0
+  }
+ ],
+ "env": {
+  "type": "gradient",
+  "top": [
+   0.25,
+   0.45,
+   0.9
+  ],
+  "bottom": [
+   0.6,
+   0.7,
+   0.85
+  ],
+  "strength": 1.0
+ },
+ "volumes": [
+  {
+   "type": "procedural",
+   "shape": "cloud",
+   "name": "cloud",
+   "center": [
+    0.0,
+    0.0,
+    0.6
+   ],
+   "size": [
+    1.5,
+    1.5,
+    1.125
+   ],
+   "density": 20.0,
+   "albedo": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "g": 0.8,
+   "multiscatter": 1.0,
+   "seed": 4,
+   "turbulence": 1.0,
+   "resolution": 96,
+   "detail_noise": {
+    "amount": 0.5,
+    "scale": 0.10714285714285714,
+    "seed": 4
+   }
+  }
+ ],
+ "post": {
+  "exposure": -0.5,
+  "tonemap": "filmic"
+ },
+ "output": {
+  "image": "out/volumes_cloud.png",
+  "stats": "out/volumes_cloud.stats.json"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "name": "bust_a",
+ "title": "Portrait bust of Julius Caesar (marble)",
+ "units": "m",
+ "up": "Z",
+ "files": [
+  "bust_a.glb"
+ ],
+ "bbox_mm": [
+  [
+   -205.0,
+   -154.2,
+   -0.1
+  ],
+  [
+   211.3,
+   113.0,
+   624.4
+  ]
+ ],
+ "parts": [
+  {
+   "node": "bust_portrait",
+   "group": "bust",
+   "material": "marble_carrara",
+   "triangles": 1516656,
+   "watertight": true,
+   "note": "head, neck, draped chest; hollowed back with central strut; face looks toward -Y"
+  },
+  {
+   "node": "bust_tabula",
+   "group": "bust",
+   "material": "marble_carrara_base",
+   "triangles": 316950,
+   "watertight": true,
+   "note": "name tablet, V-cut inscription C.IVLIVS.CAESAR on the -Y face"
+  },
+  {
+   "node": "bust_socle",
+   "group": "bust",
+   "material": "marble_carrara_base",
+   "triangles": 213208,
+   "watertight": true,
+   "note": "turned socle (torus / scotia / torus), base at z=0, small edge chips"
+  }
+ ],
+ "explode_hints": {
+  "bust_portrait": [
+   0,
+   0,
+   0.12
+  ],
+  "bust_tabula": [
+   0,
+   -0.08,
+   0.0
+  ],
+  "bust_socle": [
+   0,
+   0,
+   -0.06
+  ]
+ },
+ "generator": "models/bust_a/sculpt_bust.py final (setpiece.sculpt SDF toolkit)"
+}

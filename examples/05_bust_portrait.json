@@ -1,0 +1,11 @@
+// Museum portrait of a marble bust: upright frame, eye level, plinth and gallery wall.
+{
+  "subject": "bust_a",
+  "shot": "portrait",
+  "view": {"azimuth": -25, "look_at": "bust_portrait"},     // frame the head and chest, not the socle
+  "stage": "plinth_museum",
+  "lighting": {"rig": "rembrandt", "key_side": "left", "intensity": 1.1},
+  "look": {"name": "portrait", "exposure": 0.2},
+  "quality": "draft",
+  "output": "out/ex_bust_portrait.png"
+}

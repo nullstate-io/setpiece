@@ -1,0 +1,179 @@
+{
+ "_test": {
+  "doc": "image texture via the `image` layer (planar on the floor, on a box) + `checker` + `decal`"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.6,
+   0.55
+  ],
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "roughness": 0.6,
+   "procs": [
+    {
+     "type": "checker",
+     "scale": 0.1,
+     "color2": [
+      0.15,
+      0.15,
+      0.15
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tex",
+   "base": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "roughness": 0.5,
+   "procs": [
+    {
+     "type": "image",
+     "texture": 0,
+     "size": [
+      0.3,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "decal",
+   "base": [
+    0.85,
+    0.85,
+    0.8
+   ],
+   "roughness": 0.4,
+   "procs": [
+    {
+     "type": "decal",
+     "pos": [
+      0.32,
+      -0.13,
+      0.13
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "size": [
+      0.12,
+      0.12
+     ],
+     "texture": 0
+    }
+   ]
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "box",
+   "pos": [
+    -0.22,
+    0,
+    0.15
+   ],
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "yaw": 25,
+   "material": "tex"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "decal"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 90
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ },
+ "textures": [
+  {
+   "file": "assets/quad.png"
+  }
+ ]
+}

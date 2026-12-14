@@ -1,0 +1,170 @@
+{
+ "_test": {
+  "doc": "every tone curve from one integrate: runner re-runs `post` with agx / aces / filmic / linear / reinhard / neutral and auto exposure",
+  "cmds": [
+   "integrate",
+   "post"
+  ],
+  "post_variants": [
+   "agx",
+   "agx_punchy",
+   "aces",
+   "filmic",
+   "reinhard",
+   "neutral",
+   "linear"
+  ]
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 4,
+  "min_spp": 4,
+  "adaptive": 0,
+  "max_depth": 6,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.6,
+   0.55
+  ],
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.45,
+    0.45,
+    0.47
+   ],
+   "roughness": 0.6,
+   "no_clip": true
+  },
+  {
+   "name": "diffuse",
+   "base": [
+    0.8,
+    0.25,
+    0.2
+   ],
+   "roughness": 0.7
+  },
+  {
+   "name": "metal",
+   "base": [
+    0.95,
+    0.75,
+    0.45
+   ],
+   "metallic": 1,
+   "roughness": 0.2
+  },
+  {
+   "name": "glass",
+   "base": [
+    1,
+    1,
+    1
+   ],
+   "transmission": 1,
+   "roughness": 0.0,
+   "ior": 1.5,
+   "absorption_color": [
+    0.6,
+    0.9,
+    0.7
+   ],
+   "absorption_dist": 0.2
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "diffuse"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "metal"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "glass"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 300
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ }
+}

@@ -1,0 +1,873 @@
+{
+ "name": "camera_lens",
+ "title": "HALDEN 35mm 1:1.4 (fictional, original design)",
+ "units": "m",
+ "up": "Z",
+ "glbs": [
+  "camera_lens.glb",
+  "camera_lens_caps.glb"
+ ],
+ "interface": {
+  "optical_axis": "Y through x=0,z=0",
+  "front": "-Y",
+  "flange_seat_y_mm": 0.0,
+  "sensor_y_mm": 28.0,
+  "rear_protrusion_max_y_mm": 8.0,
+  "rear_protrusion_max_radius_mm": 19.5,
+  "scale_index_direction": "+Z (top)",
+  "mount_index_bead_angle_deg_from_plusX_toward_plusZ": 135.0
+ },
+ "bbox_mm": [
+  [
+   -30.2,
+   -71.6,
+   -34.95
+  ],
+  [
+   30.2,
+   8.0,
+   30.2
+  ]
+ ],
+ "optics": {
+  "convention": "Light travels +Y. Radius > 0: centre of curvature toward +Y (image side). Cemented pairs are modelled with a 0.05 mm air gap.",
+  "layout": "9 elements in 6 groups, double-Gauss derived: 1 | 2+3 | stop | 4+5 | 6 | 7+8 | 9",
+  "paraxial_efl_mm": 34.999,
+  "paraxial_bfl_mm": 23.02,
+  "rear_vertex_y_mm": 4.98,
+  "paraxial_focus_y_mm": 28.0,
+  "stop_y_mm": -26.4,
+  "pupil_magnification": 1.4012,
+  "stop_diameter_wide_open_mm": 17.842,
+  "iris": {
+   "blades": 10,
+   "set_to_f_number": 4.0,
+   "required_stop_diameter_mm": 6.245,
+   "modelled_opening_equivalent_diameter_mm": 6.244,
+   "decagon_across_flats_mm": 6.178,
+   "blade_rotation_deg": 31.51,
+   "blade_thickness_mm": 0.15,
+   "blade_axial_pitch_mm": 0.17,
+   "pivot_circle_radius_mm": 14.2
+  },
+  "elements": [
+   {
+    "node": "glass_element_1",
+    "group": 1,
+    "material": "glass_optical_crown",
+    "ior": 1.788,
+    "radius_front_mm": 38.1,
+    "radius_rear_mm": 92.43,
+    "centre_thickness_mm": 4.6,
+    "diameter_mm": 35.0,
+    "edge_thickness_mm": 1.763,
+    "y_front_vertex_mm": -45.9,
+    "y_rear_vertex_mm": -41.3,
+    "clear_semi_dia_front_mm": null,
+    "clear_semi_dia_rear_mm": null
+   },
+   {
+    "node": "glass_element_2",
+    "group": 2,
+    "material": "glass_optical_crown",
+    "ior": 1.713,
+    "radius_front_mm": 25.62,
+    "radius_rear_mm": 60.0,
+    "centre_thickness_mm": 6.0,
+    "diameter_mm": 28.0,
+    "edge_thickness_mm": 3.254,
+    "y_front_vertex_mm": -40.9,
+    "y_rear_vertex_mm": -34.9,
+    "clear_semi_dia_front_mm": null,
+    "clear_semi_dia_rear_mm": null
+   },
+   {
+    "node": "glass_element_3",
+    "group": 2,
+    "material": "glass_optical_flint",
+    "ior": 1.673,
+    "radius_front_mm": 60.0,
+    "radius_rear_mm": 17.0,
+    "centre_thickness_mm": 1.58,
+    "diameter_mm": 28.0,
+    "edge_thickness_mm": 3.29,
+    "y_front_vertex_mm": -34.83,
+    "y_rear_vertex_mm": -33.25,
+    "clear_semi_dia_front_mm": null,
+    "clear_semi_dia_rear_mm": 10.5
+   },
+   {
+    "node": "glass_element_4",
+    "group": 3,
+    "material": "glass_optical_flint",
+    "ior": 1.728,
+    "radius_front_mm": -18.0,
+    "radius_rear_mm": 55.0,
+    "centre_thickness_mm": 1.4,
+    "diameter_mm": 27.0,
+    "edge_thickness_mm": 6.125,
+    "y_front_vertex_mm": -20.32,
+    "y_rear_vertex_mm": -18.92,
+    "clear_semi_dia_front_mm": 10.5,
+    "clear_semi_dia_rear_mm": null
+   },
+   {
+    "node": "glass_element_5",
+    "group": 3,
+    "material": "glass_optical_crown",
+    "ior": 1.788,
+    "radius_front_mm": 55.0,
+    "radius_rear_mm": -35.31,
+    "centre_thickness_mm": 7.18,
+    "diameter_mm": 27.0,
+    "edge_thickness_mm": 2.614,
+    "y_front_vertex_mm": -18.85,
+    "y_rear_vertex_mm": -11.67,
+    "clear_semi_dia_front_mm": null,
+    "clear_semi_dia_rear_mm": null
+   },
+   {
+    "node": "glass_element_6",
+    "group": 4,
+    "material": "glass_optical_crown",
+    "ior": 1.788,
+    "radius_front_mm": -90.0,
+    "radius_rear_mm": -43.45,
+    "centre_thickness_mm": 4.0,
+    "diameter_mm": 27.0,
+    "edge_thickness_mm": 2.594,
+    "y_front_vertex_mm": -11.37,
+    "y_rear_vertex_mm": -7.37,
+    "clear_semi_dia_front_mm": null,
+    "clear_semi_dia_rear_mm": null
+   },
+   {
+    "node": "glass_element_7",
+    "group": 5,
+    "material": "glass_optical_crown",
+    "ior": 1.713,
+    "radius_front_mm": 86.72,
+    "radius_rear_mm": -26.0,
+    "centre_thickness_mm": 6.6,
+    "diameter_mm": 27.0,
+    "edge_thickness_mm": 1.577,
+    "y_front_vertex_mm": -7.07,
+    "y_rear_vertex_mm": -0.47,
+    "clear_semi_dia_front_mm": null,
+    "clear_semi_dia_rear_mm": null
+   },
+   {
+    "node": "glass_element_8",
+    "group": 5,
+    "material": "glass_optical_flint",
+    "ior": 1.805,
+    "radius_front_mm": -26.0,
+    "radius_rear_mm": -80.0,
+    "centre_thickness_mm": 1.47,
+    "diameter_mm": 27.0,
+    "edge_thickness_mm": 3.737,
+    "y_front_vertex_mm": -0.39,
+    "y_rear_vertex_mm": 1.08,
+    "clear_semi_dia_front_mm": null,
+    "clear_semi_dia_rear_mm": null
+   },
+   {
+    "node": "glass_element_9",
+    "group": 6,
+    "material": "glass_optical_crown",
+    "ior": 1.755,
+    "radius_front_mm": 66.65,
+    "radius_rear_mm": -142.69,
+    "centre_thickness_mm": 3.4,
+    "diameter_mm": 24.0,
+    "edge_thickness_mm": 1.545,
+    "y_front_vertex_mm": 1.58,
+    "y_rear_vertex_mm": 4.98,
+    "clear_semi_dia_front_mm": null,
+    "clear_semi_dia_rear_mm": null
+   }
+  ]
+ },
+ "parts": [
+  {
+   "node": "glass_element_1",
+   "group": "glass",
+   "material": "glass_optical_crown",
+   "glb": "main",
+   "note": "R1=38.1 R2=92.43 t=4.6 dia=35.0 ior=1.788 group 1"
+  },
+  {
+   "node": "glass_element_2",
+   "group": "glass",
+   "material": "glass_optical_crown",
+   "glb": "main",
+   "note": "R1=25.62 R2=60.0 t=6.0 dia=28.0 ior=1.713 group 2"
+  },
+  {
+   "node": "glass_element_3",
+   "group": "glass",
+   "material": "glass_optical_flint",
+   "glb": "main",
+   "note": "R1=60.0 R2=17.0 t=1.58 dia=28.0 ior=1.673 group 2"
+  },
+  {
+   "node": "glass_element_4",
+   "group": "glass",
+   "material": "glass_optical_flint",
+   "glb": "main",
+   "note": "R1=-18.0 R2=55.0 t=1.4 dia=27.0 ior=1.728 group 3"
+  },
+  {
+   "node": "glass_element_5",
+   "group": "glass",
+   "material": "glass_optical_crown",
+   "glb": "main",
+   "note": "R1=55.0 R2=-35.31 t=7.18 dia=27.0 ior=1.788 group 3"
+  },
+  {
+   "node": "glass_element_6",
+   "group": "glass",
+   "material": "glass_optical_crown",
+   "glb": "main",
+   "note": "R1=-90.0 R2=-43.45 t=4.0 dia=27.0 ior=1.788 group 4"
+  },
+  {
+   "node": "glass_element_7",
+   "group": "glass",
+   "material": "glass_optical_crown",
+   "glb": "main",
+   "note": "R1=86.72 R2=-26.0 t=6.6 dia=27.0 ior=1.713 group 5"
+  },
+  {
+   "node": "glass_element_8",
+   "group": "glass",
+   "material": "glass_optical_flint",
+   "glb": "main",
+   "note": "R1=-26.0 R2=-80.0 t=1.47 dia=27.0 ior=1.805 group 5"
+  },
+  {
+   "node": "glass_element_9",
+   "group": "glass",
+   "material": "glass_optical_crown",
+   "glb": "main",
+   "note": "R1=66.65 R2=-142.69 t=3.4 dia=24.0 ior=1.755 group 6"
+  },
+  {
+   "node": "lens_cell_front",
+   "group": "lens",
+   "material": "anodized_black_matte",
+   "glb": "main",
+   "note": "front optical cell: seats G1 and G2, baffle ribs, iris skirt"
+  },
+  {
+   "node": "lens_retainer_g2",
+   "group": "lens",
+   "material": "anodized_black_matte",
+   "glb": "main",
+   "note": "threaded retaining ring, group 2, spanner slots"
+  },
+  {
+   "node": "lens_cell_rear",
+   "group": "lens",
+   "material": "anodized_black_matte",
+   "glb": "main",
+   "note": "rear optical cell: seats G3..G6"
+  },
+  {
+   "node": "lens_retainer_g3",
+   "group": "lens",
+   "material": "anodized_black_matte",
+   "glb": "main",
+   "note": "threaded retaining ring behind the stop, spanner slots"
+  },
+  {
+   "node": "lens_spacer_a",
+   "group": "lens",
+   "material": "anodized_black_matte",
+   "glb": "main",
+   "note": "spacer ring between elements 5 and 6 with baffle rib"
+  },
+  {
+   "node": "lens_spacer_b",
+   "group": "lens",
+   "material": "anodized_black_matte",
+   "glb": "main",
+   "note": "spacer ring between elements 6 and 7 with baffle ribs"
+  },
+  {
+   "node": "lens_retainer_rear",
+   "group": "lens",
+   "material": "anodized_black_matte",
+   "glb": "main",
+   "note": "threaded retaining ring of the rear element, spanner slots"
+  },
+  {
+   "node": "iris_blade_01",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_blade_02",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_blade_03",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_blade_04",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_blade_05",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_blade_06",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_blade_07",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_blade_08",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_blade_09",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_blade_10",
+   "group": "iris",
+   "material": "steel_blued_blade",
+   "glb": "main",
+   "note": "diaphragm leaf, pivot on the carrier ring"
+  },
+  {
+   "node": "iris_carrier_ring",
+   "group": "iris",
+   "material": "anodized_black_matte",
+   "glb": "main",
+   "note": "fixed blade carrier ring with 10 pivot pins"
+  },
+  {
+   "node": "iris_actuator_ring",
+   "group": "iris",
+   "material": "brass",
+   "glb": "main",
+   "note": "rotating actuator ring (drives the blades)"
+  },
+  {
+   "node": "iris_actuator_arm",
+   "group": "iris",
+   "material": "brass",
+   "glb": "main",
+   "note": "coupling arm from the actuator ring to the aperture ring"
+  },
+  {
+   "node": "lens_name_ring",
+   "group": "lens",
+   "material": "anodized_black",
+   "glb": "main",
+   "note": "front name ring / retaining ring of element 1"
+  },
+  {
+   "node": "lens_barrel_front",
+   "group": "lens",
+   "material": "anodized_black",
+   "glb": "main",
+   "note": "front barrel with 46 mm filter thread (0.75 pitch ridges)"
+  },
+  {
+   "node": "lens_aperture_ring",
+   "group": "lens",
+   "material": "anodized_black",
+   "glb": "main",
+   "note": "aperture ring, knurled grip, full stops 1.4-16"
+  },
+  {
+   "node": "lens_dof_ring",
+   "group": "lens",
+   "material": "anodized_black",
+   "glb": "main",
+   "note": "fixed ring with depth-of-field scale and index"
+  },
+  {
+   "node": "lens_focus_ring",
+   "group": "lens",
+   "material": "anodized_black",
+   "glb": "main",
+   "note": "focusing ring: scalloped grip, distance scale band"
+  },
+  {
+   "node": "lens_focus_tab",
+   "group": "lens",
+   "material": "anodized_black",
+   "glb": "main",
+   "note": "focusing finger tab"
+  },
+  {
+   "node": "lens_helicoid_inner",
+   "group": "lens",
+   "material": "brass",
+   "glb": "main",
+   "note": "inner focusing helicoid (brass)"
+  },
+  {
+   "node": "lens_helicoid_outer",
+   "group": "lens",
+   "material": "aluminum_machined",
+   "glb": "main",
+   "note": "outer focusing helicoid (aluminium)"
+  },
+  {
+   "node": "lens_barrel_rear",
+   "group": "lens",
+   "material": "anodized_black",
+   "glb": "main",
+   "note": "rear fixed barrel"
+  },
+  {
+   "node": "lens_mount_index",
+   "group": "lens",
+   "material": "paint_white_fill",
+   "glb": "main",
+   "note": "mounting index bead"
+  },
+  {
+   "node": "lens_rf_cam_ring",
+   "group": "lens",
+   "material": "brass",
+   "glb": "main",
+   "note": "rangefinder coupling cam ring (sloped cam face)"
+  },
+  {
+   "node": "lens_mount_shim",
+   "group": "lens",
+   "material": "brass",
+   "glb": "main",
+   "note": "0.1 mm brass focus-adjustment shim between barrel and mount"
+  },
+  {
+   "node": "lens_rear_baffle",
+   "group": "lens",
+   "material": "anodized_black_matte",
+   "glb": "main",
+   "note": "rear light baffle behind the last element"
+  },
+  {
+   "node": "lens_aperture_detent_ball",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "click-stop detent ball of the aperture ring"
+  },
+  {
+   "node": "lens_aperture_detent_spring",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "detent spring (simplified as a plunger)"
+  },
+  {
+   "node": "lens_helicoid_key",
+   "group": "lens",
+   "material": "brass",
+   "glb": "main",
+   "note": "helicoid guide key (keeps the optical unit from rotating)"
+  },
+  {
+   "node": "lens_helicoid_key_screw_1",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "guide key screw"
+  },
+  {
+   "node": "lens_helicoid_key_screw_2",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "guide key screw"
+  },
+  {
+   "node": "lens_focus_stop_pin",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "infinity / close-focus stop pin"
+  },
+  {
+   "node": "lens_rf_cam_screw_1",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "screw fixing the rangefinder cam ring"
+  },
+  {
+   "node": "lens_rf_cam_screw_2",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "screw fixing the rangefinder cam ring"
+  },
+  {
+   "node": "lens_rf_cam_screw_3",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "screw fixing the rangefinder cam ring"
+  },
+  {
+   "node": "lens_mount_bayonet",
+   "group": "lens",
+   "material": "chrome_mount",
+   "glb": "main",
+   "note": "4-lug bayonet mount, chrome-plated brass, plain face with 4 screws, seat at y=0"
+  },
+  {
+   "node": "lens_mount_screw_1",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "slotted mount screw"
+  },
+  {
+   "node": "lens_mount_screw_2",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "slotted mount screw"
+  },
+  {
+   "node": "lens_mount_screw_3",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "slotted mount screw"
+  },
+  {
+   "node": "lens_mount_screw_4",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "slotted mount screw"
+  },
+  {
+   "node": "lens_focus_grub_screw_1",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "grub screw locking the focus ring"
+  },
+  {
+   "node": "lens_focus_grub_screw_2",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "grub screw locking the focus ring"
+  },
+  {
+   "node": "lens_focus_grub_screw_3",
+   "group": "lens",
+   "material": "steel_screw",
+   "glb": "main",
+   "note": "grub screw locking the focus ring"
+  },
+  {
+   "node": "hood_mount_ring",
+   "group": "hood",
+   "material": "anodized_black",
+   "glb": "main",
+   "note": "hood base: 46 mm male thread and knurled collar"
+  },
+  {
+   "node": "hood_shade",
+   "group": "hood",
+   "material": "anodized_black",
+   "glb": "main",
+   "note": "vented round hood shade (4 vents)"
+  },
+  {
+   "node": "cap_front",
+   "group": "cap",
+   "material": "plastic_black_satin",
+   "glb": "caps",
+   "note": "push-on front cap"
+  },
+  {
+   "node": "cap_rear",
+   "group": "cap",
+   "material": "plastic_black_satin",
+   "glb": "caps",
+   "note": "rear cap (occupies the body side of the flange)"
+  },
+  {
+   "node": "lens_paint_aperture_scale",
+   "group": "lens",
+   "material": "paint_white_fill",
+   "glb": "main",
+   "note": "paint fill of the aperture numbers"
+  },
+  {
+   "node": "lens_paint_index",
+   "group": "lens",
+   "material": "paint_white_fill",
+   "glb": "main",
+   "note": "paint fill: focus index line and aperture index dot"
+  },
+  {
+   "node": "lens_paint_dof_scale",
+   "group": "lens",
+   "material": "paint_white_fill",
+   "glb": "main",
+   "note": "paint fill: depth-of-field scale (aperture number pairs and lines)"
+  },
+  {
+   "node": "lens_paint_distance_m",
+   "group": "lens",
+   "material": "paint_white_fill",
+   "glb": "main",
+   "note": "paint fill: distance scale in metres"
+  },
+  {
+   "node": "lens_paint_distance_ft",
+   "group": "lens",
+   "material": "paint_yellow_fill",
+   "glb": "main",
+   "note": "paint fill: distance scale in feet"
+  },
+  {
+   "node": "lens_paint_name_ring",
+   "group": "lens",
+   "material": "paint_white_fill",
+   "glb": "main",
+   "note": "paint fill: HALDEN 35MM 1:1.4 and serial number"
+  },
+  {
+   "node": "cap_front_paint_logo",
+   "group": "cap",
+   "material": "paint_white_fill",
+   "glb": "caps",
+   "note": "paint fill of the cap lettering"
+  }
+ ],
+ "explode_hints": {
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "note": "Offsets are translations along Y in mm (negative = toward the front, -Y). The bayonet mount stays at y=0; parts are listed front to rear. Paint fills, screws, tab and arm travel with their host part.",
+  "order_front_to_rear": [
+   "hood_shade",
+   "hood_mount_ring",
+   "lens_name_ring",
+   "glass_element_1",
+   "lens_barrel_front",
+   "lens_aperture_ring",
+   "lens_dof_ring",
+   "lens_retainer_g2",
+   "glass_element_2",
+   "glass_element_3",
+   "lens_cell_front",
+   "iris_carrier_ring",
+   "iris_blade_01",
+   "iris_blade_02",
+   "iris_blade_03",
+   "iris_blade_04",
+   "iris_blade_05",
+   "iris_blade_06",
+   "iris_blade_07",
+   "iris_blade_08",
+   "iris_blade_09",
+   "iris_blade_10",
+   "iris_actuator_ring",
+   "lens_retainer_g3",
+   "glass_element_4",
+   "glass_element_5",
+   "lens_spacer_a",
+   "glass_element_6",
+   "lens_spacer_b",
+   "glass_element_7",
+   "glass_element_8",
+   "lens_cell_rear",
+   "glass_element_9",
+   "lens_retainer_rear",
+   "lens_rear_baffle",
+   "lens_focus_ring",
+   "lens_helicoid_inner",
+   "lens_helicoid_outer",
+   "lens_barrel_rear",
+   "lens_rf_cam_ring",
+   "lens_mount_shim",
+   "lens_mount_bayonet"
+  ],
+  "offset_y_mm": {
+   "lens_mount_bayonet": -0.0,
+   "lens_mount_shim": -4.99,
+   "lens_rf_cam_ring": -20.7,
+   "lens_barrel_rear": -26.28,
+   "lens_helicoid_outer": -40.88,
+   "lens_helicoid_inner": -63.68,
+   "lens_focus_ring": -79.08,
+   "lens_rear_baffle": -120.43,
+   "lens_retainer_rear": -125.28,
+   "glass_element_9": -130.76,
+   "lens_cell_rear": -139.88,
+   "glass_element_8": -170.26,
+   "glass_element_7": -178.87,
+   "lens_spacer_b": -184.88,
+   "glass_element_6": -191.99,
+   "lens_spacer_a": -197.09,
+   "glass_element_5": -204.73,
+   "glass_element_4": -211.31,
+   "lens_retainer_g3": -216.26,
+   "iris_actuator_ring": -221.09,
+   "iris_blade_10": -220.35,
+   "iris_blade_09": -221.57,
+   "iris_blade_08": -222.79,
+   "iris_blade_07": -224.01,
+   "iris_blade_06": -225.23,
+   "iris_blade_05": -226.45,
+   "iris_blade_04": -227.67,
+   "iris_blade_03": -228.89,
+   "iris_blade_02": -230.11,
+   "iris_blade_01": -231.33,
+   "iris_carrier_ring": -234.64,
+   "lens_cell_front": -245.89,
+   "glass_element_3": -265.27,
+   "glass_element_2": -271.82,
+   "lens_retainer_g2": -280.94,
+   "lens_dof_ring": -294.24,
+   "lens_aperture_ring": -299.04,
+   "lens_barrel_front": -321.44,
+   "glass_element_1": -342.78,
+   "lens_name_ring": -351.68,
+   "hood_mount_ring": -355.08,
+   "hood_shade": -360.03,
+   "iris_actuator_arm": -221.09,
+   "lens_focus_tab": -79.08,
+   "lens_mount_index": -26.28,
+   "lens_aperture_detent_ball": -321.44,
+   "lens_aperture_detent_spring": -321.44,
+   "lens_helicoid_key": -40.88,
+   "lens_helicoid_key_screw_1": -40.88,
+   "lens_helicoid_key_screw_2": -40.88,
+   "lens_focus_stop_pin": -40.88,
+   "lens_rf_cam_screw_1": -20.7,
+   "lens_rf_cam_screw_2": -20.7,
+   "lens_rf_cam_screw_3": -20.7,
+   "lens_mount_screw_1": -0.0,
+   "lens_mount_screw_2": -0.0,
+   "lens_mount_screw_3": -0.0,
+   "lens_mount_screw_4": -0.0,
+   "lens_focus_grub_screw_1": -79.08,
+   "lens_focus_grub_screw_2": -79.08,
+   "lens_focus_grub_screw_3": -79.08,
+   "lens_paint_aperture_scale": -299.04,
+   "lens_paint_index": -294.24,
+   "lens_paint_dof_scale": -294.24,
+   "lens_paint_distance_m": -79.08,
+   "lens_paint_distance_ft": -79.08,
+   "lens_paint_name_ring": -351.68,
+   "cap_front_paint_logo": -385.03,
+   "cap_front": -385.03,
+   "cap_rear": 30.0
+  },
+  "hosts": {
+   "iris_actuator_arm": "iris_actuator_ring",
+   "lens_focus_tab": "lens_focus_ring",
+   "lens_mount_index": "lens_barrel_rear",
+   "lens_aperture_detent_ball": "lens_barrel_front",
+   "lens_aperture_detent_spring": "lens_barrel_front",
+   "lens_helicoid_key": "lens_helicoid_outer",
+   "lens_helicoid_key_screw_1": "lens_helicoid_outer",
+   "lens_helicoid_key_screw_2": "lens_helicoid_outer",
+   "lens_focus_stop_pin": "lens_helicoid_outer",
+   "lens_rf_cam_screw_1": "lens_rf_cam_ring",
+   "lens_rf_cam_screw_2": "lens_rf_cam_ring",
+   "lens_rf_cam_screw_3": "lens_rf_cam_ring",
+   "lens_mount_screw_1": "lens_mount_bayonet",
+   "lens_mount_screw_2": "lens_mount_bayonet",
+   "lens_mount_screw_3": "lens_mount_bayonet",
+   "lens_mount_screw_4": "lens_mount_bayonet",
+   "lens_focus_grub_screw_1": "lens_focus_ring",
+   "lens_focus_grub_screw_2": "lens_focus_ring",
+   "lens_focus_grub_screw_3": "lens_focus_ring",
+   "lens_paint_aperture_scale": "lens_aperture_ring",
+   "lens_paint_index": "lens_dof_ring",
+   "lens_paint_dof_scale": "lens_dof_ring",
+   "lens_paint_distance_m": "lens_focus_ring",
+   "lens_paint_distance_ft": "lens_focus_ring",
+   "lens_paint_name_ring": "lens_name_ring",
+   "cap_front_paint_logo": "cap_front"
+  }
+ },
+ "notes": [
+  "State: focused at infinity, aperture ring and iris at f/4. Scales read from behind the camera: index at +Z (top).",
+  "f/4 stop: paraxial pupil magnification 1.40 gives a required physical opening of 6.24 mm (not 9-10 mm); the blades are rotated 31.5 deg about their pivots to give a regular decagon of that area (9-10 mm would be about f/2.8).",
+  "hood_* nodes are a removable screw-in vented hood; hide them for a bare lens. cap_front (second GLB) fits the bare front barrel and collides with the hood: show one or the other. cap_rear occupies the camera side of the flange (y>0).",
+  "Glass materials share two names (crown/flint); per-element IOR is in optics.elements. Cemented doublets have a 0.07 mm axial gap.",
+  "Non-glass parts overlap slightly where threads engage (retaining rings, name ring, actuator arm in the barrel).",
+  "Rebuild: ./build.sh glb previews section ; python3 finalize.py"
+ ],
+ "stats": {
+  "glb": {
+   "camera_lens.glb": {
+    "nodes": 67,
+    "triangles": 423054,
+    "bytes": 9466644
+   },
+   "camera_lens_caps.glb": {
+    "nodes": 3,
+    "triangles": 8358,
+    "bytes": 281204
+   }
+  },
+  "bbox_mm": [
+   [
+    -30.2,
+    -71.6,
+    -34.95
+   ],
+   [
+    30.2,
+    8.0,
+    30.2
+   ]
+  ],
+  "problems": [],
+  "verified_clearances": "measured with Sculta clearance() on the final geometry (clearance_check.txt): glass-to-glass >= 0.068 mm (cemented pairs), glass-to-seat >= 0.030 mm; no glass part intersects or touches any other part",
+  "state": "focused at infinity, aperture ring and iris set to f/4, hood mounted (hood_* nodes are removable)",
+  "engraving": "own single-stroke engraver font; cut 0.35 mm deep, paint-fill parts sit 0.05 mm below the surface; markings: HALDEN 35mm 1:1.4 / No 3507142 (fictional)"
+ }
+}

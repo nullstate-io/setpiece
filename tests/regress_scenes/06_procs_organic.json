@@ -1,0 +1,181 @@
+{
+ "_test": {
+  "doc": "organic procedural family: marble (with SSS), wood, leather, concrete floor"
+ },
+ "render": {
+  "width": 160,
+  "height": 120,
+  "spp": 8,
+  "min_spp": 8,
+  "adaptive": 0,
+  "max_depth": 5,
+  "clamp": 8.0,
+  "seed": 3,
+  "threads": 1,
+  "denoise": "none"
+ },
+ "camera": {
+  "type": "persp",
+  "pos": [
+   0,
+   -1.6,
+   0.55
+  ],
+  "target": [
+   0,
+   0,
+   0.12
+  ],
+  "fov": 24
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "roughness": 0.7,
+   "procs": [
+    {
+     "type": "concrete"
+    }
+   ]
+  },
+  {
+   "name": "marble",
+   "base": [
+    0.85,
+    0.84,
+    0.8
+   ],
+   "roughness": 0.35,
+   "subsurface": 0.5,
+   "sss_radius": [
+    0.004,
+    0.003,
+    0.002
+   ],
+   "procs": [
+    {
+     "type": "marble",
+     "vein_scale": 0.15
+    }
+   ]
+  },
+  {
+   "name": "wood",
+   "base": [
+    0.45,
+    0.25,
+    0.12
+   ],
+   "roughness": 0.5,
+   "procs": [
+    {
+     "type": "wood",
+     "ring_width": 0.012
+    }
+   ]
+  },
+  {
+   "name": "leather",
+   "base": [
+    0.25,
+    0.12,
+    0.07
+   ],
+   "roughness": 0.55,
+   "procs": [
+    {
+     "type": "leather",
+     "grain_size": 0.004
+    }
+   ]
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    -0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "marble"
+  },
+  {
+   "type": "box",
+   "pos": [
+    0,
+    0,
+    0.11
+   ],
+   "size": [
+    0.22,
+    0.22,
+    0.22
+   ],
+   "yaw": 20,
+   "material": "wood"
+  },
+  {
+   "type": "sphere",
+   "pos": [
+    0.32,
+    0,
+    0.13
+   ],
+   "radius": 0.13,
+   "material": "leather"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "name": "key",
+   "pos": [
+    -0.9,
+    -1.2,
+    1.5
+   ],
+   "target": [
+    0,
+    0,
+    0.1
+   ],
+   "size": [
+    0.8,
+    0.8
+   ],
+   "power": 90
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.02,
+   0.02,
+   0.025
+  ]
+ },
+ "post": {
+  "tonemap": "agx",
+  "exposure": 0.0
+ }
+}

@@ -1,0 +1,3188 @@
+{
+ "_doc": "Optics-family material presets (procs_optics). `params` is core material JSON (see docs/CORE_SCENE_FORMAT.md) without the name; `match` are lowercase regexes tested against GLB material names; `render_hints` are suggested render/post settings (glass needs transmission_depth >= 32 and area lights with reflect_visible: true); `swatch` is the preview shape used by tests/procs_optics_presets.py.",
+ "materials": {
+  "glass_optical_crown": {
+   "doc": "multi-coated optical crown glass (BK7-like, ior 1.52): green/magenta coating reflections, near-colourless body",
+   "tags": [
+    "glass",
+    "lens",
+    "optics",
+    "coated"
+   ],
+   "match": [
+    "^glass_optical_crown",
+    "glass.*crown",
+    "crown_glass",
+    "\\bbk7\\b"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.52,
+    "absorption_color": [
+     0.985,
+     0.995,
+     0.99
+    ],
+    "absorption_dist": 0.05,
+    "procs": [
+     {
+      "type": "lens_coating",
+      "style": 1
+     },
+     {
+      "type": "glass_imperfections",
+      "dust": 0.06,
+      "smudges": 0.08,
+      "wipe_marks": 0.08
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_optical_flint": {
+   "doc": "multi-coated dense flint glass (ior 1.72): stronger refraction, faint warm body tint",
+   "tags": [
+    "glass",
+    "lens",
+    "optics",
+    "coated"
+   ],
+   "match": [
+    "^glass_optical_flint",
+    "glass.*flint",
+    "flint_glass",
+    "\\bsf\\d+\\b"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.72,
+    "absorption_color": [
+     0.99,
+     0.98,
+     0.95
+    ],
+    "absorption_dist": 0.05,
+    "procs": [
+     {
+      "type": "lens_coating",
+      "style": 1
+     },
+     {
+      "type": "glass_imperfections",
+      "dust": 0.06,
+      "smudges": 0.08,
+      "wipe_marks": 0.08
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_optical": {
+   "doc": "generic multi-coated lens glass (ior 1.6) for any camera, scope or eyepiece element",
+   "tags": [
+    "glass",
+    "lens",
+    "optics",
+    "coated"
+   ],
+   "match": [
+    "^glass_optical$",
+    "^glass_optical",
+    "^glass_lens",
+    "lens_element",
+    "optical_glass",
+    "^glass_element",
+    "lens_glass"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.6,
+    "absorption_color": [
+     0.99,
+     0.995,
+     0.985
+    ],
+    "absorption_dist": 0.05,
+    "procs": [
+     {
+      "type": "lens_coating",
+      "style": 1
+     },
+     {
+      "type": "glass_imperfections",
+      "dust": 0.06,
+      "smudges": 0.08,
+      "wipe_marks": 0.08
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_optical_single_coated": {
+   "doc": "single-layer MgF2 coated lens glass: faint purple-blue reflections (1950s-70s lenses, binoculars)",
+   "tags": [
+    "glass",
+    "lens",
+    "optics",
+    "coated",
+    "vintage"
+   ],
+   "match": [
+    "single_coat",
+    "mgf2"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.58,
+    "absorption_color": [
+     0.99,
+     0.99,
+     0.98
+    ],
+    "absorption_dist": 0.05,
+    "procs": [
+     {
+      "type": "lens_coating",
+      "style": 0
+     },
+     {
+      "type": "glass_imperfections",
+      "dust": 0.06,
+      "smudges": 0.08,
+      "wipe_marks": 0.08
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_optical_vintage_amber": {
+   "doc": "vintage amber-coated lens glass with a slightly warm body and a little dust",
+   "tags": [
+    "glass",
+    "lens",
+    "optics",
+    "vintage"
+   ],
+   "match": [
+    "amber_coat",
+    "vintage_lens"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.62,
+    "absorption_color": [
+     0.99,
+     0.97,
+     0.92
+    ],
+    "absorption_dist": 0.05,
+    "procs": [
+     {
+      "type": "lens_coating",
+      "style": 2
+     },
+     {
+      "type": "glass_imperfections",
+      "dust": 0.4,
+      "smudges": 0.25,
+      "wipe_marks": 0.3,
+      "bubbles": 0.3
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_optical_blue_coated": {
+   "doc": "blue anti-reflection coated glass (filters, eyepieces, watch-style AR)",
+   "tags": [
+    "glass",
+    "lens",
+    "optics",
+    "coated"
+   ],
+   "match": [
+    "blue_coat",
+    "uv_filter",
+    "^glass_filter"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.52,
+    "procs": [
+     {
+      "type": "lens_coating",
+      "style": 3
+     },
+     {
+      "type": "glass_imperfections",
+      "dust": 0.06,
+      "smudges": 0.08,
+      "wipe_marks": 0.08
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_optical_uncoated": {
+   "doc": "uncoated optical glass: bright white reflections, no coating colour (magnifiers, old lenses, prisms)",
+   "tags": [
+    "glass",
+    "lens",
+    "optics"
+   ],
+   "match": [
+    "uncoated",
+    "magnifier_glass",
+    "loupe_glass"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.52
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_lcd": {
+   "doc": "cover glass over a display: clear, single AR coat, light fingerprints",
+   "tags": [
+    "glass",
+    "display",
+    "cover"
+   ],
+   "match": [
+    "^glass_lcd",
+    "screen_glass",
+    "cover_glass",
+    "display_glass"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "lens_coating",
+      "style": 0,
+      "strength": 0.7
+     },
+     {
+      "type": "glass_imperfections",
+      "dust": 0.1,
+      "smudges": 0.3,
+      "smudge_scale": 70,
+      "wipe_marks": 0.35
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "slab"
+  },
+  "polycarbonate_smoked": {
+   "doc": "smoked translucent polycarbonate: dark tinted covers and IR windows",
+   "tags": [
+    "plastic",
+    "tinted"
+   ],
+   "match": [
+    "pc_smoked",
+    "smoked_plastic",
+    "smoked_poly",
+    "ir_window"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0.04,
+    "ior": 1.585,
+    "absorption_color": [
+     0.12,
+     0.1,
+     0.1
+    ],
+    "absorption_dist": 0.002
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "acrylic_frosted": {
+   "doc": "frosted / opal acrylic diffuser sheet",
+   "tags": [
+    "plastic",
+    "frosted",
+    "acrylic"
+   ],
+   "match": [
+    "acrylic_frost",
+    "frosted_acrylic",
+    "opal",
+    "diffuser_sheet"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0.5,
+    "ior": 1.49,
+    "absorption_color": [
+     0.92,
+     0.92,
+     0.92
+    ],
+    "absorption_dist": 0.03,
+    "procs": [
+     {
+      "type": "frosted",
+      "roughness": 0.5,
+      "grain_scale": 3000
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "emissive_softbox_grid": {
+   "doc": "softbox with an egg-crate grid in front",
+   "tags": [
+    "emissive",
+    "light",
+    "studio"
+   ],
+   "match": [
+    "softbox_grid",
+    "egg_?crate",
+    "light_grid"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "emissive_panel",
+      "grid": 8,
+      "hotspot": 0.2
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "panel"
+  },
+  "glass_frosted": {
+   "doc": "ground / frosted glass: frame-line illumination windows, focusing screens, diffusers",
+   "tags": [
+    "glass",
+    "frosted",
+    "diffuse"
+   ],
+   "match": [
+    "^glass_frosted",
+    "frosted_glass",
+    "ground_glass",
+    "glass_diffuser",
+    "focusing_screen",
+    "^frosted$"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0.38,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "frosted"
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_frosted_fine": {
+   "doc": "lightly etched satin glass: soft blur but still translucent",
+   "tags": [
+    "glass",
+    "frosted"
+   ],
+   "match": [
+    "satin_glass",
+    "etched_glass"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0.18,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "frosted",
+      "roughness": 0.18,
+      "bump": 0.12
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_sensor_cover": {
+   "doc": "sensor cover / IR-cut filter stack: thin clear glass with cyan tint and blue-violet AR reflections",
+   "tags": [
+    "glass",
+    "sensor",
+    "filter"
+   ],
+   "match": [
+    "^glass_sensor_cover",
+    "sensor_cover",
+    "ir_cut",
+    "lowpass",
+    "filter_stack"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.52,
+    "absorption_color": [
+     0.86,
+     0.97,
+     0.99
+    ],
+    "absorption_dist": 0.004,
+    "procs": [
+     {
+      "type": "lens_coating",
+      "style": 3,
+      "variation": 0.02
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "slab"
+  },
+  "glass_window": {
+   "doc": "thin window pane (no refraction bend): architectural glazing, viewfinder windows, instrument faces",
+   "tags": [
+    "glass",
+    "window",
+    "thin"
+   ],
+   "match": [
+    "^glass_window",
+    "window_glass",
+    "window_pane",
+    "^window$",
+    "^glass_pane",
+    "viewfinder_glass",
+    "glazing"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.52,
+    "thin": 1,
+    "procs": [
+     {
+      "type": "glass_imperfections",
+      "dust": 0.08,
+      "smudges": 0.15,
+      "wipe_marks": 0.15
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "slab"
+  },
+  "glass_clear": {
+   "doc": "plain solid clear glass (soda-lime, ior 1.5): bottles, vessels, generic glass parts",
+   "tags": [
+    "glass",
+    "clear"
+   ],
+   "match": [
+    "^glass_clear",
+    "^glass$",
+    "clear_glass"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.5,
+    "absorption_color": [
+     0.97,
+     0.995,
+     0.98
+    ],
+    "absorption_dist": 0.1
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_smoked": {
+   "doc": "smoked grey glass: neutral dark tint that deepens with thickness",
+   "tags": [
+    "glass",
+    "tinted"
+   ],
+   "match": [
+    "^glass_smoked",
+    "smoked_glass",
+    "^glass_dark",
+    "tinted_glass",
+    "\\bnd_filter"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.5,
+    "absorption_color": [
+     0.22,
+     0.21,
+     0.2
+    ],
+    "absorption_dist": 0.005
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_green_bottle": {
+   "doc": "green bottle glass",
+   "tags": [
+    "glass",
+    "tinted",
+    "coloured"
+   ],
+   "match": [
+    "bottle_green",
+    "^glass_green"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.5,
+    "absorption_color": [
+     0.2,
+     0.62,
+     0.22
+    ],
+    "absorption_dist": 0.006
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_amber": {
+   "doc": "amber / brown bottle glass",
+   "tags": [
+    "glass",
+    "tinted",
+    "coloured"
+   ],
+   "match": [
+    "^glass_amber",
+    "^glass_brown",
+    "bottle_brown"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.5,
+    "absorption_color": [
+     0.75,
+     0.38,
+     0.06
+    ],
+    "absorption_dist": 0.006
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_cobalt_blue": {
+   "doc": "cobalt blue glass",
+   "tags": [
+    "glass",
+    "tinted",
+    "coloured"
+   ],
+   "match": [
+    "^glass_blue",
+    "cobalt"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.5,
+    "absorption_color": [
+     0.08,
+     0.2,
+     0.85
+    ],
+    "absorption_dist": 0.006
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_red": {
+   "doc": "deep red glass (safelight, tail lamp, ruby glass)",
+   "tags": [
+    "glass",
+    "tinted",
+    "coloured"
+   ],
+   "match": [
+    "^glass_red",
+    "ruby_glass",
+    "tail_?light_glass"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.5,
+    "absorption_color": [
+     0.85,
+     0.05,
+     0.04
+    ],
+    "absorption_dist": 0.006
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "glass_stained_swirl": {
+   "doc": "art glass with swirling amber streaks in a clear body",
+   "tags": [
+    "glass",
+    "coloured",
+    "art"
+   ],
+   "match": [
+    "stained_glass",
+    "art_glass",
+    "murano"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "absorption_vary",
+      "color_a": [
+       0.95,
+       0.97,
+       0.9
+      ],
+      "color_b": [
+       0.7,
+       0.2,
+       0.04
+      ],
+      "dist": 0.01,
+      "scale": 30
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "half_mirror": {
+   "doc": "semi-silvered thin mirror: reflects about 40 % and transmits about 40 % (beam splitter, two-way mirror)",
+   "tags": [
+    "mirror",
+    "glass",
+    "beam_splitter"
+   ],
+   "match": [
+    "^half_mirror",
+    "beam_?splitter",
+    "two_way_mirror",
+    "semi_mirror"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "metallic": 0.6,
+    "transmission": 1,
+    "thin": 1,
+    "roughness": 0,
+    "ior": 1.52
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "slab"
+  },
+  "rangefinder_patch_gold": {
+   "doc": "gold-tinted semi-mirror for a rangefinder patch / combiner: warm reflection, cool transmission",
+   "tags": [
+    "mirror",
+    "glass",
+    "beam_splitter",
+    "rangefinder"
+   ],
+   "match": [
+    "rangefinder_patch",
+    "rf_patch",
+    "gold_mirror",
+    "combiner"
+   ],
+   "params": {
+    "base": [
+     1.0,
+     0.8,
+     0.45
+    ],
+    "metallic": 0.55,
+    "transmission": 1,
+    "thin": 1,
+    "roughness": 0,
+    "ior": 1.52
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "slab"
+  },
+  "mirror": {
+   "doc": "front-surface mirror: near-perfect reflection",
+   "tags": [
+    "mirror",
+    "metal"
+   ],
+   "match": [
+    "^mirror$",
+    "^mirror_(?!ball)",
+    "_mirror$",
+    "reflex_mirror"
+   ],
+   "params": {
+    "base": [
+     0.95,
+     0.95,
+     0.95
+    ],
+    "metallic": 1,
+    "roughness": 0.01
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "prism": {
+   "doc": "dense flint prism glass (ior 1.65), uncoated polished faces with strong internal reflection",
+   "tags": [
+    "glass",
+    "prism",
+    "optics"
+   ],
+   "match": [
+    "prism",
+    "pentaprism",
+    "roof_prism"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.65,
+    "absorption_color": [
+     0.99,
+     0.99,
+     0.97
+    ],
+    "absorption_dist": 0.05
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "diamond": {
+   "doc": "diamond (ior 2.42): very strong reflection and total internal reflection sparkle; needs high transmission depth",
+   "tags": [
+    "gem",
+    "glass"
+   ],
+   "match": [
+    "^diamond$",
+    "gem_diamond",
+    "diamond_gem",
+    "brilliant_cut"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 2.42
+   },
+   "render_hints": {
+    "transmission_depth": 48,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "sapphire_crystal": {
+   "doc": "sapphire watch / lens-protector crystal (ior 1.77) with blue AR coating",
+   "tags": [
+    "gem",
+    "glass",
+    "watch",
+    "coated"
+   ],
+   "match": [
+    "sapphire",
+    "watch_crystal",
+    "^crystal$"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.77,
+    "procs": [
+     {
+      "type": "lens_coating",
+      "style": 3,
+      "strength": 0.85
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "gem_emerald": {
+   "doc": "emerald-green gemstone (ior 1.58)",
+   "tags": [
+    "gem",
+    "glass",
+    "coloured"
+   ],
+   "match": [
+    "emerald",
+    "gem_green"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.58,
+    "absorption_color": [
+     0.05,
+     0.6,
+     0.25
+    ],
+    "absorption_dist": 0.004
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "gem_ruby": {
+   "doc": "ruby-red gemstone (ior 1.77)",
+   "tags": [
+    "gem",
+    "glass",
+    "coloured"
+   ],
+   "match": [
+    "ruby$",
+    "gem_red",
+    "garnet"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.77,
+    "absorption_color": [
+     0.8,
+     0.03,
+     0.08
+    ],
+    "absorption_dist": 0.004
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "water": {
+   "doc": "clear water (ior 1.333) with a faint blue-green tint over long paths",
+   "tags": [
+    "liquid",
+    "water"
+   ],
+   "match": [
+    "^water",
+    "liquid_clear"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.333,
+    "absorption_color": [
+     0.75,
+     0.93,
+     0.97
+    ],
+    "absorption_dist": 1.0
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "ice": {
+   "doc": "ice (ior 1.31): slightly rough, faintly blue, with trapped-bubble hints",
+   "tags": [
+    "ice",
+    "glass"
+   ],
+   "match": [
+    "^ice$",
+    "^ice_",
+    "frozen"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0.06,
+    "ior": 1.31,
+    "absorption_color": [
+     0.85,
+     0.95,
+     0.99
+    ],
+    "absorption_dist": 0.1,
+    "procs": [
+     {
+      "type": "frosted",
+      "roughness": 0.07,
+      "grain_scale": 400,
+      "bump": 0.5,
+      "variation": 0.6
+     },
+     {
+      "type": "glass_imperfections",
+      "dust": 0,
+      "smudges": 0.8,
+      "smudge_scale": 25,
+      "wipe_marks": 0,
+      "bubbles": 1,
+      "dust_size": 0.0004
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "resin_clear": {
+   "doc": "cast clear epoxy resin (ior 1.55) with a faint yellow tint",
+   "tags": [
+    "resin",
+    "plastic",
+    "clear"
+   ],
+   "match": [
+    "resin_clear",
+    "clear_resin",
+    "epoxy_clear",
+    "clear_epoxy"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.55,
+    "absorption_color": [
+     0.98,
+     0.96,
+     0.86
+    ],
+    "absorption_dist": 0.03
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "acrylic_clear": {
+   "doc": "clear acrylic / PMMA (ior 1.49): display covers, light guides, lenses of cheap optics",
+   "tags": [
+    "plastic",
+    "clear",
+    "acrylic"
+   ],
+   "match": [
+    "^acrylic",
+    "pmma",
+    "plexi",
+    "perspex",
+    "light_guide"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.49
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "polycarbonate_clear": {
+   "doc": "clear polycarbonate (ior 1.585): tough transparent housings, visors; very slight haze",
+   "tags": [
+    "plastic",
+    "clear"
+   ],
+   "match": [
+    "polycarbonate",
+    "^pc_clear",
+    "lexan",
+    "visor"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0.03,
+    "ior": 1.585,
+    "absorption_color": [
+     0.97,
+     0.97,
+     0.95
+    ],
+    "absorption_dist": 0.05
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "oil": {
+   "doc": "golden machine / cooking oil (ior 1.47)",
+   "tags": [
+    "liquid"
+   ],
+   "match": [
+    "^oil$",
+    "^oil_(?!slick|film)",
+    "lubricant"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.47,
+    "absorption_color": [
+     0.95,
+     0.78,
+     0.2
+    ],
+    "absorption_dist": 0.03
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "whisky": {
+   "doc": "whisky / amber spirit (ior 1.36)",
+   "tags": [
+    "liquid",
+    "drink"
+   ],
+   "match": [
+    "whisk",
+    "bourbon",
+    "brandy",
+    "^tea$"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.36,
+    "absorption_color": [
+     0.85,
+     0.42,
+     0.06
+    ],
+    "absorption_dist": 0.04
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "red_wine": {
+   "doc": "red wine (ior 1.345): almost opaque at glass thickness, ruby at the rim",
+   "tags": [
+    "liquid",
+    "drink"
+   ],
+   "match": [
+    "wine",
+    "juice_red"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "roughness": 0,
+    "ior": 1.345,
+    "absorption_color": [
+     0.45,
+     0.02,
+     0.04
+    ],
+    "absorption_dist": 0.012
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "lcd_panel": {
+   "doc": "camera rear LCD showing a procedural live-view UI (frame lines, level, histogram, exposure readouts); auto-fitted to the part; 5 % black bezel so a separate active-area part in front lines up",
+   "tags": [
+    "display",
+    "emissive",
+    "camera"
+   ],
+   "match": [
+    "^lcd_panel",
+    "^lcd$",
+    "lcd_screen",
+    "lcd_active",
+    "display_panel",
+    "^screen$",
+    "^display$",
+    "monitor_panel"
+   ],
+   "params": {
+    "base": [
+     0.01,
+     0.01,
+     0.012
+    ],
+    "roughness": 0.06,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "lcd_screen",
+      "margin": 0.05
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.1
+   },
+   "swatch": "panel"
+  },
+  "lcd_panel_off": {
+   "doc": "switched-off LCD: dark glossy panel with faint purple polariser sheen",
+   "tags": [
+    "display",
+    "camera"
+   ],
+   "match": [
+    "lcd_off",
+    "screen_off",
+    "display_off"
+   ],
+   "params": {
+    "base": [
+     0.01,
+     0.01,
+     0.012
+    ],
+    "roughness": 0.06,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "lcd_screen",
+      "on": 0
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "panel"
+  },
+  "lcd_panel_text": {
+   "doc": "LCD showing a text page (menus, documents) without camera overlay",
+   "tags": [
+    "display",
+    "emissive"
+   ],
+   "match": [
+    "lcd_text",
+    "menu_screen",
+    "laptop_screen"
+   ],
+   "params": {
+    "base": [
+     0.01,
+     0.01,
+     0.012
+    ],
+    "roughness": 0.06,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "lcd_screen",
+      "content": 4,
+      "ui": 0,
+      "brightness": 2.0
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "panel"
+  },
+  "lcd_color_bars": {
+   "doc": "LCD showing a colour-bar test pattern",
+   "tags": [
+    "display",
+    "emissive",
+    "test"
+   ],
+   "match": [
+    "color_bars",
+    "test_pattern"
+   ],
+   "params": {
+    "base": [
+     0.01,
+     0.01,
+     0.012
+    ],
+    "roughness": 0.06,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "lcd_screen",
+      "content": 3,
+      "ui": 0
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "panel"
+  },
+  "oled_panel": {
+   "doc": "OLED display with true blacks showing the live-view UI (phones, EVFs, top-plate status displays)",
+   "tags": [
+    "display",
+    "emissive"
+   ],
+   "match": [
+    "oled",
+    "amoled",
+    "evf_panel",
+    "phone_screen"
+   ],
+   "params": {
+    "base": [
+     0.01,
+     0.01,
+     0.012
+    ],
+    "roughness": 0.06,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "oled",
+      "brightness": 3.0,
+      "color": [
+       0.2,
+       0.8,
+       1.0
+      ]
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.1
+   },
+   "swatch": "panel"
+  },
+  "e_ink_display": {
+   "doc": "reflective e-paper display with a text page (no emission)",
+   "tags": [
+    "display",
+    "paper"
+   ],
+   "match": [
+    "e_?ink",
+    "e_?paper",
+    "ereader"
+   ],
+   "params": {
+    "base": [
+     0.6,
+     0.6,
+     0.58
+    ],
+    "roughness": 0.75,
+    "procs": [
+     {
+      "type": "e_ink",
+      "content": 4
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "panel"
+  },
+  "sensor": {
+   "doc": "CMOS image sensor die: dark blue-green iridescent active area, grey border, gold bond pads",
+   "tags": [
+    "sensor",
+    "camera",
+    "electronics"
+   ],
+   "match": [
+    "^sensor$",
+    "image_sensor",
+    "cmos",
+    "\\bccd\\b",
+    "sensor_die",
+    "^sensor_(?!cover)"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.05,
+     0.07
+    ],
+    "metallic": 0.9,
+    "roughness": 0.14,
+    "procs": [
+     {
+      "type": "sensor_cmos"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "panel"
+  },
+  "led_off_red": {
+   "doc": "unlit red LED: dark tinted lens",
+   "tags": [
+    "led"
+   ],
+   "match": [
+    "^led_off",
+    "^led_.*_off$"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "led_indicator",
+      "color": [
+       1,
+       0.04,
+       0.02
+      ],
+      "on": 0
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "led_red": {
+   "doc": "lit red indicator LED",
+   "tags": [
+    "led",
+    "emissive"
+   ],
+   "match": [
+    "^led_red",
+    "red_led",
+    "indicator_red",
+    "^led_.*red$"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "led_indicator",
+      "color": [
+       1,
+       0.04,
+       0.02
+      ]
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.15
+   },
+   "swatch": "sphere"
+  },
+  "led_green": {
+   "doc": "lit green indicator LED",
+   "tags": [
+    "led",
+    "emissive"
+   ],
+   "match": [
+    "^led_green",
+    "green_led",
+    "indicator_green",
+    "^led_.*green$"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "led_indicator",
+      "color": [
+       0.05,
+       1,
+       0.12
+      ]
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.15
+   },
+   "swatch": "sphere"
+  },
+  "led_white": {
+   "doc": "lit white LED (cool white, diffused)",
+   "tags": [
+    "led",
+    "emissive"
+   ],
+   "match": [
+    "^led_white",
+    "white_led",
+    "^led$",
+    "^led_.*white$"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "led_indicator",
+      "color": [
+       0.9,
+       0.95,
+       1.0
+      ],
+      "diffuse": 0.6,
+      "intensity": 12
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.15
+   },
+   "swatch": "sphere"
+  },
+  "led_blue": {
+   "doc": "lit blue indicator LED",
+   "tags": [
+    "led",
+    "emissive"
+   ],
+   "match": [
+    "^led_blue",
+    "blue_led",
+    "^led_.*blue$"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "led_indicator",
+      "color": [
+       0.03,
+       0.15,
+       1.0
+      ]
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.15
+   },
+   "swatch": "sphere"
+  },
+  "led_amber": {
+   "doc": "lit amber / orange indicator LED (self-timer, AF-assist lamps)",
+   "tags": [
+    "led",
+    "emissive"
+   ],
+   "match": [
+    "^led_(amber|orange|yellow)",
+    "^led_.*(amber|orange|yellow)$",
+    "af_assist",
+    "self_timer_lamp"
+   ],
+   "params": {
+    "base": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "led_indicator",
+      "color": [
+       1,
+       0.45,
+       0.02
+      ]
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.15
+   },
+   "swatch": "sphere"
+  },
+  "seven_segment_red": {
+   "doc": "red seven-segment numeric readout (edit `value` and `digits`)",
+   "tags": [
+    "display",
+    "emissive"
+   ],
+   "match": [
+    "seven_?seg",
+    "7seg",
+    "digit_display",
+    "frame_counter_led"
+   ],
+   "params": {
+    "base": [
+     0.012,
+     0.012,
+     0.014
+    ],
+    "roughness": 0.25,
+    "procs": [
+     {
+      "type": "seven_segment"
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.1
+   },
+   "swatch": "panel"
+  },
+  "emissive_softbox": {
+   "doc": "softbox front diffuser: warm-white emission with a gentle hot spot and edge falloff; fitted to the part's rectangle",
+   "tags": [
+    "emissive",
+    "light",
+    "studio"
+   ],
+   "match": [
+    "^emissive_softbox",
+    "softbox",
+    "light_panel",
+    "^emissive_panel",
+    "diffuser_light"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "emissive_panel"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "panel"
+  },
+  "emissive_white": {
+   "doc": "plain uniform white emitter (light cards, backlit signs); radiance 10",
+   "tags": [
+    "emissive",
+    "light"
+   ],
+   "match": [
+    "^emissive$",
+    "^emissive_white",
+    "^emission$",
+    "light_card",
+    "^light$"
+   ],
+   "params": {
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "roughness": 0.5,
+    "emission": [
+     1,
+     1,
+     1
+    ],
+    "emission_strength": 10
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "neon_pink": {
+   "doc": "pink-red neon tube",
+   "tags": [
+    "emissive",
+    "neon"
+   ],
+   "match": [
+    "^neon",
+    "neon_(pink|red)"
+   ],
+   "params": {
+    "base": [
+     0.2,
+     0.02,
+     0.06
+    ],
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "neon"
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.3
+   },
+   "swatch": "sphere"
+  },
+  "neon_cyan": {
+   "doc": "cyan argon/phosphor tube",
+   "tags": [
+    "emissive",
+    "neon"
+   ],
+   "match": [
+    "neon_(blue|cyan)",
+    "tube_light_blue"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.15,
+     0.2
+    ],
+    "roughness": 0.1,
+    "procs": [
+     {
+      "type": "neon",
+      "color": [
+       0.05,
+       0.75,
+       1.0
+      ]
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.3
+   },
+   "swatch": "sphere"
+  },
+  "led_strip_warm": {
+   "doc": "warm-white LED strip with visible individual LEDs up close (set `axis` along the strip)",
+   "tags": [
+    "emissive",
+    "led",
+    "light"
+   ],
+   "match": [
+    "led_strip",
+    "glow_strip",
+    "light_bar",
+    "light_strip"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "glow_strip"
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.2
+   },
+   "swatch": "sphere"
+  },
+  "tungsten_filament": {
+   "doc": "incandescent tungsten filament at 2700 K (very bright: use bloom)",
+   "tags": [
+    "emissive",
+    "blackbody",
+    "light"
+   ],
+   "match": [
+    "filament",
+    "tungsten_glow",
+    "bulb_wire"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "blackbody",
+      "kelvin": 2700,
+      "intensity": 120
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.4
+   },
+   "swatch": "sphere"
+  },
+  "ember": {
+   "doc": "glowing embers / hot coals: patchy 900-1400 K black-body glow that goes dark where cooler",
+   "tags": [
+    "emissive",
+    "blackbody",
+    "fire"
+   ],
+   "match": [
+    "ember",
+    "hot_coal",
+    "charcoal_glow",
+    "lava"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "roughness": 0.9,
+    "procs": [
+     {
+      "type": "blackbody",
+      "kelvin": 1250,
+      "intensity": 6,
+      "variation": 350,
+      "scale": 90,
+      "physical": 1
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.2
+   },
+   "swatch": "sphere"
+  },
+  "molten_metal": {
+   "doc": "molten / white-hot metal at 1700 K",
+   "tags": [
+    "emissive",
+    "blackbody",
+    "metal"
+   ],
+   "match": [
+    "molten",
+    "white_hot",
+    "hot_slag"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "blackbody",
+      "kelvin": 1700,
+      "intensity": 25,
+      "variation": 150,
+      "scale": 40,
+      "physical": 0.7
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.3
+   },
+   "swatch": "sphere"
+  },
+  "steel_hot_glow": {
+   "doc": "steel heated at one end: grey scale, temper colours, then cherry-to-orange glow along `axis` (set start/length in object metres)",
+   "tags": [
+    "emissive",
+    "metal",
+    "heat"
+   ],
+   "match": [
+    "hot_barrel",
+    "barrel_glow",
+    "heated_steel",
+    "exhaust_hot"
+   ],
+   "params": {
+    "base": [
+     0.55,
+     0.56,
+     0.58
+    ],
+    "metallic": 1,
+    "roughness": 0.3,
+    "procs": [
+     {
+      "type": "hot_glow",
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "start": 0.0,
+      "length": 0.06,
+      "kelvin": 1500,
+      "intensity": 8
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.2
+   },
+   "swatch": "sphere"
+  },
+  "screen_glow_tv": {
+   "doc": "cheap glowing screen for background devices (soft two-colour content, no detail)",
+   "tags": [
+    "display",
+    "emissive"
+   ],
+   "match": [
+    "tv_screen",
+    "screen_glow",
+    "monitor_glow",
+    "background_screen"
+   ],
+   "params": {
+    "base": [
+     0.01,
+     0.01,
+     0.012
+    ],
+    "roughness": 0.06,
+    "ior": 1.5,
+    "procs": [
+     {
+      "type": "screen_glow"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "panel"
+  },
+  "graph_paper": {
+   "doc": "white graph-paper stage: 1 mm blue grid with 10 mm major lines (scale reference under small products)",
+   "tags": [
+    "pattern",
+    "grid",
+    "stage",
+    "paper"
+   ],
+   "match": [
+    "graph_paper",
+    "grid_paper",
+    "millimet(er|re)_paper"
+   ],
+   "params": {
+    "base": [
+     0.86,
+     0.86,
+     0.83
+    ],
+    "roughness": 0.7,
+    "procs": [
+     {
+      "type": "grid",
+      "cell": 0.001,
+      "line_width": 8e-05,
+      "major_every": 10,
+      "major_width": 0.0002,
+      "color": [
+       0.15,
+       0.4,
+       0.7
+      ]
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "slab"
+  },
+  "cutting_mat": {
+   "doc": "green self-healing cutting mat with a 10 mm grid and 50 mm major lines",
+   "tags": [
+    "pattern",
+    "grid",
+    "stage"
+   ],
+   "match": [
+    "cutting_mat",
+    "work_mat"
+   ],
+   "params": {
+    "base": [
+     0.03,
+     0.2,
+     0.12
+    ],
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "grid",
+      "cell": 0.01,
+      "line_width": 0.0003,
+      "major_every": 5,
+      "major_width": 0.0007,
+      "color": [
+       0.75,
+       0.8,
+       0.7
+      ]
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "slab"
+  },
+  "grid_holo_blue": {
+   "doc": "dark surface with glowing blue grid lines (tech / holodeck floor)",
+   "tags": [
+    "pattern",
+    "grid",
+    "emissive"
+   ],
+   "match": [
+    "holo_grid",
+    "tron",
+    "grid_glow"
+   ],
+   "params": {
+    "base": [
+     0.01,
+     0.012,
+     0.02
+    ],
+    "roughness": 0.25,
+    "procs": [
+     {
+      "type": "grid",
+      "cell": 0.01,
+      "line_width": 0.0005,
+      "major_every": 0,
+      "color": [
+       0.1,
+       0.5,
+       1.0
+      ],
+      "emission": 6
+     }
+    ]
+   },
+   "render_hints": {
+    "bloom": 0.2
+   },
+   "swatch": "slab"
+  },
+  "ruler_steel": {
+   "doc": "brushed steel rule with engraved millimetre graduations along X (edit axis/origin to place)",
+   "tags": [
+    "pattern",
+    "ruler",
+    "metal",
+    "measurement"
+   ],
+   "match": [
+    "ruler",
+    "steel_rule",
+    "scale_bar"
+   ],
+   "params": {
+    "base": [
+     0.6,
+     0.61,
+     0.63
+    ],
+    "metallic": 1,
+    "roughness": 0.32,
+    "anisotropy": 0.6,
+    "procs": [
+     {
+      "type": "ruler",
+      "axis": [
+       1,
+       0,
+       0
+      ],
+      "across": [
+       0,
+       0,
+       1
+      ],
+      "unit": 0.001,
+      "tick": 0.004,
+      "line_width": 0.00018
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "slab"
+  },
+  "hazard_stripes": {
+   "doc": "yellow/black diagonal hazard paint with light wear",
+   "tags": [
+    "pattern",
+    "paint",
+    "safety"
+   ],
+   "match": [
+    "hazard",
+    "caution_stripe",
+    "warning_stripe"
+   ],
+   "params": {
+    "base": [
+     0.9,
+     0.7,
+     0.02
+    ],
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "hazard",
+      "width": 0.02
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "stripes_red_white": {
+   "doc": "red and white barber / barrier stripes",
+   "tags": [
+    "pattern",
+    "paint"
+   ],
+   "match": [
+    "barrier_stripe",
+    "candy_stripe",
+    "red_white"
+   ],
+   "params": {
+    "base": [
+     0.85,
+     0.85,
+     0.82
+    ],
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "stripes",
+      "axis": [
+       1,
+       0,
+       1
+      ],
+      "width": 0.02,
+      "color": [
+       0.7,
+       0.03,
+       0.03
+      ]
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "halftone_dots": {
+   "doc": "white card with a black hexagonal halftone dot pattern",
+   "tags": [
+    "pattern",
+    "print"
+   ],
+   "match": [
+    "halftone",
+    "polka",
+    "dot_pattern",
+    "perforated_print"
+   ],
+   "params": {
+    "base": [
+     0.85,
+     0.85,
+     0.82
+    ],
+    "roughness": 0.6,
+    "procs": [
+     {
+      "type": "dots",
+      "spacing": 0.006,
+      "radius": 0.32,
+      "hex": 1
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "gradient_backdrop": {
+   "doc": "vertical charcoal-to-light-grey gradient backdrop (object Z from 0 to 1 m; edit start/end)",
+   "tags": [
+    "pattern",
+    "backdrop",
+    "stage"
+   ],
+   "match": [
+    "gradient_backdrop",
+    "backdrop_gradient"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "roughness": 0.8,
+    "procs": [
+     {
+      "type": "gradient",
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "start": 0,
+      "end": 1.0,
+      "color_a": [
+       0.03,
+       0.03,
+       0.035
+      ],
+      "color_b": [
+       0.7,
+       0.7,
+       0.72
+      ]
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "wireframe_clay": {
+   "doc": "grey clay with dark quad wireframe: shows mesh topology",
+   "tags": [
+    "debug",
+    "wireframe"
+   ],
+   "match": [
+    "wireframe",
+    "topology"
+   ],
+   "params": {
+    "base": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "roughness": 0.7,
+    "procs": [
+     {
+      "type": "wireframe_overlay",
+      "fill": [
+       0.62,
+       0.62,
+       0.6
+      ]
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "wireframe_glow": {
+   "doc": "see-through cage of glowing cyan edges (x-ray / blueprint look)",
+   "tags": [
+    "debug",
+    "wireframe",
+    "emissive"
+   ],
+   "match": [
+    "wire_glow",
+    "xray_wire",
+    "blueprint"
+   ],
+   "params": {
+    "base": [
+     0.01,
+     0.02,
+     0.03
+    ],
+    "roughness": 0.5,
+    "no_shadow": 1,
+    "procs": [
+     {
+      "type": "wireframe_overlay",
+      "color": [
+       0.1,
+       0.8,
+       1.0
+      ],
+      "emission": 4,
+      "fill_opacity": 0.12,
+      "fill": [
+       0.0,
+       0.03,
+       0.06
+      ],
+      "width_px": 1.5
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "debug_normals": {
+   "doc": "false-colour world-space normals (unlit)",
+   "tags": [
+    "debug"
+   ],
+   "match": [
+    "debug_normal",
+    "normal_debug"
+   ],
+   "params": {
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "procs": [
+     {
+      "type": "normal_debug"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "debug_curvature": {
+   "doc": "false-colour convex edges (green) and cavities (red), 2 mm probe (unlit)",
+   "tags": [
+    "debug"
+   ],
+   "match": [
+    "debug_curv",
+    "curvature_debug"
+   ],
+   "params": {
+    "base": [
+     0,
+     0,
+     0
+    ],
+    "procs": [
+     {
+      "type": "curvature_debug"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "label_sticker": {
+   "doc": "painted metal with a white paper label (border, heading, text lines) facing -Y at object origin; edit pos/normal/size",
+   "tags": [
+    "decal",
+    "label"
+   ],
+   "match": [
+    "^label",
+    "sticker",
+    "paper_label"
+   ],
+   "params": {
+    "base": [
+     0.12,
+     0.13,
+     0.15
+    ],
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "decal",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "size": [
+       0.06,
+       0.04
+      ]
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "slab"
+  },
+  "serial_plate": {
+   "doc": "black body with a riveted brass serial-number plate (digits from `seed`) facing -Y at object origin",
+   "tags": [
+    "decal",
+    "plate",
+    "metal"
+   ],
+   "match": [
+    "serial_plate",
+    "name_?plate",
+    "data_plate",
+    "id_plate"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.02,
+     0.022
+    ],
+    "roughness": 0.45,
+    "procs": [
+     {
+      "type": "decal",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "shape": 5,
+      "size": [
+       0.06,
+       0.03
+      ],
+      "color": [
+       0.78,
+       0.6,
+       0.25
+      ],
+      "color2": [
+       0.05,
+       0.04,
+       0.03
+      ],
+      "metallic": 1,
+      "roughness": 0.3,
+      "seed": 4521
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "slab"
+  },
+  "warning_sticker": {
+   "doc": "yellow warning triangle with exclamation mark on a grey surface, facing -Y at object origin",
+   "tags": [
+    "decal",
+    "label",
+    "safety"
+   ],
+   "match": [
+    "warning_sticker",
+    "warning_label",
+    "caution_label"
+   ],
+   "params": {
+    "base": [
+     0.35,
+     0.36,
+     0.38
+    ],
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "decal",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "shape": 3,
+      "size": [
+       0.05,
+       0.044
+      ],
+      "color": [
+       0.95,
+       0.75,
+       0.02
+      ],
+      "color2": [
+       0.02,
+       0.02,
+       0.02
+      ]
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "slab"
+  },
+  "barcode_label": {
+   "doc": "white barcode label facing -Y at object origin",
+   "tags": [
+    "decal",
+    "label"
+   ],
+   "match": [
+    "barcode",
+    "upc"
+   ],
+   "params": {
+    "base": [
+     0.5,
+     0.42,
+     0.3
+    ],
+    "roughness": 0.7,
+    "procs": [
+     {
+      "type": "decal",
+      "pos": [
+       0,
+       0,
+       0
+      ],
+      "normal": [
+       0,
+       -1,
+       0
+      ],
+      "shape": 9,
+      "size": [
+       0.06,
+       0.03
+      ],
+      "color": [
+       0.9,
+       0.9,
+       0.88
+      ]
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "slab"
+  },
+  "soap_bubble": {
+   "doc": "soap bubble: thin-walled film with swirling interference colours that thicken toward the bottom",
+   "tags": [
+    "thin_film",
+    "iridescent",
+    "glass"
+   ],
+   "match": [
+    "bubble",
+    "soap"
+   ],
+   "params": {
+    "base": [
+     1,
+     1,
+     1
+    ],
+    "transmission": 1,
+    "thin": 1,
+    "roughness": 0,
+    "ior": 1.33,
+    "procs": [
+     {
+      "type": "iridescent"
+     }
+    ]
+   },
+   "render_hints": {
+    "transmission_depth": 32,
+    "max_depth": 8,
+    "lights_reflect_visible": true
+   },
+   "swatch": "sphere"
+  },
+  "oil_slick": {
+   "doc": "dark wet surface with a rainbow oil film",
+   "tags": [
+    "thin_film",
+    "iridescent"
+   ],
+   "match": [
+    "oil_slick",
+    "oil_film",
+    "petrol"
+   ],
+   "params": {
+    "base": [
+     0.015,
+     0.015,
+     0.018
+    ],
+    "roughness": 0.03,
+    "ior": 1.33,
+    "specular": 1,
+    "procs": [
+     {
+      "type": "iridescent",
+      "thickness_min": 200,
+      "thickness_max": 700,
+      "scale": 40,
+      "drain": 0,
+      "film_ior": 1.6,
+      "tint_base": 0.0
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "titanium_heat_tint": {
+   "doc": "heat-anodised titanium: metal with gold-purple-blue oxide interference colours",
+   "tags": [
+    "metal",
+    "thin_film",
+    "iridescent"
+   ],
+   "match": [
+    "heat_tint",
+    "anodi[sz]ed_titanium",
+    "burnt_titanium",
+    "rainbow_metal"
+   ],
+   "params": {
+    "base": [
+     0.6,
+     0.57,
+     0.53
+    ],
+    "metallic": 1,
+    "roughness": 0.22,
+    "procs": [
+     {
+      "type": "iridescent",
+      "thickness_min": 25,
+      "thickness_max": 110,
+      "scale": 18,
+      "swirl": 0.4,
+      "drain": 0.7,
+      "film_ior": 2.4,
+      "tint_base": 0.85
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "holographic_foil": {
+   "doc": "holographic foil with shattered-cell rainbow diffraction",
+   "tags": [
+    "iridescent",
+    "foil",
+    "metal"
+   ],
+   "match": [
+    "hologra",
+    "holo_foil",
+    "diffraction"
+   ],
+   "params": {
+    "base": [
+     0.85,
+     0.85,
+     0.88
+    ],
+    "metallic": 1,
+    "roughness": 0.12,
+    "procs": [
+     {
+      "type": "holographic"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "holographic_linear": {
+   "doc": "linear rainbow diffraction foil (security strips, CD-like sheen)",
+   "tags": [
+    "iridescent",
+    "foil",
+    "metal"
+   ],
+   "match": [
+    "rainbow_foil",
+    "security_strip",
+    "\\bcd_surface"
+   ],
+   "params": {
+    "base": [
+     0.85,
+     0.85,
+     0.88
+    ],
+    "metallic": 1,
+    "roughness": 0.08,
+    "procs": [
+     {
+      "type": "holographic",
+      "pattern": 0,
+      "bands": 3.5
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "pearl_white": {
+   "doc": "white pearl: soft pink/green lustre with a cool edge colour",
+   "tags": [
+    "pearlescent",
+    "paint"
+   ],
+   "match": [
+    "pearl",
+    "nacre",
+    "mother_of_pearl"
+   ],
+   "params": {
+    "base": [
+     0.95,
+     0.92,
+     0.88
+    ],
+    "roughness": 0.3,
+    "clearcoat": 0.8,
+    "procs": [
+     {
+      "type": "pearlescent"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "pearlescent_flip_paint": {
+   "doc": "colour-flip car paint: teal face-on turning purple at grazing angles, with mica sparkle",
+   "tags": [
+    "pearlescent",
+    "paint",
+    "automotive"
+   ],
+   "match": [
+    "flip_paint",
+    "chameleon",
+    "colou?r_shift"
+   ],
+   "params": {
+    "base": [
+     0.02,
+     0.3,
+     0.3
+    ],
+    "roughness": 0.35,
+    "metallic": 0.6,
+    "clearcoat": 1,
+    "procs": [
+     {
+      "type": "pearlescent",
+      "color_face": [
+       0.02,
+       0.32,
+       0.3
+      ],
+      "color_edge": [
+       0.35,
+       0.05,
+       0.5
+      ],
+      "power": 1.5,
+      "lustre": 0.2,
+      "flakes": 0.3
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "mirror_ball": {
+   "doc": "disco mirror ball: flat mirror tiles in rows around the object's centre",
+   "tags": [
+    "mirror",
+    "metal",
+    "special"
+   ],
+   "match": [
+    "mirror_ball",
+    "disco"
+   ],
+   "params": {
+    "base": [
+     0.92,
+     0.92,
+     0.94
+    ],
+    "metallic": 1,
+    "roughness": 0.02,
+    "procs": [
+     {
+      "type": "mirror_ball"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "glitter_gold": {
+   "doc": "gold glitter in a dark binder: sparkles under small lights",
+   "tags": [
+    "glitter",
+    "metal",
+    "special"
+   ],
+   "match": [
+    "glitter",
+    "sparkle"
+   ],
+   "params": {
+    "base": [
+     0.12,
+     0.08,
+     0.03
+    ],
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "glitter"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "glitter_holographic": {
+   "doc": "silver craft glitter with rainbow flakes",
+   "tags": [
+    "glitter",
+    "iridescent",
+    "special"
+   ],
+   "match": [
+    "glitter_holo",
+    "rainbow_glitter"
+   ],
+   "params": {
+    "base": [
+     0.08,
+     0.08,
+     0.09
+    ],
+    "roughness": 0.5,
+    "procs": [
+     {
+      "type": "glitter",
+      "color": [
+       0.9,
+       0.9,
+       0.92
+      ],
+      "hue_variation": 1.0,
+      "coverage": 0.75
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  },
+  "retroreflective_tape": {
+   "doc": "white retro-reflective safety sheeting with honeycomb cells: lights up when lit from near the camera",
+   "tags": [
+    "special",
+    "safety"
+   ],
+   "match": [
+    "retro_?reflect",
+    "reflective_tape",
+    "hi_?vis"
+   ],
+   "params": {
+    "base": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "roughness": 0.4,
+    "procs": [
+     {
+      "type": "retroreflector"
+     }
+    ]
+   },
+   "render_hints": {},
+   "swatch": "sphere"
+  }
+ }
+}

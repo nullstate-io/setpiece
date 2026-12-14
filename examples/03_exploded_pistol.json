@@ -1,0 +1,11 @@
+// Exploded view with explicit per-part offsets (metres, model space). Regexes match node names.
+// Use "explode": "auto" to take the offsets from the model's manifest.json (explode_hints) or push parts radially.
+{
+  "subject": "models/samples/m1911.glb",
+  "shot": "exploded",
+  "explode": {"amount": 1.0, "groups": {"slide|.*sight": [0, 0, 0.05], "barrel|bushing|plug": [0.06, 0, 0.02],
+                                        "grip_left": [0, 0.04, 0], "grip_right": [0, -0.04, 0], "mag_.*": [0, 0, -0.05]}},
+  "materials": {"walnut": {"preset": "walnut_oiled", "override": {"roughness": 0.35}}},
+  "quality": "draft",
+  "output": "out/ex_m1911_exploded.png"
+}

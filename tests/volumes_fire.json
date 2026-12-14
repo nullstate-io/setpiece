@@ -1,0 +1,175 @@
+{
+ "render": {
+  "width": 480,
+  "height": 320,
+  "spp": 12,
+  "max_depth": 4,
+  "denoise": "auto"
+ },
+ "camera": {
+  "pos": [
+   0.42,
+   -0.62,
+   0.12
+  ],
+  "target": [
+   0.09,
+   0,
+   0.04
+  ],
+  "fov": 30
+ },
+ "materials": [
+  {
+   "name": "floor",
+   "base": [
+    0.22,
+    0.22,
+    0.24
+   ],
+   "roughness": 0.5
+  },
+  {
+   "name": "dark",
+   "base": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "roughness": 0.7
+  }
+ ],
+ "models": [
+  {
+   "file": "models/samples/m1911.glb"
+  }
+ ],
+ "primitives": [
+  {
+   "type": "plane",
+   "pos": [
+    0.086,
+    0,
+    -0.0216
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "material": "floor"
+  }
+ ],
+ "lights": [
+  {
+   "type": "rect",
+   "pos": [
+    0.5,
+    -0.4,
+    0.5
+   ],
+   "target": [
+    0.1,
+    0,
+    0.05
+   ],
+   "size": [
+    0.4,
+    0.4
+   ],
+   "power": 1.5
+  },
+  {
+   "type": "sphere",
+   "name": "fire_light",
+   "pos": [
+    -0.09,
+    -0.06,
+    0.032740000000000005
+   ],
+   "radius": 0.012584000000000001,
+   "color": [
+    1.0,
+    0.48,
+    0.14
+   ],
+   "power": 0.4946666969340842,
+   "camera_visible": false,
+   "reflect_visible": false
+  }
+ ],
+ "env": {
+  "type": "color",
+  "color": [
+   0.01,
+   0.012,
+   0.016
+  ]
+ },
+ "volumes": [
+  {
+   "type": "procedural",
+   "shape": "flame",
+   "name": "fire_flame",
+   "center": [
+    -0.09,
+    -0.06,
+    -0.0216
+   ],
+   "size": [
+    0.07865000000000001,
+    0.07865000000000001,
+    0.14300000000000002
+   ],
+   "seed": 1,
+   "time": 0.0,
+   "wind": [
+    0.0,
+    0.0
+   ],
+   "density": 12.714558169103622,
+   "albedo": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "temperature": 1900.0,
+   "emission_strength": 108.66122237275006,
+   "turbulence": 0.7,
+   "resolution": 72,
+   "emission_visibility": "camera"
+  },
+  {
+   "type": "procedural",
+   "shape": "sphere_puff",
+   "name": "fire_glow",
+   "center": [
+    -0.09,
+    -0.06,
+    0.04275
+   ],
+   "size": [
+    0.45760000000000006,
+    0.45760000000000006,
+    0.45760000000000006
+   ],
+   "seed": 8,
+   "density": 0.7648601398601397,
+   "albedo": [
+    1.0,
+    0.9,
+    0.8
+   ],
+   "g": 0.2,
+   "turbulence": 0.4,
+   "resolution": 32
+  }
+ ],
+ "post": {
+  "exposure": 0.0,
+  "tonemap": "filmic"
+ },
+ "output": {
+  "image": "out/volumes_fire.png",
+  "stats": "out/volumes_fire.stats.json"
+ }
+}

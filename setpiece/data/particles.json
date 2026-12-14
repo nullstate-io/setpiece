@@ -1,0 +1,348 @@
+{
+ "doc": "Particle effect presets of setpiece.particles.build_effect(name, center, radius, out_dir, seed=1, time=None, **options). center/radius = bounding sphere of the subject (metres, Z up). Returns {particles, materials, volumes, notes, count}.",
+ "common_options": {
+  "count": "number of particles (each preset has its own default); `amount` multiplies it",
+  "amount": "density multiplier on the default count (default 1)",
+  "size": "multiplier on the default particle size (default 1)",
+  "ground_z": "height of the ground plane in metres (default: center.z - radius)",
+  "spread": "multiplier on the default horizontal extent of the effect (default 1)",
+  "shutter": "exposure time in seconds used for motion-blur streaks (default 1/60; 0 = frozen)",
+  "min_pixels": "sub-pixel anti-aliasing radius passed to the core (default 0.4)"
+ },
+ "effects": {
+  "dust_motes": {
+   "doc": "Dust motes floating in the air around the subject with slow Brownian drift: the museum light-shaft look. Only motes inside a light beam read; pass `beam` to keep just those. Use a dark background and a hard key/spot light.",
+   "options": {
+    "beam": "optional {\"pos\": [x,y,z], \"target\": [x,y,z], \"cone\": degrees}: keep only motes inside this light cone",
+    "box": "half-size of the dust volume in subject radii (default 2.2)",
+    "fibers": "fraction that are short lint fibres (default 0.06)",
+    "soft": "fraction rendered as large, faint out-of-focus discs (default 0.05; 0 = none)",
+    "albedo": "dust colour (default [0.9, 0.86, 0.8])"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "lighting": "one hard spot / narrow rect from the side or back; pass the same {pos, target, cone} as option `beam`",
+    "stage": "dark stage and environment (seamless_black / seamless_charcoal / gloss_black, environment black) and a low key",
+    "pairs_with": "{\"type\": \"haze\", \"density\": 0.6-1.0} makes the beam itself visible",
+    "camera": "optional view.fstop <= 2.8 turns near/far motes into soft discs"
+   }
+  },
+  "dust_settled": {
+   "doc": "Fine dust and lint settled on the up-facing surfaces of a model (opt `mesh` = GLB path) or on the ground around it.",
+   "options": {
+    "mesh": "GLB path of the model to dust (same file as in the scene); omit to dust the ground",
+    "mesh_transform": "row-major 4x4 if the model is transformed in the scene (default: the mesh is shifted vertically onto `ground_z` when that is given)",
+    "albedo": "dust colour (default [0.62, 0.58, 0.52])",
+    "fibers": "fraction of lint fibres (default 0.08)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "options": "`mesh` = the subject GLB (else the dust lies on the ground)",
+    "lighting": "raking light; dust is a matte veil and reads on dark, glossy materials"
+   }
+  },
+  "sparks": {
+   "doc": "Burst of incandescent sparks from a point: gravity, ground bounces, blackbody cooling (white-yellow to deep red), tapered motion-blur streaks; the sparks light nearby surfaces through proxy lights.",
+   "options": {
+    "origin": "emission point [x,y,z] (default: sparks = on the floor in front-right of the subject; grinder/welding = subject centre)",
+    "speed": "multiplier on launch speed (default 1)",
+    "gravity": "m/s^2 downward (default 9.81)",
+    "duration": "seconds over which sparks are emitted from t=0",
+    "temperature": "initial temperature in kelvin (colour cools toward ~900 K over each spark's life)",
+    "brightness": "multiplier on emitted radiance (default 1)",
+    "emit_lights": "proxy point lights so the sparks light the scene (0 = off)",
+    "light_scale": "multiplier on the proxy light intensity (default 1 = physically consistent with the streak brightness)",
+    "bounce": "ground restitution 0..1",
+    "trail": "streak exposure in shutter times (default 2.7 sparks / 1.6 grinder: streak length = speed x shutter x trail; 0 = frozen dots)"
+   },
+   "default_time": 0.22,
+   "needs": {
+    "stage": "dark stage and environment (seamless_black / seamless_charcoal / gloss_black, environment black) and a low key",
+    "quality": "any; with the built-in denoiser (draft/standard) the streaks are composited analytically and stay thin; `final` (OIDN) needs >= 24 spp",
+    "look": "post bloom ~0.3 adds glow",
+    "options": "`origin` = contact point (default: on the floor in front-right of the subject)"
+   }
+  },
+  "grinder_sparks": {
+   "doc": "Directional shower of grinding sparks from a nozzle point: narrow fast cone, long streaks, bouncing off the ground.",
+   "options": {
+    "origin": "emission point [x,y,z] (default: sparks = on the floor in front-right of the subject; grinder/welding = subject centre)",
+    "speed": "multiplier on launch speed (default 1)",
+    "gravity": "m/s^2 downward (default 9.81)",
+    "duration": "seconds over which sparks are emitted from t=0",
+    "temperature": "initial temperature in kelvin (colour cools toward ~900 K over each spark's life)",
+    "brightness": "multiplier on emitted radiance (default 1)",
+    "emit_lights": "proxy point lights so the sparks light the scene (0 = off)",
+    "light_scale": "multiplier on the proxy light intensity (default 1 = physically consistent with the streak brightness)",
+    "bounce": "ground restitution 0..1",
+    "trail": "streak exposure in shutter times (default 2.7 sparks / 1.6 grinder: streak length = speed x shutter x trail; 0 = frozen dots)",
+    "direction": "shower direction (default [1, -0.35, -0.2])",
+    "cone": "half-angle of the shower in degrees (default 11)"
+   },
+   "default_time": 1.0,
+   "needs": {
+    "stage": "dark stage and environment (seamless_black / seamless_charcoal / gloss_black, environment black) and a low key",
+    "options": "`origin` + `direction` = contact point and throw direction",
+    "look": "post bloom ~0.3"
+   }
+  },
+  "welding_sparks": {
+   "doc": "alias of `grinder_sparks`: Directional shower of grinding sparks from a nozzle point: narrow fast cone, long streaks, bouncing off the ground.",
+   "options": {
+    "origin": "emission point [x,y,z] (default: sparks = on the floor in front-right of the subject; grinder/welding = subject centre)",
+    "speed": "multiplier on launch speed (default 1)",
+    "gravity": "m/s^2 downward (default 9.81)",
+    "duration": "seconds over which sparks are emitted from t=0",
+    "temperature": "initial temperature in kelvin (colour cools toward ~900 K over each spark's life)",
+    "brightness": "multiplier on emitted radiance (default 1)",
+    "emit_lights": "proxy point lights so the sparks light the scene (0 = off)",
+    "light_scale": "multiplier on the proxy light intensity (default 1 = physically consistent with the streak brightness)",
+    "bounce": "ground restitution 0..1",
+    "trail": "streak exposure in shutter times (default 2.7 sparks / 1.6 grinder: streak length = speed x shutter x trail; 0 = frozen dots)",
+    "direction": "shower direction (default [1, -0.35, -0.2])",
+    "cone": "half-angle of the shower in degrees (default 11)"
+   },
+   "default_time": 1.0,
+   "alias_of": "grinder_sparks",
+   "needs": {
+    "stage": "dark stage and environment (seamless_black / seamless_charcoal / gloss_black, environment black) and a low key",
+    "options": "`origin` + `direction` = contact point and throw direction",
+    "look": "post bloom ~0.3"
+   }
+  },
+  "embers": {
+   "doc": "Glowing embers rising on warm air with turbulence and flicker, a few with short streaks.",
+   "options": {
+    "temperature": "kelvin (default 1500)",
+    "brightness": "emission multiplier",
+    "rise": "rise speed multiplier",
+    "emit_lights": "proxy lights (default 6)",
+    "light_scale": "multiplier on the proxy light intensity (default 0.25)",
+    "height": "column height in radii (default 4)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "stage": "dark stage and environment (seamless_black / seamless_charcoal / gloss_black, environment black) and a low key",
+    "pairs_with": "fire, smoke_puffs",
+    "look": "post bloom ~0.2"
+   }
+  },
+  "rain": {
+   "doc": "Heavy rain: slanted refractive motion-blur streaks plus splash crowns (rings of thrown droplets) on the ground plane.",
+   "options": {
+    "wind": "horizontal wind velocity [vx, vy, 0] m/s slanting the rain",
+    "speed": "fall-speed multiplier",
+    "height": "height of the rain volume in radii (default 6)",
+    "opacity": "streak opacity multiplier (default 1)",
+    "glow": "faint self-illumination of streaks, splashes and ripples so rain reads under any lighting (default 0.45; 0 = purely refractive, needs a back light)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "lighting": "none required (streaks carry a faint `glow`); a back / rim light adds sparkle. On gloss_black use spot or sun lights, not rect lights: a rect light mirrors in the wet floor as a hard white rectangle",
+    "stage": "gloss_black (wet ground: splash crowns and ripple rings read) or seamless_charcoal",
+    "camera": "shutter option = streak length (default 1/60 s)"
+   }
+  },
+  "drizzle": {
+   "doc": "Light drizzle: many fine, slower, shorter streaks and small splashes.",
+   "options": {
+    "wind": "horizontal wind velocity [vx, vy, 0] m/s slanting the rain",
+    "speed": "fall-speed multiplier",
+    "height": "height of the rain volume in radii (default 6)",
+    "opacity": "streak opacity multiplier (default 1)",
+    "glow": "faint self-illumination of streaks, splashes and ripples so rain reads under any lighting (default 0.45; 0 = purely refractive, needs a back light)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "lighting": "none required (streaks carry a faint `glow`); a back / rim light adds sparkle. On gloss_black use spot or sun lights, not rect lights: a rect light mirrors in the wet floor as a hard white rectangle",
+    "stage": "gloss_black (wet ground: splash crowns and ripple rings read) or seamless_charcoal",
+    "camera": "shutter option = streak length (default 1/60 s)"
+   }
+  },
+  "droplets": {
+   "doc": "Condensation beads / water droplets on a surface: non-overlapping hemispherical water drops with a natural size distribution (many tiny, few large). On a model via opt `mesh`, otherwise on the subject's bounding sphere or the ground.",
+   "options": {
+    "mesh": "GLB path of the model to wet (same file as in the scene)",
+    "mesh_transform": "row-major 4x4 if the model is transformed in the scene (default: the mesh is shifted vertically onto `ground_z` when that is given)",
+    "on": "\"mesh\" (default when mesh given), \"sphere\" (bounding sphere of the subject) or \"ground\"",
+    "coverage": "0..1 wetness: scales drop count and size (default 0.5)",
+    "up_bias": "0 = all around (condensation), 0.6 = default, 2 = mostly on up-facing surfaces (rain beads)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "camera": "macro framing: view.fill >= 0.9 or shot macro (beads are 1-10 mm on a 0.3 m subject)",
+    "options": "`mesh` = the subject GLB, else the beads sit on its bounding sphere",
+    "lighting": "a large soft source or strip lights give each bead a highlight"
+   }
+  },
+  "bubbles": {
+   "doc": "Floating soap bubbles: thin-walled iridescent spheres of varied size drifting upward with a gentle wobble.",
+   "options": {
+    "material": "name of an existing scene material to use instead of the built-in soap film",
+    "rise": "rise speed multiplier",
+    "height": "volume height in radii (default 3.5)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "lighting": "strip lights or a bright environment to reflect in the film",
+    "stage": "dark"
+   }
+  },
+  "snow": {
+   "doc": "Falling snowflakes (soft flat flakes with drift and tumble, slight motion blur) plus flakes settled on the ground or on a model (opt `mesh`).",
+   "options": {
+    "wind": "wind velocity [vx, vy, 0] m/s",
+    "speed": "fall speed multiplier",
+    "settled": "fraction already settled (default 0.45)",
+    "mesh": "GLB path: settle flakes on its up-facing surfaces",
+    "height": "volume height in radii (default 4.5)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "lighting": "back light plus a weak front fill",
+    "stage": "seamless_charcoal or a dark set"
+   }
+  },
+  "confetti": {
+   "doc": "Paper and foil confetti: small coloured rectangles tumbling down, some already on the ground.",
+   "options": {
+    "colors": "list of [r,g,b] colours (default: festive palette)",
+    "foil": "fraction of metallic foil pieces (default 0.3)",
+    "settled": "fraction on the ground (default 0.35)",
+    "wind": "wind velocity",
+    "speed": "fall speed multiplier",
+    "mesh": "GLB path: settle pieces on its up-facing surfaces",
+    "height": "volume height in radii"
+   },
+   "default_time": 0.0
+  },
+  "petals": {
+   "doc": "Falling flower petals (thin ellipses, pink-white by default) fluttering down, some settled on the ground.",
+   "options": {
+    "colors": "list of [r,g,b] petal colours",
+    "settled": "fraction on the ground (default 0.4)",
+    "wind": "wind velocity",
+    "speed": "fall speed multiplier",
+    "mesh": "GLB path: settle on its up-facing surfaces",
+    "height": "volume height in radii"
+   },
+   "default_time": 0.0
+  },
+  "leaves": {
+   "doc": "alias of `petals`: Falling flower petals (thin ellipses, pink-white by default) fluttering down, some settled on the ground.",
+   "options": {
+    "colors": "list of [r,g,b] petal colours",
+    "settled": "fraction on the ground (default 0.4)",
+    "wind": "wind velocity",
+    "speed": "fall speed multiplier",
+    "mesh": "GLB path: settle on its up-facing surfaces",
+    "height": "volume height in radii"
+   },
+   "default_time": 0.0,
+   "alias_of": "petals"
+  },
+  "debris": {
+   "doc": "Stone or metal chips and grit resting on the ground around the subject: power-law sizes, denser close to the subject.",
+   "options": {
+    "kind": "\"stone\" (default), \"metal\" (bright swarf) or \"wood\"",
+    "color": "override chip colour [r,g,b]",
+    "inner": "keep-out radius in subject radii (default 0.5)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "options": "`ground_z` is set to the stage floor by `setpiece render`; pass it yourself through setpiece.particles.build_effect",
+    "camera": "view.elevation >= 15 shows the floor"
+   }
+  },
+  "chips": {
+   "doc": "alias of `debris`: Stone or metal chips and grit resting on the ground around the subject: power-law sizes, denser close to the subject.",
+   "options": {
+    "kind": "\"stone\" (default), \"metal\" (bright swarf) or \"wood\"",
+    "color": "override chip colour [r,g,b]",
+    "inner": "keep-out radius in subject radii (default 0.5)"
+   },
+   "default_time": 0.0,
+   "alias_of": "debris",
+   "needs": {
+    "options": "`ground_z` is set to the stage floor by `setpiece render`; pass it yourself through setpiece.particles.build_effect",
+    "camera": "view.elevation >= 15 shows the floor"
+   }
+  },
+  "sand_grains": {
+   "doc": "A thin patchy layer of sand grains on the ground around the subject (mixed quartz, tan and dark grains).",
+   "options": {
+    "color": "main grain colour (default warm tan)",
+    "inner": "keep-out radius in subject radii (default 0)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "camera": "view.elevation >= 20, view.fill >= 0.6: grains are ~1 % of the subject radius",
+    "stage": "a floor that contrasts with tan sand (bench_dark, concrete_floor)"
+   }
+  },
+  "scatter": {
+   "doc": "Generic scatter of small spheres or capsules resting on the ground around the subject (beads, pellets, seeds, ball bearings).",
+   "options": {
+    "shape": "\"sphere\" (default) or \"capsule\"",
+    "radius": "object radius in metres (default 0.02 x subject radius)",
+    "length": "capsule length in radii of the object (default 3)",
+    "color": "[r,g,b] or list of colours",
+    "material": "core material dict (default glossy plastic) or the name of a scene material",
+    "variation": "relative size variation (default 0.15)",
+    "inner": "keep-out radius in subject radii (default 1)"
+   },
+   "default_time": 0.0
+  },
+  "bokeh_lights": {
+   "doc": "Out-of-focus background lights (fairy lights, city lights) behind the subject. Default mode `discs` places large soft translucent glowing discs directly, so it works with ANY camera and in front of seamless backdrops; mode `bulbs` places small bright bulbs far behind the subject for a real shallow-depth-of-field lens (view.fstop <= 2.8 or view.dof \"shallow\") to defocus.",
+   "options": {
+    "mode": "\"discs\" (default: ready-made bokeh discs, no depth of field needed) or \"bulbs\" (small bulbs; needs view.fstop <= 2.8 and a stage without a near backdrop, e.g. gloss_black)",
+    "camera": "camera position [x,y,z] (default: in front of the subject at -Y); lights are placed on the far side of the subject from it. Pass it when the view azimuth is beyond ~45 degrees",
+    "colors": "list of [r,g,b] light colours (default warm white, amber, a few cool)",
+    "brightness": "emission multiplier",
+    "distance": "distance behind the subject in radii (default: discs 3.3 = in front of a seamless sweep; bulbs 9)",
+    "strings": "bulbs mode: arrange lights along sagging strings instead of at random (default true)",
+    "emit_lights": "proxy lights that carry their illumination of the scene noise-free (default: discs 0, bulbs 4)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "camera": "mode discs (default): none. mode bulbs: view.fstop <= 2.8 or view.dof \"shallow\", focal_mm >= 85, focus on the subject",
+    "stage": "mode discs: any (discs sit in front of a seamless sweep). mode bulbs: gloss_black or none (a seamless backdrop hides the bulbs)",
+    "options": "`camera` = camera position when the view azimuth is beyond ~45 degrees of the default front (-Y)",
+    "lighting": "low key; the discs should be the brightest background element"
+   }
+  },
+  "fireflies": {
+   "doc": "A loose swarm of fireflies: tiny yellow-green lights wandering around the subject, pulsing, with short curved light trails.",
+   "options": {
+    "color": "glow colour (default [0.75, 1.0, 0.25])",
+    "brightness": "emission multiplier",
+    "emit_lights": "proxy lights (default 8)",
+    "light_scale": "multiplier on the proxy light intensity (default 0.2)",
+    "height": "swarm height in radii (default 2.5)"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "lighting": "dusk: rig `moonlight` or a dim blue environment; bright studio light hides them",
+    "stage": "seamless_charcoal or an outdoor set"
+   }
+  },
+  "smoke_puffs": {
+   "doc": "Soft smoke / steam puffs handed to the volume renderer as a density grid (no particle primitives): a few billowing blobs drifting upward.",
+   "options": {
+    "puffs": "number of puffs (default 7)",
+    "wind": "sideways drift [x, y, 0] in radii per unit of puff age (default [0.6, 0.15, 0])",
+    "resolution": "grid cells along the longest axis (default 56)",
+    "density": "multiplier on the peak extinction (default 1 = 3.6/radius per metre)",
+    "albedo": "scattering colour (default [0.8, 0.8, 0.82])",
+    "origin": "where the smoke starts (default: top of the subject)",
+    "rise": "rise speed multiplier"
+   },
+   "default_time": 0.0,
+   "needs": {
+    "lighting": "back / side light: smoke reads against the light on a dark background",
+    "stage": "dark stage and environment (seamless_black / seamless_charcoal / gloss_black, environment black) and a low key"
+   }
+  }
+ }
+}
