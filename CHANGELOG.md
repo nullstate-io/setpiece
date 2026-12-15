@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-12-15)
 
 Setpiece now builds, passes its tests and is benchmarked on macOS on Apple silicon (Mac Studio, M5 Max).
 
