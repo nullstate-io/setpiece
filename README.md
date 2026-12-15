@@ -16,12 +16,25 @@ python3 -m setpiece quick models/m16/m16.glb --out out/m16.png
  "image": "/abs/out/m16.png", "size": [900, 600], "qa": {"ok": true, "score": 97, "issues": []}}
 ```
 
-Everything on this page was rendered by Setpiece on two CPU cores.
+## Examples of the finished product
+
+Every picture here was rendered by Setpiece on two CPU cores, from the example models and scene files in this
+repository. The file under each picture is the scene that made it: `python3 -m setpiece render <that file>`.
 
 | | |
 |---|---|
-| ![Section through the lens and body](docs/images/camera_section.jpg) | ![The M16A1 display model exploded into 100 parts](docs/images/m16_exploded.jpg) |
-| ![Marble bust](docs/images/bust_hero.jpg) | ![M16A1 display model](docs/images/m16_hero.jpg) |
+| ![Section through the lens and body](docs/images/camera_section.jpg) | ![Top plate and rear display](docs/images/camera_top_plate.jpg) |
+| A cut through nine glass elements, the shutter and the sensor<br>[`scenes/camera/section.json`](scenes/camera/section.json) | Engraved dials, knurling and a lit display<br>[`scenes/camera/top_plate.json`](scenes/camera/top_plate.json) |
+| ![M16A1 display model](docs/images/m16_hero.jpg) | ![The M16A1 display model exploded into 100 parts](docs/images/m16_exploded.jpg) |
+| Low-key hero shot on a gloss floor<br>[`scenes/m16/hero.json`](scenes/m16/hero.json) | The same model as 100 separate parts<br>[`scenes/m16/exploded.json`](scenes/m16/exploded.json) |
+
+| | | |
+|---|---|---|
+| ![Marble bust](docs/images/bust_hero.jpg) | ![Marble bust, close](docs/images/bust_face.jpg) | ![Marble bust in the museum gallery set](docs/images/bust_gallery.jpg) |
+| Marble with subsurface scattering<br>[`scenes/bust/hero.json`](scenes/bust/hero.json) | Tool marks and veins up close<br>[`scenes/bust/face_closeup.json`](scenes/bust/face_closeup.json) | A built set with haze and a light shaft<br>[`scenes/bust/gallery.json`](scenes/bust/gallery.json) |
+
+The picture at the top is [`scenes/camera/hero.json`](scenes/camera/hero.json). More in the
+[gallery](docs/GALLERY.md); the models are described in [`models/`](models/README.md).
 
 ## Quick start
 
@@ -136,16 +149,22 @@ buffers, which the QA pass measures. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 
 The tool documents itself: `python3 -m setpiece spec` and `python3 -m setpiece spec <topic>`.
 
-## Showcase models
+## Example models
 
-The models are in the git repository only. The release archives contain the tool without them: any GLB of your own
-works, and `python3 tests/pkg_sample_model.py out/sample/setpiece_sample.glb` writes a small test object.
+The models in [`models/`](models/README.md) are examples, there to show what the tool produces and to give you
+something to render in the first minute. Each comes with the script that generated it.
 
+| model | what it is | render it |
+|---|---|---|
+| [`models/camera_body`](models/camera_body) + [`models/camera_lens`](models/camera_lens) | an original rangefinder camera: 108 body parts, a 67-part lens with nine glass elements and a ten-blade iris | `python3 -m setpiece render scenes/camera/hero.json` |
+| [`models/m16`](models/m16) | an M16A1 display model in 100 parts | `python3 -m setpiece render scenes/m16/hero.json` |
+| `models/bust_a`, `models/bust_b` | two marble busts of about two million triangles each; fetched with `sh scripts/fetch_models.sh` | `python3 -m setpiece render scenes/bust/hero.json` |
+| [`models/samples`](models/samples) | five small objects for trying things: pistol, cat statue, plain bust, car, bat | `python3 -m setpiece quick models/samples/cat.glb` |
 
-`models/` holds the models used on this page, each with the script that generated it: an M16A1 display model in 100
-parts, an original rangefinder camera with a nine-element lens, and sample objects. The two marble busts are 40 to 50 MB each and live on
-the `models` branch; `sh scripts/fetch_models.sh` downloads them. The camera is an original design under an invented name; the rifle is a
-display model without internal mechanism. See [`NOTICE.md`](NOTICE.md).
+The camera is an original design under an invented name, and the rifle is a display model without internal
+mechanism; see [`NOTICE.md`](NOTICE.md). The models are in the git repository only. The release archives contain
+the tool without them: any GLB of your own works, and `python3 tests/pkg_sample_model.py out/sample/setpiece_sample.glb`
+writes a small test object.
 
 ## Tests
 
