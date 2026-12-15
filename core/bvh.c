@@ -4,10 +4,10 @@
  *            parallel with a small task queue, then collapsed into an 8-wide BVH (largest-area child opened first).
  * Layout:    N8 = SoA bounds of 8 children (256 B, 64-byte aligned); every leaf is exactly one T8 block of up to
  *            8 triangles stored SoA (three vertices each), so a leaf is one 8-wide triangle test.
- * Traverse:  AVX2/FMA: 8 child slabs per step, hit children pushed with their entry distance and sorted so the
+ * Traverse:  AVX2/FMA (x86-64) or NEON (ARM64, through sp_neon8.h): 8 child slabs per step, hit children pushed with their entry distance and sorted so the
  *            nearest is visited first, popped entries culled against the current closest hit.
  *            sp_occluded has its own any-hit loop (no ordering, leaves tested as soon as they are seen, early out).
- *            Without AVX2 the same structure is traversed with scalar loops over the 8 lanes.
+ *            Without AVX2 or NEON the same structure is traversed with scalar loops over the 8 lanes.
  * Robust:    the triangle test is the Pluecker edge-function form on origin-relative vertices. The edge function of
  *            a shared edge is computed from bit-identical operands in both triangles, so it is exactly antisymmetric:
  *            a ray can never slip between two triangles that share an edge (no light leaks, no holes). t is derived
@@ -33,6 +33,7 @@
 #if defined(__SSE2__) || defined(__AVX2__)
 #include <immintrin.h>
 #endif
+#include "sp_neon8.h"      /* ARM64: defines SP_NEON8 and the 8-wide operations the AVX2 kernel below is written in */
 #if defined(__clang__)
 #pragma STDC FP_CONTRACT OFF
 #endif
@@ -422,7 +423,7 @@ static inline int ctz32(unsigned m) {
 #endif
 }
 
-#if defined(__AVX2__)
+#if defined(__AVX2__) || defined(SP_NEON8) /* ---------------- 8-wide kernels: AVX2, or NEON through sp_neon8.h ---------------- */
 typedef struct {
     __m256 ox, oy, oz, dx, dy, dz, inx, iny, inz, ifx, ify, ifz, tn0, idd, ktol;
     __m256 onx, ony, onz, ofx, ofy, ofz; /* origin shifted toward / away from the travel direction by the pad */
@@ -460,7 +461,7 @@ static inline unsigned node_hits(const N8 *n, const RayK *r, float tmax, float *
     return (unsigned)_mm256_movemask_ps(_mm256_cmp_ps(tn, tf, _CMP_LE_OQ));
 }
 
-#if defined(__FMA__)
+#if defined(__FMA__) || defined(SP_NEON8)
 #define MSUB(a, b, c) _mm256_fmsub_ps((a), (b), (c))
 #define MADD(a, b, c) _mm256_fmadd_ps((a), (b), (c))
 #else

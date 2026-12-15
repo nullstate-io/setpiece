@@ -6,7 +6,7 @@ SRC = main.c scene.c mesh.c bvh.c bsdf.c procs.c procs_surface.c procs_organic.c
 OBJ = $(patsubst %.c,$(B)/obj/%.o,$(SRC))
 $(B)/setpiece_core: $(OBJ)
 	$(CC) $(CFLAGS) -o $@ $(OBJ) $(LDLIBS_EXTRA) -lm -pthread
-$(B)/obj/%.o: %.c setpiece.h sp_math.h sp_noise.h sp_procs.h
+$(B)/obj/%.o: %.c setpiece.h sp_math.h sp_noise.h sp_procs.h sp_neon8.h
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(CFLAGS_EXTRA) -c $< -o $@
 clean:

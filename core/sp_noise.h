@@ -5,6 +5,7 @@
 #ifdef __AVX2__
 #include <immintrin.h>
 #endif
+#include "sp_neon8.h"      /* ARM64: defines SP_NEON8 (and includes arm_neon.h) unless -DSETPIECE_NO_NEON */
 
 static inline uint32_t sp_hash_u(uint32_t x) { x ^= x >> 16; x *= 0x7feb352dU; x ^= x >> 15; x *= 0x846ca68bU; x ^= x >> 16; return x; }
 static inline uint32_t sp_hash3i(int x, int y, int z) { return sp_hash_u((uint32_t)x * 0x8da6b343U ^ sp_hash_u((uint32_t)y * 0xd8163841U ^ sp_hash_u((uint32_t)z * 0xcb1ab31fU))); }
@@ -18,7 +19,8 @@ static inline float sp_grad(uint32_t h, float x, float y, float z) {
     return ((h & 1) ? -u : u) + ((h & 2) ? -v : v);
 }
 /* The lattice hash is nested, H(x ^ H(y ^ H(z))): the z part has 2 distinct values and the y part 4 for the 8 cell
- * corners, so 14 hash rounds do the work of 24. With AVX2 the 8 outer rounds and the 8 gradients are one vector each.
+ * corners, so 14 hash rounds do the work of 24. With AVX2 the 8 outer rounds and the 8 gradients are one vector each;
+ * with NEON (ARM64) they are two 4-lane vectors.
  * Both paths return the same value as the plain 8 x sp_grad(sp_hash3i(..)) formulation (to float rounding). */
 static inline float sp_noise3(v3 p) {
     float fx = floorf(p.x), fy = floorf(p.y), fz = floorf(p.z);
@@ -46,6 +48,27 @@ static inline float sp_noise3(v3 p) {
     gu = _mm256_xor_ps(gu, _mm256_castsi256_ps(_mm256_slli_epi32(h, 31)));                                                  /* (h & 1) ? -u : u */
     gv = _mm256_xor_ps(gv, _mm256_castsi256_ps(_mm256_slli_epi32(_mm256_and_si256(h, _mm256_set1_epi32(2)), 30)));          /* (h & 2) ? -v : v */
     _mm256_storeu_ps(G, _mm256_add_ps(gu, gv));
+#elif defined(SP_NEON8)   /* the same 8 hashes and gradients as two 4-lane halves: lanes 0-3 use hz0 (z), lanes 4-7 hz1 (z - 1) */
+    {
+        const uint32_t xs[4] = {x0, x1, x0, x1}, ha[4] = {h00, h00, h10, h10}, hb[4] = {h01, h01, h11, h11};
+        const float dxs[4] = {x, x - 1, x, x - 1}, dys[4] = {y, y, y - 1, y - 1};
+        const uint32x4_t xv = vld1q_u32(xs), c1 = vdupq_n_u32(0x7feb352dU), c2 = vdupq_n_u32(0x846ca68bU);
+        const float32x4_t dx = vld1q_f32(dxs), dy = vld1q_f32(dys);
+        for (int half = 0; half < 2; half++) {
+            uint32x4_t h = veorq_u32(xv, vld1q_u32(half ? hb : ha));
+            h = veorq_u32(h, vshrq_n_u32(h, 16)); h = vmulq_u32(h, c1);
+            h = veorq_u32(h, vshrq_n_u32(h, 15)); h = vmulq_u32(h, c2);
+            h = veorq_u32(h, vshrq_n_u32(h, 16));
+            h = vandq_u32(h, vdupq_n_u32(15));
+            const float32x4_t dz = vdupq_n_f32(half ? z - 1 : z);
+            float32x4_t gu = vbslq_f32(vcltq_u32(h, vdupq_n_u32(8)), dx, dy);                                           /* h < 8 ? x : y */
+            uint32x4_t e = vorrq_u32(vceqq_u32(h, vdupq_n_u32(12)), vceqq_u32(h, vdupq_n_u32(14)));
+            float32x4_t gv = vbslq_f32(vcltq_u32(h, vdupq_n_u32(4)), dy, vbslq_f32(e, dx, dz));                         /* h < 4 ? y : (h == 12 || h == 14 ? x : z) */
+            gu = vreinterpretq_f32_u32(veorq_u32(vreinterpretq_u32_f32(gu), vshlq_n_u32(h, 31)));                       /* (h & 1) ? -u : u */
+            gv = vreinterpretq_f32_u32(veorq_u32(vreinterpretq_u32_f32(gv), vshlq_n_u32(vandq_u32(h, vdupq_n_u32(2)), 30)));   /* (h & 2) ? -v : v */
+            vst1q_f32(G + 4 * half, vaddq_f32(gu, gv));
+        }
+    }
 #else
     G[0] = sp_grad(sp_hash_u(x0 ^ h00), x, y, z);         G[1] = sp_grad(sp_hash_u(x1 ^ h00), x - 1, y, z);
     G[2] = sp_grad(sp_hash_u(x0 ^ h10), x, y - 1, z);     G[3] = sp_grad(sp_hash_u(x1 ^ h10), x - 1, y - 1, z);

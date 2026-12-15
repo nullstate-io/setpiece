@@ -194,7 +194,10 @@ def collect(out_dir=None, smoke=True):
     cores = "%s cores" % cpu["cores"] + (" (%d performance + %d efficiency)" % (ct["performance"], ct["efficiency"]) if ct else "")
     add("cpu", True, "%s, %s, %s; features: %s" % (cpu["model"] or "unknown CPU", cpu["machine"], cores, " ".join(cpu["features"]) or "unknown"), False)
     if cpu["machine"] in ("arm64", "aarch64"):
-        add("cpu_simd", True, "ARM64: the BVH and noise use their portable C paths (the AVX2 kernels are x86-64 only): correct, slower per core", False)
+        if "SETPIECE_NO_NEON" in flags:
+            add("cpu_simd", True, "ARM64, built with -DSETPIECE_NO_NEON: the BVH and noise use their portable C paths (slower, still correct)", False)
+        else:
+            add("cpu_simd", True, "ARM64: the BVH traversal and the noise use their NEON kernels", False)
     if "-march=native" in flags and cpu["machine"] in ("x86_64", "AMD64") and cpu["features"] and "avx2" not in cpu["features"]:
         add("cpu_simd", True, "no AVX2 on this CPU: the BVH uses its SSE2 / scalar paths (slower, still correct)", False)
     procs = core.procs() if ci["executable"] else []
