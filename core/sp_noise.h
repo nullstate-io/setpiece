@@ -22,13 +22,13 @@ static inline float sp_grad(uint32_t h, float x, float y, float z) {
  * Both paths return the same value as the plain 8 x sp_grad(sp_hash3i(..)) formulation (to float rounding). */
 static inline float sp_noise3(v3 p) {
     float fx = floorf(p.x), fy = floorf(p.y), fz = floorf(p.z);
-    int X = (int)fx, Y = (int)fy, Z = (int)fz;
+    int X = (int)fx, Y = (int)fy, Z = (int)fz;      /* a huge coordinate saturates to INT_MAX on ARM (INT_MIN on x86): the +1 below is done unsigned */
     float x = p.x - fx, y = p.y - fy, z = p.z - fz;
     float u = x * x * x * (x * (x * 6 - 15) + 10), v = y * y * y * (y * (y * 6 - 15) + 10), w = z * z * z * (z * (z * 6 - 15) + 10);
-    uint32_t hz0 = sp_hash_u((uint32_t)Z * 0xcb1ab31fU), hz1 = sp_hash_u((uint32_t)(Z + 1) * 0xcb1ab31fU);
-    uint32_t y0 = (uint32_t)Y * 0xd8163841U, y1 = (uint32_t)(Y + 1) * 0xd8163841U;
+    uint32_t hz0 = sp_hash_u((uint32_t)Z * 0xcb1ab31fU), hz1 = sp_hash_u(((uint32_t)Z + 1u) * 0xcb1ab31fU);
+    uint32_t y0 = (uint32_t)Y * 0xd8163841U, y1 = ((uint32_t)Y + 1u) * 0xd8163841U;
     uint32_t h00 = sp_hash_u(y0 ^ hz0), h10 = sp_hash_u(y1 ^ hz0), h01 = sp_hash_u(y0 ^ hz1), h11 = sp_hash_u(y1 ^ hz1);   /* h[j][k] */
-    uint32_t x0 = (uint32_t)X * 0x8da6b343U, x1 = (uint32_t)(X + 1) * 0x8da6b343U;
+    uint32_t x0 = (uint32_t)X * 0x8da6b343U, x1 = ((uint32_t)X + 1u) * 0x8da6b343U;
     float G[8];   /* corner order: i fastest, then j, then k */
 #ifdef __AVX2__
     __m256i h = _mm256_xor_si256(_mm256_setr_epi32((int)x0, (int)x1, (int)x0, (int)x1, (int)x0, (int)x1, (int)x0, (int)x1),

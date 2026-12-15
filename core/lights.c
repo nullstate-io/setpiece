@@ -206,8 +206,10 @@ static inline void dir_to_uv(const Env *e, v3 d, float *u, float *v) {
 }
 static v3 map_lookup(const float *rgb, int w, int h, float u, float v) {
     float fx = u * w - 0.5f, fy = v * h - 0.5f;
+    if (!(fx > -1e9f && fx < 1e9f)) fx = 0;     /* huge or NaN rotation: keep the int conversion and the wrap below defined */
+    if (!(fy > -1e9f && fy < 1e9f)) fy = 0;
     int x0 = (int)floorf(fx), y0 = (int)floorf(fy); float ax = fx - x0, ay = fy - y0;
-    int x1 = (x0 + 1) % w; x0 = (x0 + w) % w; int y1 = y0 + 1 < h ? y0 + 1 : h - 1; if (y0 < 0) y0 = 0; if (y0 >= h) y0 = h - 1;
+    x0 = (x0 % w + w) % w; int x1 = (x0 + 1) % w; int y1 = y0 + 1 < h ? y0 + 1 : h - 1; if (y0 < 0) y0 = 0; if (y0 >= h) y0 = h - 1;
     const float *a = rgb + 3 * (y0 * w + x0), *b = rgb + 3 * (y0 * w + x1), *c = rgb + 3 * (y1 * w + x0), *dd = rgb + 3 * (y1 * w + x1);
     v3 r;
     r.x = (a[0] * (1 - ax) + b[0] * ax) * (1 - ay) + (c[0] * (1 - ax) + dd[0] * ax) * ay;
