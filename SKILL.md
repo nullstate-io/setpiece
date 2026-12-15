@@ -146,7 +146,7 @@ What makes it slow, in order: pixels x samples (draft to standard is about 10x),
 `god_rays`, `fog`, `smoke_*`: 2-4x), glass depth (each element adds bounces), subsurface scattering, reflective floors
 (`gloss_black`, `mirror_floor`). Standard and final first render a small scout image and fix framing, focus, exposure
 and lighting on it, so the full-size trace runs once; only an error found afterwards may trigger one more.
-`"qa": {"autofix": false}` reports without changing anything. `SETPIECE_THREADS=n` sets the thread count (default 2):
+`"qa": {"autofix": false}` reports without changing anything. `SETPIECE_THREADS=n` sets the thread count (default: every available core):
 set it to the number of cores.
 
 ## Pitfalls

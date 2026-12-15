@@ -5,7 +5,7 @@
 Environment:
     SETPIECE_OUT               directory every file this server writes goes into (default ./setpiece_out)
     SETPIECE_CORE              path of the core binary (default <repo>/build/setpiece_core)
-    SETPIECE_THREADS           render threads (default 2)
+    SETPIECE_THREADS           render threads (default: every available core)
     SETPIECE_MCP_TIMEOUT       default per-call timeout in seconds when the caller gives no timeout_s (default 900)
     SETPIECE_MCP_IMAGE_MAX     long side of the preview image sent back (default 1024)
     SETPIECE_MCP_KEEP_AOVS     how many recent renders keep their AOV buffers for setpiece_post (default 3)

@@ -144,7 +144,7 @@ Each fix round costs one re-render (post-only when the denoised beauty is availa
 - `setpiece_core info` results are cached on disk per (path, mtime, size) under `/tmp/setpiece_cache_<uid>` (`SETPIECE_CACHE`, `SETPIECE_NO_CACHE=1`).
 - The silhouette pre-pass costs one scene load + BVH build (0.3 s for 60k triangles, several seconds for multi-million
   triangle sculpts); skip it with `"view": {"prepass": false}` or `SETPIECE_NO_PREPASS=1` (framing then uses per-node bounding boxes).
-- `SETPIECE_CORE` selects another core binary; `SETPIECE_THREADS` the thread count (default 2); `SETPIECE_DEBUG=1` prints tracebacks.
+- `SETPIECE_CORE` selects another core binary; `SETPIECE_THREADS` the thread count (default: every available core); `SETPIECE_DEBUG=1` prints tracebacks.
 
 ## Further keys and behaviour
 - Result: `status` (`ok` | `ok_with_warnings` | `qa_errors` | `unchecked`) and `next` (one sentence) are the verdict; every

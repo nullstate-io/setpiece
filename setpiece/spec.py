@@ -210,7 +210,7 @@ Example: "look": {"name": "product_clean", "exposure": 0.4, "vignette": 0.2}"""
 def quality(arg=None):
     rows = [(n, "%s  [scale %s, spp %s, depth %s]" % (qd["doc"], qd["scale"], qd["spp"], qd["max_depth"])) for n, qd in SC.QUALITY.items()]
     return "QUALITY (\"quality\": name | {\"preset\": name, \"spp\": 32, \"scale\": 1.0, \"max_depth\": 8, \"denoise\": \"auto|oidn|builtin|none\"}; default standard).\n" + \
-        _table(rows, 10) + "\nThreads default to 2 (env SETPIECE_THREADS). Glass materials raise path depth automatically.\n" \
+        _table(rows, 10) + "\nThreads default to every available core (env SETPIECE_THREADS=n to limit). Glass materials raise path depth automatically.\n" \
         "Denoiser: \"auto\" = Intel Open Image Denoise when the `oidn` package is installed (draft and up), else the built-in filter;\n" \
         "  \"builtin\" forces the built-in filter, \"none\" leaves the traced image. Other keys: \"min_spp\", \"adaptive\" (noise target), \"clamp\" (firefly clamp),\n" \
         "  \"time_limit\": seconds = the best image the core can trace in that time (progressive whole-frame passes, evenly sampled;\n" \

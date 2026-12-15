@@ -51,11 +51,25 @@ def build_hint():
     return "looked in: %s. Fix: %s, or set SETPIECE_CORE=/path/to/setpiece_core" % (looked, how)
 
 
-def threads():
+def default_threads():
+    """Render threads when SETPIECE_THREADS is not set: every CPU this process may use (the affinity mask on Linux, so a
+    container limited to 2 cores gets 2; the logical core count elsewhere), at most 256."""
     try:
-        return max(1, int(os.environ.get("SETPIECE_THREADS", "2")))
+        n = len(os.sched_getaffinity(0))        # Linux
+    except (AttributeError, OSError):
+        n = os.cpu_count() or 2
+    return max(1, min(256, n))
+
+
+def threads():
+    """Render threads: SETPIECE_THREADS when it is a positive integer, else default_threads()."""
+    try:
+        n = int(os.environ.get("SETPIECE_THREADS", ""))
+        if n >= 1:
+            return min(256, n)
     except ValueError:
-        return 2
+        pass
+    return default_threads()
 
 
 def _env():
