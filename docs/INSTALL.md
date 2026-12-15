@@ -91,7 +91,7 @@ The Python package looks for the core binary in this order and uses the first th
 
 If none exists, every command that needs the tracer fails with the list of places it looked and the build command.
 
-Environment at run time: `SETPIECE_THREADS` (render threads, default 2), `SETPIECE_CORE`, `SETPIECE_CACHE` (directory for the
+Environment at run time: `SETPIECE_THREADS` (render threads; default: every core the process may use), `SETPIECE_CORE`, `SETPIECE_CACHE` (directory for the
 model-info cache, default `/tmp/setpiece_cache_<uid>`), `SETPIECE_NO_CACHE=1`, `SETPIECE_OUT` (MCP server output directory).
 
 ## Portable build
@@ -108,8 +108,9 @@ SETPIECE_PORTABLE=1 ./install.sh          # or: make portable
 | x86-64 | `-march=x86-64-v2` (SSE4.2, POPCNT) | any x86-64 CPU since about 2009 (Nehalem / Bulldozer and later) |
 | ARM64 and others | the compiler's generic baseline (NEON is part of ARMv8) | any CPU of that architecture |
 
-The BVH traversal has an AVX2/FMA kernel and a scalar kernel with the same data and semantics, chosen at compile time
-(`core/bvh.c`); the portable build uses the scalar one (the BVH builder still uses SSE on x86-64). Triangle-heavy scenes
+The BVH traversal has an 8-wide kernel (AVX2/FMA on x86-64, NEON on ARM64) and a scalar kernel with the same data and
+semantics, chosen at compile time (`core/bvh.c`); the portable x86-64 build uses the scalar one, the portable ARM64
+build still uses NEON, which every ARM64 CPU has (the BVH builder still uses SSE on x86-64). Triangle-heavy scenes
 therefore trace slower with the portable build; `docs/PERF.md` has the kernel benchmarks. On the 2-second smoke scene of
 `setpiece doctor` (a dozen triangles) native and portable builds measured the same within noise. Images agree up to
 floating-point rounding (the core is built with `-ffast-math`, so the last bits of a pixel can differ between flag sets).
@@ -162,17 +163,17 @@ documentation commands and the 507-feature audit all pass.
 xcode-select --install                    # once: clang and make
 brew install tbb                          # once: the oidn wheel links to Homebrew's TBB (see below)
 SETPIECE_VENV=.venv ./install.sh          # Homebrew's Python is externally managed, so use a virtual environment
-export SETPIECE_THREADS=$(sysctl -n hw.ncpu)
 ```
 
 - **Build flags.** Apple clang 21 accepts `-march=native` on ARM64, so the default flag set is used unchanged
   (`cc -O3 -march=native -ffast-math -fno-finite-math-only -std=gnu11 ...`); the script falls back to `-mcpu=native`
   on compilers that do not. clang prints one harmless warning at link time (`argument unused during compilation:
   '-fno-finite-math-only'`).
-- **Speed.** The AVX2 kernels in the BVH and the noise are x86-64 only. On ARM64 the portable C paths run: the same
-  images, slower per core than a NEON kernel would be. `docs/BENCHMARKS.md` has the measured times.
-- **Threads.** The default is 2 render threads on every machine. Set `SETPIECE_THREADS` to the core count; on an
-  18-core M5 Max that is 4 to 6 times faster than the default.
+- **Speed.** On ARM64 the BVH traversal and the noise use NEON kernels (`core/sp_neon8.h`), the counterpart of the
+  AVX2 kernels on x86-64; `setpiece doctor` shows which are in use (`cpu_simd`). `docs/BENCHMARKS.md` has the measured
+  times. `-DSETPIECE_NO_NEON` in `SETPIECE_CFLAGS` selects the portable C kernels instead.
+- **Threads.** Every core is used by default (18 on an M5 Max: 4 to 6 times faster than 2 threads). Set
+  `SETPIECE_THREADS=n` to leave cores free for other work.
 - **Open Image Denoise.** `pip install oidn` installs an arm64 wheel for any Python 3, but that wheel does not bundle
   TBB: its library loads `/opt/homebrew/opt/tbb/lib/libtbb.12.dylib`. Without `brew install tbb` the built-in
   denoiser is used, and `setpiece doctor` and `install.sh` say so with the fix.
@@ -192,7 +193,7 @@ export SETPIECE_THREADS=$(sysctl -n hw.ncpu)
 | results have `"qa": null` | `opencv-python-headless` is missing (see Optional pieces) |
 | `import oidn` fails with `libtbb.so.12` | known packaging quirk of the wheel; Setpiece preloads the bundled TBB itself. Trust `setpiece doctor` (`python_oidn`), not a bare import |
 | doctor: `oidn is installed but does not load` (macOS) | the wheel needs Homebrew's TBB: `brew install tbb` |
-| renders are slow | `export SETPIECE_THREADS=<cores>` (default 2); iterate at `--quality preview` or `draft`; check `smoke_render` Mrays/s in doctor |
+| renders are slow | check `smoke_render` threads in doctor (all cores by default; `SETPIECE_THREADS=n` overrides); iterate at `--quality preview` or `draft`; check `smoke_render` Mrays/s in doctor |
 | `output_dir_writable` fails | run from a writable directory, pass `-o /writable/path.png`, or set `SETPIECE_OUT` for the MCP server |
 | turntable gives frames but no video | install `ffmpeg` |
 | MCP client shows no tools | run the three-line shell test in `docs/MCP.md`; check the `command` is the interpreter that has numpy and Pillow, and that `PYTHONPATH` points at the Setpiece directory |

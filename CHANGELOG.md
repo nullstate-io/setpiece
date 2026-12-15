@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0 (2026-12-15)
+
+### Faster on Apple silicon
+
+- **NEON kernels on ARM64.** The 8-wide BVH traversal kernel and the noise gradients, AVX2-only until now, also run
+  on NEON (`core/sp_neon8.h` gives ARM64 the 8-wide operations the kernel is written in, so there is still one
+  kernel). Tracing is 35 to 50 % faster on an M5 Max; a 1800×1200 standard render takes 4 to 6.5 s with 18 threads.
+  `-DSETPIECE_NO_NEON` selects the portable kernels. Images agree with the portable build to noise level.
+
+### Changed
+
+- **Every available core is used by default.** `SETPIECE_THREADS` used to default to 2 on every machine. It now
+  defaults to the CPUs the process may use (the affinity mask on Linux, so a 2-core container still gets 2).
+  Set `SETPIECE_THREADS=n` to leave cores free.
+- A result with `status: qa_errors` whose scene has auto-fix switched off now says so in `next` and gives the
+  flag that turns it on (`--set qa.rounds=2`). The showpiece hero scenes are such scenes when rendered below their
+  own final quality (see `docs/KNOWN_ISSUES.md`).
+- `setpiece doctor` shows which SIMD kernels the build uses on ARM64.
+
 ## 0.2.1 (2026-12-15)
 
 Setpiece now builds, passes its tests and is benchmarked on macOS on Apple silicon (Mac Studio, M5 Max).

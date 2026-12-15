@@ -8,15 +8,15 @@ entries marked **reported** come from the build log of the showcase scenes and w
 
 - **No image textures on models.** A GLB's material names, constant colours, metallic and roughness factors are read;
   its texture maps are not. Surface detail comes from the procedural material layers.
-- **CPU only.** About 2 to 3.5 million rays per second on two cores. A full-size standard render takes 35 seconds to
+- **CPU only.** About 2 to 3.5 million rays per second on two cloud cores, 22 to 38 million on an 18-core M5 Max. A full-size standard render takes 35 seconds to
   2 minutes; atmosphere and glass cost more (see [`BENCHMARKS.md`](BENCHMARKS.md)).
 - **Stills and turntables only.** No keyframe animation, no motion blur other than streaked particles.
 - **Tested on Linux x86-64 and on macOS on Apple silicon** (an M5 Max; see [`INSTALL.md`](INSTALL.md), "macOS").
   Linux ARM64, Intel Macs and Windows have not been run.
-- **No NEON kernels.** The BVH traversal and the noise have AVX2 fast paths for x86-64 only; ARM64 runs the portable
-  C paths. The images are the same; a render thread on an M5 Max is about 1.1 to 1.5 times as fast as one on the
-  2.3 GHz Xeon of the reference numbers, where a NEON kernel would do better.
-- **The default is 2 render threads** on every machine, whatever its core count. Set `SETPIECE_THREADS`.
+- **The showpiece hero scenes are tuned for their own final settings and switch auto-fix off** (`"qa": {"rounds": 0}`).
+  Rendered with `--quality draft` or `standard`, the camera hero reports `GLASS_BLACK` on the rangefinder window
+  (status `qa_errors`): the lower presets cut the path depth and nothing raises it again. Add `--set qa.rounds=2` and
+  it comes out `ok_with_warnings`; the result's `next` line says so.
 - **Lower quality tiers render slightly darker than final** on some scenes (the bust hero: mean 65.6 at standard,
   70.5 at final, on a 0 to 255 scale). Judge exposure on the tier you will deliver.
 - **The low-level scene format is barely validated.** The front end checks names, types and ranges and explains
