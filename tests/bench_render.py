@@ -7,7 +7,7 @@ Method (read docs/BENCHMARKS.md before quoting any number):
   * Every scene is the front end's own resolved scene (setpiece.scene.resolve: hero shot, default stage / lighting / auto
     materials) for the quality preset, so the sampling settings are exactly what `setpiece render` uses.
   * The core runs with ONE thread and the result is the CPU time (user + sys, from wait4 rusage) of that process, not
-    wall-clock: the machine is shared, wall-clock here measures whatever else is running. /proc/loadavg is recorded per run.
+    wall-clock: the machine is shared, wall-clock here measures whatever else is running. The load average is recorded per run.
   * To keep the cost down the measurement resolution is 600x400 (final: 300x200) and the render phase is scaled by pixel
     count to 1800x1200. Scene load, BVH build and light/volume/particle setup do not scale and are added unscaled.
     The denoiser and post scale by pixel count. The phase split uses the core's own wall-clock phase timers as
@@ -37,7 +37,7 @@ def core_path():
 
 
 def load():
-    return open("/proc/loadavg").read().split()[:3]
+    return ["%.2f" % x for x in os.getloadavg()]   # Linux and macOS (was /proc/loadavg)
 
 
 def run_core(cmd, js, extra=()):

@@ -81,8 +81,10 @@ if [ $BUILD = 1 ]; then
 fi
 [ -x "$SETPIECE_CORE" ] || { echo "run_all.sh: no core binary at $SETPIECE_CORE" >&2; exit 1; }
 
-cpu_of() { awk '{print $14+$15+$16+$17}' /proc/$$/stat; }   # utime+stime+cutime+cstime of this shell, clock ticks
-HZ=$(getconf CLK_TCK)
+# CPU seconds (user+sys) of this shell's finished children, from the `times` builtin: works on Linux and macOS (no /proc).
+# Must be called directly, never as $(cpu_now): a subshell has no children of its own and would report zero.
+cpu_now() { times > "$LOGS/.times"; CPU=$(awk 'NR==2{split($1,a,/[ms]/); split($2,b,/[ms]/); printf "%.2f", a[1]*60+a[2]+b[1]*60+b[2]}' "$LOGS/.times"); }
+loadavg() { if [ -r /proc/loadavg ]; then cut -d' ' -f1-3 /proc/loadavg; else sysctl -n vm.loadavg 2>/dev/null | tr -d '{}' | awk '{print $1, $2, $3}'; fi; }
 while IFS='|' read -r name tier tmo cmd; do
     [ -n "$name" ] || continue
     if [ -n "$ONLY" ]; then echo "$name" | grep -Eq "$ONLY" || continue
@@ -90,10 +92,10 @@ while IFS='|' read -r name tier tmo cmd; do
         case "$tier" in quick) ;; full) [ $TIER = full ] || continue;; asan) [ $ASAN = 1 ] || continue;; esac
     fi
     cmd=${cmd//@ASAN@/$ASAN_CORE}
-    c0=$(cpu_of)
+    cpu_now; c0=$CPU
     nice timeout -k 10 "$tmo" bash -c "$cmd" > "$LOGS/$name.log" 2>&1 < /dev/null
     rc=$?
-    c1=$(cpu_of); cpu=$(awk -v a="$c0" -v b="$c1" -v hz="$HZ" 'BEGIN{printf "%.1f",(b-a)/hz}')
+    cpu_now; c1=$CPU; cpu=$(awk -v a="$c0" -v b="$c1" 'BEGIN{printf "%.1f",b-a}')
     if [ $rc = 0 ]; then row "$name" PASS "${cpu}s" ""
     elif [ $rc = 124 ] || [ $rc = 137 ]; then row "$name" HANG "${cpu}s" "no result after ${tmo}s wall (see $LOGS/$name.log)"; FAIL=1
     else row "$name" FAIL "${cpu}s" "exit $rc: $(grep -aiE 'fail|error|Traceback' "$LOGS/$name.log" | tail -1 | cut -c1-90)"; FAIL=1; fi
@@ -103,7 +105,7 @@ $TESTS
 EOF
 
 echo
-echo "================ Setpiece test summary ($TIER, core $SETPIECE_CORE, load $(cut -d' ' -f1-3 /proc/loadavg)) ================"
+echo "================ Setpiece test summary ($TIER, core $SETPIECE_CORE, load $(loadavg)) ================"
 printf '%-22s %-5s %8s  %s\n' TEST RESULT CPU NOTE
 printf '%s' "$RESULTS"
 np=$(printf '%s' "$RESULTS" | grep -c ' PASS '); nf=$(printf '%s' "$RESULTS" | grep -cE ' (FAIL|HANG) ')

@@ -3,7 +3,8 @@
 # usage: scripts/bench_quiet.sh [out_dir]
 cd "$(dirname "$0")/.."
 OUT=${1:-out/bench}; mkdir -p "$OUT"
-echo "load before: $(cut -d' ' -f1-3 /proc/loadavg)" | tee "$OUT/bench.txt"
+loadavg() { if [ -r /proc/loadavg ]; then cut -d' ' -f1-3 /proc/loadavg; else sysctl -n vm.loadavg 2>/dev/null | tr -d '{}' | awk '{print $1, $2, $3}'; fi; }   # Linux, else macOS / BSD
+echo "load before: $(loadavg)" | tee "$OUT/bench.txt"
 run() { # name quality scene-json-or-args...
   local name=$1 q=$2; shift 2
   local t0=$(date +%s.%N)
@@ -26,4 +27,4 @@ run m1911 standard quick models/samples/m1911.glb --shot hero --size 1800
 run camera standard quick models/camera_body/camera_body.glb models/camera_lens/camera_lens.glb --shot hero --size 1800
 run bust standard quick models/bust_a/bust_a.glb --shot portrait --size 1800
 run m16 standard quick models/m16/m16.glb --shot hero --size 1800
-echo "load after: $(cut -d' ' -f1-3 /proc/loadavg)" | tee -a "$OUT/bench.txt"
+echo "load after: $(loadavg)" | tee -a "$OUT/bench.txt"
