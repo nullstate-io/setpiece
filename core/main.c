@@ -7,6 +7,46 @@
  */
 #include "setpiece.h"
 #include <sys/stat.h>
+#ifndef _WIN32
+#include <pthread.h>
+#include <stdint.h>
+#include <unistd.h>
+#ifdef __APPLE__
+#include <sys/event.h>
+#endif
+
+/* Die with the front end. Linux does this in the front end with prctl(PR_SET_PDEATHSIG); other systems have no such call,
+ * so the front end passes its pid in SETPIECE_PARENT_PID and this thread exits the core when that process is gone
+ * (macOS: a kqueue exit event, no polling; elsewhere, or if kqueue fails: getppid() every 250 ms).
+ * Only armed when that pid really is our parent, so a core started by hand or through a wrapper is never affected. */
+static void *parent_watch(void *arg) {
+    pid_t pp = (pid_t)(intptr_t)arg;
+#ifdef __APPLE__
+    int kq = kqueue();
+    if (kq >= 0) {
+        struct kevent ev, out;
+        EV_SET(&ev, pp, EVFILT_PROC, EV_ADD | EV_ONESHOT, NOTE_EXIT, 0, NULL);
+        if (kevent(kq, &ev, 1, NULL, 0, NULL) == 0) {
+            if (getppid() != pp) _exit(137);                       /* it died before the event was registered */
+            while (kevent(kq, NULL, 0, &out, 1, NULL) < 0) { }     /* blocks; retried on EINTR */
+            _exit(137);
+        }
+        close(kq);
+    }
+#endif
+    for (;;) { if (getppid() != pp) _exit(137); usleep(250000); }
+    return NULL;
+}
+static void watch_parent(void) {
+    const char *e = getenv("SETPIECE_PARENT_PID");
+    long pp = e ? atol(e) : 0;
+    if (pp <= 1 || (long)getppid() != pp) return;
+    pthread_t th;
+    if (!pthread_create(&th, NULL, parent_watch, (void *)(intptr_t)pp)) pthread_detach(th);
+}
+#else
+static void watch_parent(void) { }
+#endif
 
 static void write_stats(const Scene *sc, const Film *film, double t_load, double t_bvh, double t_render, double t_post) {
     if (!sc->out_stats[0]) return;
@@ -40,6 +80,7 @@ int main(int argc, char **argv) {
         printf("\n]\n"); return 0;
     }
     if (argc < 3) { fprintf(stderr, "setpiece_core %s: missing scene.json\n", cmd); return 2; }
+    watch_parent();
     Scene *sc = calloc(1, sizeof(Scene));
     double t0 = sp_now();
     if (!sp_scene_load(sc, argv[2])) return 1;

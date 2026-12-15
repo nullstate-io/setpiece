@@ -131,16 +131,25 @@ def run(cmd, scene_path, extra=(), quiet=False, timeout=None):
         raise CoreError("core binary missing: %s; %s" % (exe, build_hint()))
     t0 = time.time()
     # the core must not outlive a killed front end (a stale setpiece_core ran for 14 minutes).
-    # The child asks the kernel to kill it when this process dies, and any exception here (timeout, Ctrl-C, SIGTERM
-    # turned into SystemExit by setpiece.cli) kills it explicitly.
+    # Linux: the child asks the kernel to kill it when this process dies (prctl). macOS and other POSIX systems have no
+    # such call, so the core watches the pid passed in SETPIECE_PARENT_PID itself (core/main.c, watch_parent).
+    # Any exception here (timeout, Ctrl-C, SIGTERM turned into SystemExit by setpiece.cli) kills it explicitly as well.
+    env = _env()
+    guard = os.name == "posix" and not os.environ.get("SETPIECE_NO_PDEATHSIG")
+    linux = sys.platform.startswith("linux")
+    if guard and not linux:
+        env["SETPIECE_PARENT_PID"] = str(os.getpid())
+    else:
+        env.pop("SETPIECE_PARENT_PID", None)
+
     def _die_with_parent():
         try:
             import ctypes, signal
             ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGKILL)   # PR_SET_PDEATHSIG
         except Exception:
             pass
-    p = subprocess.Popen([exe, cmd, scene_path] + list(extra), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=_env(),
-                         preexec_fn=_die_with_parent if os.name == "posix" and not os.environ.get("SETPIECE_NO_PDEATHSIG") else None)
+    p = subprocess.Popen([exe, cmd, scene_path] + list(extra), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
+                         preexec_fn=_die_with_parent if guard and linux else None)
     try:
         _, err = p.communicate(timeout=timeout)
         rc = p.returncode
