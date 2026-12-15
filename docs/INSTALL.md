@@ -8,8 +8,8 @@ packages. No GPU, no display, no network at run time.
 
 | | needed | notes |
 |---|---|---|
-| OS / CPU | Linux x86-64 (developed and tested there) | macOS and Linux ARM64 should build with the same commands but are untested; Windows: use WSL2 |
-| C compiler | `gcc` or `clang`, plus `make` | C11 with GNU extensions (`-std=gnu11`), pthreads, libm; no other libraries. Built and tested with gcc 13.3 |
+| OS / CPU | Linux x86-64 (developed there), or macOS on Apple silicon | both are tested: see "macOS" below. Linux ARM64 should build with the same commands but is untested; Windows: use WSL2 |
+| C compiler | `gcc` or `clang`, plus `make` | C11 with GNU extensions (`-std=gnu11`), pthreads, libm; no other libraries. Built and tested with gcc 13.3 (Linux) and Apple clang 21 (macOS) |
 | Python | >= 3.9 | |
 | Python packages | `numpy`, `Pillow` | installed by `install.sh` if missing |
 | optional | `pyyaml`, `opencv-python-headless`, `trimesh`, `scipy`, `scikit-image`, `oidn`, the `ffmpeg` program | see "Optional pieces" |
@@ -130,7 +130,7 @@ machine's glibc. Build on the oldest system you target, or build on each machine
 | `trimesh` | `pip install trimesh` | the `sets` library (built 3D environments) and mesh-based particle emitters are unavailable; stages still work |
 | `scipy` | `pip install scipy` | the model generators (`setpiece.sculpt`, `setpiece.meshsculpt`) are unavailable; rendering existing GLBs is unaffected |
 | `scikit-image` | `pip install scikit-image` | marching-cubes meshing in the model generators is unavailable |
-| `oidn` | `pip install oidn` (bundles OIDN 1.4.3) | the built-in denoiser is used at every quality: blotchy on plain backdrops and fine texture at draft sample counts |
+| `oidn` | `pip install oidn` (bundles OIDN 1.4.3; on macOS also `brew install tbb`) | the built-in denoiser is used at every quality: blotchy on plain backdrops and fine texture at draft sample counts |
 | `ffmpeg` | `apt install ffmpeg` / `brew install ffmpeg` | turntables keep their PNG frames but no mp4/gif is encoded |
 
 `python3 -m setpiece doctor` lists each of these as present or missing with the same explanation.
@@ -152,6 +152,33 @@ skips the render. The JSON has `ok`, `core{}`, `cpu{}`, `python_modules{}`, `smo
 Further tests: `make test` (doctor + the MCP end-to-end test), `sh tests/pkg_cleanroom.sh` (unpacks `dist/setpiece-*.tar.gz`
 into a temporary directory, installs and renders there).
 
+## macOS
+
+Tested on a Mac Studio (Apple M5 Max, macOS 27.2, Apple clang 21, Python 3.15) with the same commands as Linux:
+the quick and full test suites (including the AddressSanitizer and ThreadSanitizer builds), the MCP test, the
+documentation commands and the 507-feature audit all pass.
+
+```sh
+xcode-select --install                    # once: clang and make
+brew install tbb                          # once: the oidn wheel links to Homebrew's TBB (see below)
+SETPIECE_VENV=.venv ./install.sh          # Homebrew's Python is externally managed, so use a virtual environment
+export SETPIECE_THREADS=$(sysctl -n hw.ncpu)
+```
+
+- **Build flags.** Apple clang 21 accepts `-march=native` on ARM64, so the default flag set is used unchanged
+  (`cc -O3 -march=native -ffast-math -fno-finite-math-only -std=gnu11 ...`); the script falls back to `-mcpu=native`
+  on compilers that do not. clang prints one harmless warning at link time (`argument unused during compilation:
+  '-fno-finite-math-only'`).
+- **Speed.** The AVX2 kernels in the BVH and the noise are x86-64 only. On ARM64 the portable C paths run: the same
+  images, slower per core than a NEON kernel would be. `docs/BENCHMARKS.md` has the measured times.
+- **Threads.** The default is 2 render threads on every machine. Set `SETPIECE_THREADS` to the core count; on an
+  18-core M5 Max that is 4 to 6 times faster than the default.
+- **Open Image Denoise.** `pip install oidn` installs an arm64 wheel for any Python 3, but that wheel does not bundle
+  TBB: its library loads `/opt/homebrew/opt/tbb/lib/libtbb.12.dylib`. Without `brew install tbb` the built-in
+  denoiser is used, and `setpiece doctor` and `install.sh` say so with the fix.
+- **A killed front end stops the core.** Linux uses `prctl`; on macOS the core watches its parent's pid itself.
+- `setpiece doctor` reads the chip, the core counts and the SIMD features from `sysctl`.
+
 ## Troubleshooting
 
 | symptom | cause and fix |
@@ -164,6 +191,7 @@ into a temporary directory, installs and renders there).
 | `ModuleNotFoundError: No module named 'setpiece'` | run from the Setpiece directory, use `bin/setpiece`, set `PYTHONPATH=/path/to/setpiece`, or `pip install -e .` |
 | results have `"qa": null` | `opencv-python-headless` is missing (see Optional pieces) |
 | `import oidn` fails with `libtbb.so.12` | known packaging quirk of the wheel; Setpiece preloads the bundled TBB itself. Trust `setpiece doctor` (`python_oidn`), not a bare import |
+| doctor: `oidn is installed but does not load` (macOS) | the wheel needs Homebrew's TBB: `brew install tbb` |
 | renders are slow | `export SETPIECE_THREADS=<cores>` (default 2); iterate at `--quality preview` or `draft`; check `smoke_render` Mrays/s in doctor |
 | `output_dir_writable` fails | run from a writable directory, pass `-o /writable/path.png`, or set `SETPIECE_OUT` for the MCP server |
 | turntable gives frames but no video | install `ffmpeg` |

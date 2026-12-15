@@ -38,7 +38,7 @@ The picture at the top is [`scenes/camera/hero.json`](scenes/camera/hero.json). 
 
 ## Quick start
 
-Linux x86-64, a C compiler, `make` and Python 3.9 or newer.
+Linux x86-64 or macOS on Apple silicon, a C compiler, `make` and Python 3.9 or newer.
 
 ```sh
 git clone --depth 1 https://github.com/nullstate-io/setpiece.git
@@ -129,7 +129,7 @@ buffers, which the QA pass measures. [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.
 
 - It renders models; it does not make them. Bring a GLB.
 - Materials are procedural. A model's texture maps are not read; its material names and colours are.
-- CPU only, stills and turntables only, tested on Linux x86-64 only.
+- CPU only, stills and turntables only, tested on Linux x86-64 and macOS on Apple silicon.
 - Some effects and presets are weaker than others. [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) lists them
   plainly, and [`docs/FEATURE_AUDIT.md`](docs/FEATURE_AUDIT.md) records what happened when every feature was run.
 

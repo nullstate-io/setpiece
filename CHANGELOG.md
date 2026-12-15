@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+Setpiece now builds, passes its tests and is benchmarked on macOS on Apple silicon (Mac Studio, M5 Max).
+
+### Fixed
+
+- **Crash on ARM64 with large models.** The BVH builder's portable path could index past its bin arrays under
+  `-ffast-math`; macOS aborted with a stack-protector failure on the 2.0 M triangle bust. x86-64 was not affected.
+- A killed front end no longer leaves `setpiece_core` running on macOS (Linux already had this through `prctl`).
+- The noise lattice and the environment map lookup no longer overflow a signed int on huge coordinates (33 fuzz
+  cases under UBSan on ARM64; images unchanged).
+- `tests/run_all.sh`, `scripts/bench_quiet.sh` and `tests/bench_render.py` no longer need `/proc`.
+
+### Changed
+
+- `setpiece doctor` reports the chip, performance and efficiency cores and SIMD features on macOS, and explains an
+  `oidn` wheel that is installed but cannot load (macOS: `brew install tbb`). `install.sh` prints the same.
+- CI also runs on macOS (arm64).
+- Documentation: `docs/INSTALL.md` has a macOS section, `docs/BENCHMARKS.md` the M5 Max numbers.
+
 ## 0.2.0 (2026-12-15)
 
 The project is renamed from Limn to **Setpiece**: the package, the `setpiece` command, the core binary

@@ -11,8 +11,14 @@ entries marked **reported** come from the build log of the showcase scenes and w
 - **CPU only.** About 2 to 3.5 million rays per second on two cores. A full-size standard render takes 35 seconds to
   2 minutes; atmosphere and glass cost more (see [`BENCHMARKS.md`](BENCHMARKS.md)).
 - **Stills and turntables only.** No keyframe animation, no motion blur other than streaked particles.
-- **Tested on Linux x86-64 only.** The noise functions use AVX2 when the compiler enables it and plain C otherwise;
-  macOS and ARM64 should build with `make portable` but have not been run.
+- **Tested on Linux x86-64 and on macOS on Apple silicon** (an M5 Max; see [`INSTALL.md`](INSTALL.md), "macOS").
+  Linux ARM64, Intel Macs and Windows have not been run.
+- **No NEON kernels.** The BVH traversal and the noise have AVX2 fast paths for x86-64 only; ARM64 runs the portable
+  C paths. The images are the same; a render thread on an M5 Max is about 1.1 to 1.5 times as fast as one on the
+  2.3 GHz Xeon of the reference numbers, where a NEON kernel would do better.
+- **The default is 2 render threads** on every machine, whatever its core count. Set `SETPIECE_THREADS`.
+- **Lower quality tiers render slightly darker than final** on some scenes (the bust hero: mean 65.6 at standard,
+  70.5 at final, on a 0 to 255 scale). Judge exposure on the tier you will deliver.
 - **The low-level scene format is barely validated.** The front end checks names, types and ranges and explains
   mistakes. The resolved core scene (`*.core.json`) given straight to `setpiece_core` accepts wrong types silently.
 
@@ -92,4 +98,9 @@ entries marked **reported** come from the build log of the showcase scenes and w
 
 - **Sanitizer findings**: seven fuzz cases with absurd procedural parameters (1e30) trigger a signed-overflow report
   under UBSan. They wrap harmlessly in a normal build and are listed in `tests/fuzz_known.json`.
-- **Determinism** is tested across thread counts on one machine, not across compilers or CPUs.
+- **Determinism** is tested across thread counts on one machine, not across compilers or CPUs. Between Linux x86-64
+  and macOS ARM64 the three hero scenes agree to noise level (mean difference of 0.2 in 255 for the bust at final
+  quality against the image in `docs/images/`), not bit for bit.
+- **UBSan under clang**: the sanitizer build switches `float-cast-overflow` off, because clang includes that check
+  in `-fsanitize=undefined` and gcc does not, and the fuzz set converts 1e30 and NaN to int on purpose. One of the
+  seven known cases (`proc_dots_all_huge`) passes on ARM64 and is reported as XPASS there.

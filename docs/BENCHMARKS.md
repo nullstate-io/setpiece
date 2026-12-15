@@ -23,6 +23,28 @@ The warnings at standard quality are noise notes with the sample count to ask fo
 0.1 s, preview 1.7 s, `regrade` 0.5 s, `check` 0.3 s, a 12-frame draft turntable 53 s. The three showpiece hero
 scenes in `scenes/` (final preset, 25 to 48 samples, time-boxed) take 63 s (M16), 93 s (camera) and 138 s (bust).
 
+### Apple silicon (Mac Studio, M5 Max)
+
+The same script and commands on a Mac Studio with an Apple M5 Max (18 cores: 6 performance, 12 efficiency),
+macOS 27.2, Apple clang 21, `-O3 -march=native`, Open Image Denoise installed. ARM64 runs the portable C paths of the
+BVH and the noise (no NEON kernel yet). Load average before the 18-thread run: 4.0 with no process above 1 % CPU.
+`SETPIECE_THREADS=18 bash scripts/bench_quiet.sh out/bench_mac`, then the same with 2 threads.
+
+| subject | quality | output | mean spp | cloud Xeon, 2 threads | M5 Max, 2 threads | M5 Max, 18 threads | status |
+|---|---|---|---|---|---|---|---|
+| sample pistol | draft | 900×600 | 5.7 | 5.4 s | 4.2 s | 1.0 s | ok |
+| M16 | draft | 900×600 | 5.7 | 8.7 s | 7.3 s | 1.8 s | ok |
+| camera body + lens | draft | 900×600 | 5.6 | 7.4 s | 6.4 s | 1.3 s | ok |
+| marble bust | draft | 900×600 | 5.3 | 5.3 s | 3.6 s | 1.2 s | ok |
+| sample pistol | standard | 1800×1200 | 14.0 | 49 s | 39.8 s | 6.9 s | ok_with_warnings |
+| M16 | standard | 1800×1200 | 14.4 | 36 s | 33.0 s | 6.0 s | ok_with_warnings |
+| camera body + lens | standard | 1800×1200 | 13.4 | 64 s | 54.9 s | 9.1 s | ok_with_warnings |
+| marble bust | standard | 1800×1200 | 11.7 | 36 s | 27.2 s | 5.1 s | ok_with_warnings |
+
+Sample counts and statuses are identical to the cloud run. Trace rate with 18 threads: 15 to 25 million rays per
+second (2.1 to 3.6 with 2 threads). The 507-feature audit takes 66 s with 18 threads. The bust hero scene at its
+final preset takes 34 s (138 s on the cloud machine).
+
 ### Before and after the 0.2.0 optimisation pass
 
 Same machine, same commands, both runs on an idle machine.
