@@ -61,6 +61,8 @@ typedef __m128 f4;
 #define F4MUL(a, b) _mm_mul_ps((a), (b))
 #define F4SET1(x) _mm_set1_ps(x)
 static inline void f4_toint(f4 v, int *out) { _mm_storeu_si128((__m128i *)out, _mm_cvttps_epi32(v)); }
+/* SAH bin of a centroid sum c (per axis): intrinsics are evaluated as written, so (c - lo) * k stays below nb */
+#define REF_BINS(c, lo, k, nb, ix) f4_toint(F4MUL(F4SUB((c), (lo)), (k)), (ix))
 #else
 typedef struct { float v[4]; } f4;
 static inline f4 F4LOAD(const void *p) { f4 r; memcpy(&r, p, 16); return r; }
@@ -71,7 +73,21 @@ static inline f4 F4ADD(f4 a, f4 b) { f4 r; for (int i = 0; i < 4; i++) r.v[i] = 
 static inline f4 F4SUB(f4 a, f4 b) { f4 r; for (int i = 0; i < 4; i++) r.v[i] = a.v[i] - b.v[i]; return r; }
 static inline f4 F4MUL(f4 a, f4 b) { f4 r; for (int i = 0; i < 4; i++) r.v[i] = a.v[i] * b.v[i]; return r; }
 static inline f4 F4SET1(float x) { f4 r; for (int i = 0; i < 4; i++) r.v[i] = x; return r; }
-static inline void f4_toint(f4 v, int *out) { for (int i = 0; i < 4; i++) out[i] = (int)v.v[i]; }
+/* SAH bin of a centroid sum c (per axis), portable path (ARM64 and others). Under -ffast-math the compiler may rewrite
+ * (c - lo) * k as c*k - lo*k (or contract it into a fused multiply-add); for a small node far from the origin that is
+ * off by whole bins and indexed past the 16-entry bin arrays (stack smash on macOS arm64, first seen on the bust).
+ * So the result is clamped to [0, nb-1], and the function is never inlined: binning and partitioning then run the same
+ * machine code on the same values and always agree, which the child bounds rely on. */
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((noinline))
+#endif
+static void ref_bins(f4 c, f4 lo, f4 k, int nb, int *ix) {
+    for (int i = 0; i < 4; i++) {
+        float f = (c.v[i] - lo.v[i]) * k.v[i];
+        ix[i] = f >= 0.0f ? (f < (float)nb ? (int)f : nb - 1) : 0;      /* NaN -> 0 */
+    }
+}
+#define REF_BINS(c, lo, k, nb, ix) ref_bins((c), (lo), (k), (nb), (ix))
 #endif
 
 /* ------------------------------------------------------------------------------------------------------------
@@ -149,7 +165,7 @@ static void build_node(TCtx *tc, Task t) {
                 for (int a = 0; a < 3; a++) for (int i = 0; i < nb; i++) { bmn[a][i] = pinf; bmx[a][i] = ninf; cnt[a][i] = 0; }
                 for (int i = first; i < first + n; i++) {
                     f4 mn = F4LOAD(refs[i].mn), mx = F4LOAD(refs[i].mx);
-                    int ix[4]; f4_toint(F4MUL(F4SUB(F4ADD(mn, mx), lo), k), ix);
+                    int ix[4]; REF_BINS(F4ADD(mn, mx), lo, k, nb, ix);
                     bmn[0][ix[0]] = F4MIN(bmn[0][ix[0]], mn); bmx[0][ix[0]] = F4MAX(bmx[0][ix[0]], mx); cnt[0][ix[0]]++;
                     bmn[1][ix[1]] = F4MIN(bmn[1][ix[1]], mn); bmx[1][ix[1]] = F4MAX(bmx[1][ix[1]], mx); cnt[1][ix[1]]++;
                     bmn[2][ix[2]] = F4MIN(bmn[2][ix[2]], mn); bmx[2][ix[2]] = F4MAX(bmx[2][ix[2]], mx); cnt[2][ix[2]]++;
@@ -179,7 +195,7 @@ static void build_node(TCtx *tc, Task t) {
             int i = first, j = first + n - 1;
             while (i <= j) {
                 f4 mn = F4LOAD(refs[i].mn), mx = F4LOAD(refs[i].mx), c = F4ADD(mn, mx);
-                int ix[4]; f4_toint(F4MUL(F4SUB(c, lo), k), ix);
+                int ix[4]; REF_BINS(c, lo, k, nb, ix);
                 if (ix[axis] <= split) { lc0 = F4MIN(lc0, c); lc1 = F4MAX(lc1, c); i++; }
                 else {
                     rc0 = F4MIN(rc0, c); rc1 = F4MAX(rc1, c);
