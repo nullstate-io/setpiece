@@ -86,10 +86,12 @@ fi
 
 # `timeout` is GNU coreutils: present on Linux and recent macOS, `gtimeout` with Homebrew coreutils. Without either the
 # tests still run, only without the hang guard.
-if command -v timeout >/dev/null 2>&1; then TIMEOUT=timeout
+# SETPIECE_NO_TIMEOUT=1 forces that path (to test it on a machine that has timeout).
+if [ "${SETPIECE_NO_TIMEOUT:-0}" = "1" ]; then TIMEOUT=""
+elif command -v timeout >/dev/null 2>&1; then TIMEOUT=timeout
 elif command -v gtimeout >/dev/null 2>&1; then TIMEOUT=gtimeout
-else TIMEOUT=no_timeout; echo "run_all.sh: no 'timeout' command (macOS: brew install coreutils): running without the hang guard" >&2; fi
-no_timeout() { shift 3; "$@"; }     # drops: -k 10 SECONDS
+else TIMEOUT=""; fi
+[ -n "$TIMEOUT" ] || echo "run_all.sh: no 'timeout' command (macOS: brew install coreutils): running without the hang guard" >&2
 # CPU seconds (user+sys) of this shell's finished children, from the `times` builtin: works on Linux and macOS (no /proc).
 # Must be called directly, never as $(cpu_now): a subshell has no children of its own and would report zero.
 cpu_now() { times > "$LOGS/.times"; CPU=$(awk 'NR==2{split($1,a,/[ms]/); split($2,b,/[ms]/); printf "%.2f", a[1]*60+a[2]+b[1]*60+b[2]}' "$LOGS/.times"); }
@@ -102,7 +104,7 @@ while IFS='|' read -r name tier tmo cmd; do
     fi
     cmd=${cmd//@ASAN@/$ASAN_CORE}
     cpu_now; c0=$CPU
-    nice $TIMEOUT -k 10 "$tmo" bash -c "$cmd" > "$LOGS/$name.log" 2>&1 < /dev/null
+    nice ${TIMEOUT:+$TIMEOUT -k 10 "$tmo"} bash -c "$cmd" > "$LOGS/$name.log" 2>&1 < /dev/null
     rc=$?
     cpu_now; c1=$CPU; cpu=$(awk -v a="$c0" -v b="$c1" 'BEGIN{printf "%.1f",b-a}')
     if [ $rc = 0 ]; then row "$name" PASS "${cpu}s" ""
