@@ -35,7 +35,10 @@ export SETPIECE_CORE="${SETPIECE_CORE:-$ROOT/build/tests/setpiece_core}"
 export SETPIECE_THREADS="${SETPIECE_THREADS:-1}"
 export PYTHONDONTWRITEBYTECODE=1
 ASAN_CORE="$ROOT/build/tests_asan/setpiece_core"
-ASAN_CFLAGS="-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer -std=gnu11 -pthread -march=native -ffast-math -fno-finite-math-only"
+# clang's -fsanitize=undefined also includes float-cast-overflow, gcc's does not. The fuzz set feeds 1e30 and NaN parameters
+# through (int)floorf(x) in the procedural shaders on purpose (docs/KNOWN_ISSUES.md, "Sanitizer findings"), so that one check
+# is switched off to give both compilers the same set. ASan and every other UBSan check stay on.
+ASAN_CFLAGS="-O1 -g -fsanitize=address,undefined -fno-sanitize=float-cast-overflow -fno-omit-frame-pointer -std=gnu11 -pthread -march=native -ffast-math -fno-finite-math-only"
 PISTOL=models/samples/m1911.glb
 
 # name | tier | timeout (s, hang guard only) | command
@@ -81,6 +84,12 @@ if [ $BUILD = 1 ]; then
 fi
 [ -x "$SETPIECE_CORE" ] || { echo "run_all.sh: no core binary at $SETPIECE_CORE" >&2; exit 1; }
 
+# `timeout` is GNU coreutils: present on Linux and recent macOS, `gtimeout` with Homebrew coreutils. Without either the
+# tests still run, only without the hang guard.
+if command -v timeout >/dev/null 2>&1; then TIMEOUT=timeout
+elif command -v gtimeout >/dev/null 2>&1; then TIMEOUT=gtimeout
+else TIMEOUT=no_timeout; echo "run_all.sh: no 'timeout' command (macOS: brew install coreutils): running without the hang guard" >&2; fi
+no_timeout() { shift 3; "$@"; }     # drops: -k 10 SECONDS
 # CPU seconds (user+sys) of this shell's finished children, from the `times` builtin: works on Linux and macOS (no /proc).
 # Must be called directly, never as $(cpu_now): a subshell has no children of its own and would report zero.
 cpu_now() { times > "$LOGS/.times"; CPU=$(awk 'NR==2{split($1,a,/[ms]/); split($2,b,/[ms]/); printf "%.2f", a[1]*60+a[2]+b[1]*60+b[2]}' "$LOGS/.times"); }
@@ -93,7 +102,7 @@ while IFS='|' read -r name tier tmo cmd; do
     fi
     cmd=${cmd//@ASAN@/$ASAN_CORE}
     cpu_now; c0=$CPU
-    nice timeout -k 10 "$tmo" bash -c "$cmd" > "$LOGS/$name.log" 2>&1 < /dev/null
+    nice $TIMEOUT -k 10 "$tmo" bash -c "$cmd" > "$LOGS/$name.log" 2>&1 < /dev/null
     rc=$?
     cpu_now; c1=$CPU; cpu=$(awk -v a="$c0" -v b="$c1" 'BEGIN{printf "%.1f",b-a}')
     if [ $rc = 0 ]; then row "$name" PASS "${cpu}s" ""
