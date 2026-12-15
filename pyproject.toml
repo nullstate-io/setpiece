@@ -9,7 +9,7 @@ description = "Setpiece: studio renders of 3D models from one scene file. A head
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "The Setpiece authors" }]
+authors = [{ name = "Ian Miles Cheong" }]
 keywords = ["rendering", "path tracing", "product visualization", "glb", "gltf", "mcp", "ai agents", "headless"]
 classifiers = [
     "Programming Language :: Python :: 3",

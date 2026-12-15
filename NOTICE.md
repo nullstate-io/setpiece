@@ -1,6 +1,6 @@
 # Notices
 
-Setpiece is released under the MIT licence (see [`LICENSE`](LICENSE)).
+Setpiece is Copyright (c) 2026 Ian Miles Cheong and released under the MIT licence (see [`LICENSE`](LICENSE)).
 
 ## Code compiled into the render core
 

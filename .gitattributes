@@ -1,0 +1,3 @@
+# Release archives ("Source code" downloads and `git archive`) contain the tool only.
+# The sample and showcase models stay in the repository: clone it to get them.
+models/ export-ignore

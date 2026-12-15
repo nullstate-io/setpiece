@@ -59,6 +59,9 @@ python3 -m setpiece doctor    # JSON on stdout, readable summary on stderr
 
 ### Showcase models
 
+The models are part of the git repository, not of the release archives: a release download is the tool only. Clone
+the repository to get them.
+
 The repository carries the sample models (`models/samples/`), the M16A1 display model and the rangefinder camera with
 its lens, each with its generator script and manifest. The two marble busts are 40 to 50 MB each and are kept on
 the `models` branch, which a `--depth 1` clone does not download:

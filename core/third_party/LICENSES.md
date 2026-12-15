@@ -1,6 +1,6 @@
 # Third-party code in `core/third_party/`
 
-Setpiece itself is MIT licensed (see `LICENSE` in the repository root). The C core vendors four single-file libraries. Each
+Setpiece itself is MIT licensed, Copyright (c) 2026 Ian Miles Cheong (see `LICENSE` in the repository root). The C core vendors four single-file libraries. Each
 keeps its own licence; the texts below are copied from the vendored files, which remain the authoritative copies.
 
 | file | project | version | licence | upstream |

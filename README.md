@@ -138,6 +138,10 @@ The tool documents itself: `python3 -m setpiece spec` and `python3 -m setpiece s
 
 ## Showcase models
 
+The models are in the git repository only. The release archives contain the tool without them: any GLB of your own
+works, and `python3 tests/pkg_sample_model.py out/sample/setpiece_sample.glb` writes a small test object.
+
+
 `models/` holds the models used on this page, each with the script that generated it: an M16A1 display model in 100
 parts, an original rangefinder camera with a nine-element lens, and sample objects. The two marble busts are 40 to 50 MB each and live on
 the `models` branch; `sh scripts/fetch_models.sh` downloads them. The camera is an original design under an invented name; the rifle is a
@@ -152,4 +156,4 @@ python3 scripts/audit.py --quick   # renders every shot, stage, rig, environment
 
 ## Licence
 
-MIT. Third-party code and model notices are in [`NOTICE.md`](NOTICE.md).
+MIT, Copyright (c) 2026 Ian Miles Cheong. Third-party code and model notices are in [`NOTICE.md`](NOTICE.md).
