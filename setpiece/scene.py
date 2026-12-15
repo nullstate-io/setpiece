@@ -2124,14 +2124,17 @@ def exit_code(result):
     return 0
 
 
-def _status_next(result, code, keep_aovs=False):
+def _status_next(result, code, keep_aovs=False, autofix_off=False):
     """one unambiguous verdict. `ok` only says an image was written; `status` says whether it is usable."""
     qa_ = result.get("qa") or {}
     errs = [i for i in qa_.get("issues", []) if i.get("severity") == "error"]
     warns = [i for i in qa_.get("issues", []) if i.get("severity") == "warn"]
     wcodes = [w.get("code") for w in result.get("warnings", []) if w.get("severity") in ("warn", "error") or w.get("code") in ("unknown_rig", "unknown_look", "unknown_environment", "material_rule_unused", "name_corrected")]
     if code == 3 or errs:
-        return "qa_errors", "image written but QA found errors (%s): apply qa.issues[].apply, then render again" % ", ".join(i["code"] for i in errs[:4])
+        nxt = "image written but QA found errors (%s): apply qa.issues[].apply, then render again" % ", ".join(i["code"] for i in errs[:4])
+        if autofix_off and any(i.get("apply") for i in errs):   # e.g. a scene tuned for final with "qa": {"rounds": 0}, rendered at a lower --quality
+            nxt += "; auto-fix is off for this render (qa.rounds 0, qa.autofix false, or a built set): `--set qa.rounds=2` lets Setpiece apply the fixes itself"
+        return "qa_errors", nxt
     if not result.get("qa"):
         return "unchecked", "QA was skipped: look at the image or run `setpiece check %s`" % os.path.basename(str(result.get("image")))
     if warns or wcodes:
@@ -2250,7 +2253,7 @@ def render(spec, base_dir=None, quality=None, out=None, run_qa=True, verbose=Fal
                    **({"section": r["section"]} if r.get("section") else {}),
                    "qa": dict(_qa_summary(report, verbose), rounds=rounds, fixes=fixes) if report else None, "warnings": warnings})
     code = exit_code(result)
-    result["status"], result["next"] = _status_next(result, code, keep)
+    result["status"], result["next"] = _status_next(result, code, keep, autofix_off=(max_rounds == 0))
     try:
         _write_json(r["output"] + ".result.json", dict(result, intent=r["intent"]))
     except Exception:
