@@ -25,6 +25,41 @@ PY_DEPS = [
 CPU_FLAGS = ["sse2", "sse4_2", "avx", "avx2", "fma", "bmi2", "avx512f", "neon", "asimd", "sve"]
 
 
+def _sysctl(*names):
+    """Values of the given sysctl names (macOS / BSD), '' for a name that does not exist."""
+    vals = []
+    for n in names:
+        try:
+            vals.append(subprocess.run(["sysctl", "-n", n], capture_output=True, text=True, timeout=5).stdout.strip())
+        except Exception:
+            vals.append("")
+    return vals
+
+
+def _cpu_info_macos():
+    """macOS has no /proc/cpuinfo: the chip name and the SIMD features come from sysctl.
+    Apple silicon: hw.optional.arm.* (AdvSIMD is NEON); Intel Macs: machdep.cpu.features / leaf7_features."""
+    out = {}
+    model, pcores, ecores = _sysctl("machdep.cpu.brand_string", "hw.perflevel0.physicalcpu", "hw.perflevel1.physicalcpu")
+    if model:
+        out["model"] = model
+    if pcores.isdigit() and ecores.isdigit():
+        out["core_types"] = {"performance": int(pcores), "efficiency": int(ecores)}
+    if platform.machine() == "arm64":
+        names = [("neon", "hw.optional.arm.AdvSIMD"), ("neon", "hw.optional.neon"), ("fp16", "hw.optional.arm.FEAT_FP16"),
+                 ("dotprod", "hw.optional.arm.FEAT_DotProd"), ("i8mm", "hw.optional.arm.FEAT_I8MM"),
+                 ("sve", "hw.optional.arm.FEAT_SVE"), ("sme", "hw.optional.arm.FEAT_SME")]
+        feats = []
+        for (f, _), v in zip(names, _sysctl(*[n for _, n in names])):
+            if v == "1" and f not in feats:
+                feats.append(f)
+        out["features"] = feats or ["neon"]      # every arm64 CPU has NEON (Advanced SIMD)
+    else:
+        feats = " ".join(_sysctl("machdep.cpu.features", "machdep.cpu.leaf7_features")).lower().split()
+        out["features"] = [f for f in CPU_FLAGS if f in feats or f.replace("_", ".") in feats]
+    return out
+
+
 def cpu_info():
     out = {"machine": platform.machine(), "cores": os.cpu_count(), "model": "", "features": []}
     try:
@@ -41,12 +76,7 @@ def cpu_info():
         out["features"] = [f for f in CPU_FLAGS if f in flags]
     except OSError:
         if platform.system() == "Darwin":
-            try:
-                out["model"] = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True, timeout=5).stdout.strip()
-                feats = subprocess.run(["sysctl", "-n", "machdep.cpu.features", "machdep.cpu.leaf7_features"], capture_output=True, text=True, timeout=5).stdout.lower().split()
-                out["features"] = [f for f in CPU_FLAGS if f in feats or f.replace("_", ".") in feats] or (["neon"] if platform.machine() == "arm64" else [])
-            except Exception:
-                pass
+            out.update(_cpu_info_macos())
     return out
 
 
@@ -160,7 +190,11 @@ def collect(out_dir=None, smoke=True):
     add("core_build", True, ("%s %s" % (b.get("cc", ""), flags)).strip() + (" [portable]" if b.get("portable") else "") +
         ("" if b.get("cflags") else " (assumed from core/Makefile; no build record)") + (" [%s]" % b["stale"] if b.get("stale") else ""), False)
     cpu = cpu_info()
-    add("cpu", True, "%s, %s, %s cores; features: %s" % (cpu["model"] or "unknown CPU", cpu["machine"], cpu["cores"], " ".join(cpu["features"]) or "unknown"), False)
+    ct = cpu.get("core_types")
+    cores = "%s cores" % cpu["cores"] + (" (%d performance + %d efficiency)" % (ct["performance"], ct["efficiency"]) if ct else "")
+    add("cpu", True, "%s, %s, %s; features: %s" % (cpu["model"] or "unknown CPU", cpu["machine"], cores, " ".join(cpu["features"]) or "unknown"), False)
+    if cpu["machine"] in ("arm64", "aarch64"):
+        add("cpu_simd", True, "ARM64: the BVH and noise use their portable C paths (the AVX2 kernels are x86-64 only): correct, slower per core", False)
     if "-march=native" in flags and cpu["machine"] in ("x86_64", "AMD64") and cpu["features"] and "avx2" not in cpu["features"]:
         add("cpu_simd", True, "no AVX2 on this CPU: the BVH uses its SSE2 / scalar paths (slower, still correct)", False)
     procs = core.procs() if ci["executable"] else []
@@ -174,7 +208,7 @@ def collect(out_dir=None, smoke=True):
                     raise ImportError("No module named 'oidn'")
                 from . import denoise_oidn
                 if not denoise_oidn.available():
-                    raise ImportError("oidn is installed but does not run on this CPU / platform")
+                    raise ImportError("oidn is installed but does not load: " + denoise_oidn.why_unavailable())
                 m = None
             else:
                 m = __import__(mod)
@@ -183,7 +217,10 @@ def collect(out_dir=None, smoke=True):
             add("python_" + mod, True, ver, req)
         except Exception as e:
             deps[mod] = {"ok": False, "pip": pipname, "required": req, "error": str(e), "without_it": lost}
-            add("python_" + mod, False, "%s. pip install %s" % (lost, pipname), req)
+            if mod == "oidn" and "does not load" in str(e):   # installed, so "pip install oidn" would be the wrong advice
+                add("python_" + mod, False, "%s. %s" % (lost, e), req)
+            else:
+                add("python_" + mod, False, "%s. pip install %s" % (lost, pipname), req)
     try:
         from . import scene as SC, materials as M, glb
         for mod in ("rigs", "qa", "autofix", "particles", "volumes", "sets", "denoise_oidn"):
@@ -191,7 +228,7 @@ def collect(out_dir=None, smoke=True):
             detail = ""
             if m is not None and mod == "denoise_oidn":
                 try:
-                    detail = "available" if m.available() else "present, but OIDN itself is not installed: built-in denoiser used"
+                    detail = "available" if m.available() else "present, but OIDN itself is not usable: built-in denoiser used"
                 except Exception as e:
                     detail = str(e)
             add("module_setpiece." + mod, m is not None, detail or ("" if m is not None else "not present: built-in fallback used"), False)

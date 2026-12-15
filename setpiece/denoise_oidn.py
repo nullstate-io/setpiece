@@ -11,8 +11,11 @@ Pipeline for the front end:
 
 Command line:  python3 -m setpiece.denoise_oidn <prefix> [--threads 2] [--no-guides]
 
-Needs the `oidn` wheel (0.2.1, bundles OIDN 1.4.3 + TBB; x86-64 with SSE4.1):
+Needs the `oidn` wheel (0.2.1, OIDN 1.4.3; Linux x86-64 with SSE4.1, or macOS on Apple silicon):
     pip install --break-system-packages oidn
+macOS: the arm64 wheel does not bundle TBB. Its library links to /opt/homebrew/opt/tbb/lib/libtbb.12.dylib, so it also
+needs `brew install tbb`; without it available() is False and why_unavailable() says so (`setpiece doctor` prints it).
+Linux:
 The wheel's library is linked against `libtbb.so.12` but ships it as `libtbb.so.12.5`, so a plain `import oidn` fails
 with "libtbb.so.12: cannot open shared object file". This module preloads the bundled TBB itself; nothing to configure.
 
@@ -82,6 +85,7 @@ def _load():
     return _lib
 
 
+
 def _check(lib, dev, what):
     msg = ctypes.c_char_p()
     code = lib.oidnGetDeviceError(dev, ctypes.byref(msg))
@@ -146,8 +150,14 @@ def available():
 
 
 def why_unavailable():
-    """Human-readable reason when available() is False ('' otherwise)."""
-    return "" if available() else (_err or "unknown")
+    """Human-readable reason when available() is False ('' otherwise): one line, with the fix when it is a known one."""
+    if available():
+        return ""
+    e = _err or "unknown"
+    if sys.platform == "darwin" and "libtbb" in e:
+        # the macOS arm64 wheel does not bundle TBB: its library links to Homebrew's copy by absolute path
+        return "the oidn wheel needs Homebrew's TBB at /opt/homebrew/opt/tbb/lib/libtbb.12.dylib. Fix: brew install tbb"
+    return e.splitlines()[0][:200]
 
 
 def denoise(prefix, threads=0, guides=True, denoise_alpha=False, out=None):

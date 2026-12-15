@@ -74,6 +74,11 @@ if have oidn; then say "-- optional oidn: present"
 elif [ "${SETPIECE_OIDN:-1}" != "0" ] && pip_install oidn; then say "-- optional oidn: installed (Open Image Denoise: the default denoiser from draft quality up)"
 else say "-- optional oidn: MISSING -> built-in denoiser only (blotchier on plain backdrops at low sample counts)   [pip install oidn; x86-64 Linux, Apple-silicon macOS]"
 fi
+# installed is not the same as usable: the macOS wheel needs Homebrew's TBB (brew install tbb)
+if have oidn; then
+    WHY=$("$PYTHON" -c 'from setpiece import denoise_oidn as d; print(d.why_unavailable())' 2>/dev/null || true)
+    [ -z "$WHY" ] || say "   oidn is installed but does not load -> built-in denoiser only: $WHY"
+fi
 command -v ffmpeg >/dev/null 2>&1 && say "-- ffmpeg: present" || say "-- ffmpeg: MISSING -> turntables keep PNG frames, no mp4/gif   [apt install ffmpeg / brew install ffmpeg]"
 
 if [ "${SETPIECE_EDITABLE:-0}" = "1" ]; then
