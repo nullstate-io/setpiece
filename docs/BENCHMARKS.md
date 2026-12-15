@@ -40,10 +40,16 @@ above 1 % CPU. `bash scripts/bench_quiet.sh out/bench_mac`, then the same with `
 | M16 | standard | 1800×1200 | 14.4 | 36 s | 22.4 s | 4.2 s | ok_with_warnings |
 | camera body + lens | standard | 1800×1200 | 13.4 | 64 s | 38.2 s | 6.4 s | ok_with_warnings |
 | marble bust | standard | 1800×1200 | 11.7 | 36 s | 19.6 s | 4.1 s | ok_with_warnings |
+| sample pistol | final | 1800×1200 | 95.7 | 276 s | not measured | 22.9 s | ok |
+| M16 | final | 1800×1200 | 95.9 | not measured | not measured | 17.8 s | ok_with_warnings |
+| camera body + lens | final | 1800×1200 | 94.0 | not measured | not measured | 32.3 s | ok_with_warnings |
+| marble bust | final | 1800×1200 | 93.6 | not measured | not measured | 18.1 s | ok |
 
-Sample counts and statuses are identical to the cloud run. Trace rate with 18 threads: 22 to 38 million rays per
-second. The 507-feature audit takes 52 s. The bust hero scene at its final preset takes 13 s (138 s on the cloud
-machine).
+At draft and standard, sample counts and statuses are identical to the cloud run. Trace rate with 18 threads: 22 to
+38 million rays per second there, 26 to 43 million at final. The final rows are one run each of `quick <model> --size
+1800 --quality final`, wall time, measured later with a load average of 1.3 before the run. The hero scenes in
+`scenes/` with their own final settings take 6.2 s (M16), 8.4 s (camera) and 13.0 s (bust), against 63, 93 and 138 s
+on the cloud machine. The 507-feature audit takes 52 s.
 
 **What the NEON kernels changed.** Version 0.2.1 ran the portable C kernels on ARM64. On the same machine and
 scenes it measured, with 18 threads, 1.0 to 1.8 s at draft and 5.1 to 9.1 s at standard (pistol 6.9, M16 6.0,
