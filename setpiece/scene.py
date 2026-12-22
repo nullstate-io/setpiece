@@ -2022,6 +2022,12 @@ def qa_loop(scene, core_json, intent, use_oidn, timings, warnings, max_rounds=3)
         for rnd in range(max_rounds + 1):
             stats = core.load_json(scene["output"].get("stats", ""), {}) or {}
             report = _policy_report(qa.analyze(scene, prefix, stats, intent), (intent or {}).get("policy"))
+            blown = any(isinstance(i, dict) and i.get("code") == "EXPOSURE_BACKGROUND_BLOWN" and i.get("severity") == "error" for i in report.get("issues") or [])
+            if rnd == 0:
+                blown0 = blown
+            elif blown and not blown0 and best is not None and isinstance(report.get("score"), (int, float)):
+                # a fix that clears its own finding by blowing out the backdrop is never an improvement: make sure it is reverted
+                report["score"] = round(max(0.0, min(report["score"], best[0] - 11)), 1)
             sc_ = report.get("score")
             if isinstance(sc_, (int, float)) and (best is None or sc_ > best[0]):
                 best = (sc_, scene, report, rnd)

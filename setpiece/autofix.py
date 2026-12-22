@@ -39,6 +39,14 @@ def _scale_all_lights(sc, f):
             m["emission_strength"] = float(m.get("emission_strength", 1.0)) * f
 
 
+def _scale_colour(col, f, lo, hi):
+    """Scale a colour by one factor for all channels, reduced so the brightest channel stops at `hi`. Clamping the
+    channels one by one would change the hue (dark brown wood x 8 came out yellow)."""
+    if f > 1:
+        f = max(1.0, min(f, hi / max(max(float(c) for c in col), 1e-6)))
+    return [round(float(min(max(hi, float(c)), max(lo, float(c) * f))), 5) for c in col]
+
+
 def _rotate_rig(sc, pivot, deg):
     """Rotate lights and stage primitives about the vertical axis through `pivot` by `deg` of azimuth (0 = -Y, + toward +X),
     so the lighting design and the backdrop stay where they were relative to the camera after an orbit."""
@@ -200,7 +208,7 @@ def apply(resolved_scene, report):
                     for mat in sc.setdefault("materials", []):
                         if mat.get("name") == m.get("material"):
                             base = mat.get("base", [0.8, 0.8, 0.8])
-                            mat["base"] = [round(float(min(0.9, max(0.004, c * f))), 5) for c in base]
+                            mat["base"] = _scale_colour(base, f, 0.004, 0.9)
                             det["scale_material"] = {"material": m.get("material"), "factor": round(f, 4), "base": mat["base"]}
                             break
                     else:
@@ -216,7 +224,7 @@ def apply(resolved_scene, report):
                         bg.update(mode="color", color=list(col))
                     for kk in ("color", "top", "bottom"):
                         if kk in bg:
-                            bg[kk] = [round(float(min(1.0, max(0.002, c * f))), 5) for c in bg[kk]]
+                            bg[kk] = _scale_colour(bg[kk], f, 0.002, 1.0)
                     det["scale_background"] = {"factor": round(f, 4)}
                 if det:
                     record(act, code, det, "full")

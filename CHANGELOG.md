@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.1 (2026-12-22)
+
+### Fixed
+
+- **Auto-fix no longer blows out the backdrop.** The `SEPARATION_LOW` fix added a rim light and lightened the backdrop
+  material at full strength at the same time, so the backdrop was brightened twice. The rim's light on the floor is now
+  estimated first, and the material is lifted only by what is still missing and never into clipping.
+- **Lightening a backdrop keeps its hue.** Channels were clamped one by one, which turned a dark brown table yellow.
+- **QA catches a blown-out backdrop.** `EXPOSURE_BACKGROUND_BLOWN` now warns above 20 % clipped background and is an
+  error above 35 % (it was a warning above 50 %, and silent next to any other exposure finding). High-key moods and
+  light backgrounds are still exempt. Scenes with a mostly clipped backdrop that used to pass can now return `qa_errors`.
+- An automatic fix that causes that error is reverted, even when it clears the finding it was made for.
+
 ## 0.3.0 (2026-12-15)
 
 ### Faster on Apple silicon

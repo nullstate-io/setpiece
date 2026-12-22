@@ -21,7 +21,7 @@ T = {
     "key_target": {"neutral": 0.46, "high_key": 0.58, "low_key": 0.32},
     "key_warn": 0.14, "key_error": 0.24,
     "blown_diffuse_error": 0.03, "blown_diffuse_warn": 0.008, "spec_ratio": 4.0,
-    "bg_clip_warn": 0.5, "crushed_warn": 0.45, "crushed_error": 0.7, "range_flat": 0.22,
+    "bg_clip_warn": 0.2, "bg_clip_error": 0.35, "crushed_warn": 0.45, "crushed_error": 0.7, "range_flat": 0.22,
     # framing
     "fill_default": 0.75, "fill_small_warn": 0.60, "fill_small_error": 0.36, "fill_tight": 0.965, "centre_warn": 0.2,
     "edge_touch_frac": 0.01,
@@ -520,8 +520,10 @@ def _analyze(resolved_scene, prefix, stats=None, intent=None):
         issues.add("EXPOSURE_CRUSHED", sev, "%.0f%% of the subject is crushed to black (display < %.2f) although the light level is right: the subject finish is very dark (median albedo %.2f)"
                    % (100 * crushed_s, T["crush_level"], alb_med), {"action": "exposure_ev", "delta_ev": _f(lift, 3), "rerender": "post"},
                    "lighten the material base colour / lower its metallic, or add a large soft light that reflects in it")
-    if nsub and M.get("clip_frac_background", 0) > T["bg_clip_warn"] and mood != "high_key" and intent.get("background") != "light" and exp_code is None:
-        issues.add("EXPOSURE_BACKGROUND_BLOWN", "warn", "%.0f%% of the background is clipped white" % (100 * M["clip_frac_background"]), None,
+    # any clipped channel counts: a brown table pushed to flat yellow has lost its texture just as a white one has
+    if nsub and M.get("clip_frac_background", 0) > T["bg_clip_warn"] and mood != "high_key" and intent.get("background") != "light" and exp_code not in ("EXPOSURE_BLOWN", "SKIPPED"):
+        issues.add("EXPOSURE_BACKGROUND_BLOWN", "error" if M["clip_frac_background"] > T["bg_clip_error"] else "warn",
+                   "%.0f%% of the background is clipped (blown out)" % (100 * M["clip_frac_background"]), None,
                    "darken the backdrop material or flag the lights off it; pass intent background 'light' or mood 'high_key' if intended")
     if M["dynamic_range_used"] < T["range_flat"] and exp_code is None and nsub >= 0.03 * npx and not cam_issue_idx:
         issues.add("EXPOSURE_LOW_CONTRAST", "warn", "image uses only %.0f%% of the display range (p1 %.2f .. p99 %.2f): it will look flat/foggy" % (100 * M["dynamic_range_used"], M["display_p01"], M["display_p99"]),
@@ -628,7 +630,7 @@ def _analyze(resolved_scene, prefix, stats=None, intent=None):
             if weak >= T["sep_weak_warn"]:
                 sev = "error" if weak >= T["sep_weak_error"] or max(yi, yo) < T["sep_dark_both"] or min(yi, yo) > 0.9 else "warn"
                 kind = "dark subject on dark background" if max(yi, yo) < 0.25 else "light subject on light background" if min(yi, yo) > 0.7 else "subject and background have the same tone"
-                fix, hint = _separation_fix(scene, nodes, names, objid, ob, yi, yo, curve, L, cam, centre, diag, az, intent, mood)
+                fix, hint = _separation_fix(scene, nodes, names, objid, ob, yi, yo, curve, L, depth, alb_l, S, cam, centre, diag, az, intent, mood)
                 issues.add("SEPARATION_LOW", sev, "%s: silhouette contrast below %.2f on %.0f%% of the outline (%s); edge luminance subject %.2f vs background %.2f"
                            % (kind, T["sep_contrast"], 100 * weak, ", ".join(weak_names), yi, yo), fix, hint)
 
@@ -830,21 +832,35 @@ def _aslist(v):
     return list(v) if isinstance(v, (list, tuple)) else [v]
 
 
-def _separation_fix(scene, nodes, names, objid, ob, yi, yo, curve, L, cam, centre, diag, az, intent, mood):
-    """Rim light (add or boost) and/or background tone change that separates the silhouette."""
+def _light_on_floor(light, P, alb):
+    """Luminance an area light adds to upward-facing diffuse surfaces at the points P (N,3) with albedo `alb` (N,), unshadowed."""
+    if light.get("type", "rect") not in ("rect", "disk") or "pos" not in light or "target" not in light:
+        return np.zeros(len(P))
+    pos = np.asarray(light["pos"], float); n = np.asarray(light["target"], float) - pos; n /= max(np.linalg.norm(n), 1e-9)
+    d = P - pos; r2 = np.maximum((d * d).sum(1), 1e-9); r = np.sqrt(r2)
+    E = float(light.get("power", 0) or 0) / math.pi * np.maximum(d @ n / r, 0) * np.maximum(-d[:, 2] / r, 0) / r2
+    return alb * E / math.pi
+
+
+def _separation_fix(scene, nodes, names, objid, ob, yi, yo, curve, L, depth, alb_l, S, cam, centre, diag, az, intent, mood):
+    """Rim light (add or boost) and/or background tone change that separates the silhouette.
+
+    The rim light also falls on the floor behind the subject, so its contribution is estimated first and the backdrop
+    material is only lightened by what is still missing. Doing both at full strength blew the backdrop out."""
     fix = {"action": "separate", "rerender": "full"}; hints = []
     dark = max(yi, yo) < 0.3; bgi = intent.get("background")
-    lights = scene.get("lights", []) or []
+    lights = scene.get("lights", []) or []; rim_new, rim_gain = None, 0.0
     if dark or yi <= yo:
         rim = [l for l in lights if RIM_RE.search(str(l.get("name", "")))]
         if rim:
-            fix["scale_light"] = {"light": rim[0].get("name"), "factor": 2.5}
+            fix["scale_light"] = {"light": rim[0].get("name"), "factor": 2.5}; rim_new, rim_gain = rim[0], 1.5
             hints.append("boost the rim light '%s' 2.5x" % rim[0].get("name"))
         else:
             R = diag / 2
             pw = max([float(l.get("power", 0) or 0) for l in lights] + [60.0 * R * R]) * 1.5
             p = centre + ims.view_dir(az + 155.0, 45.0) * R * 3.2
             fix["add_light"] = {"type": "rect", "name": "qa_rim", "pos": _v(p), "target": _v(centre), "size": [_f(R * 1.6, 5), _f(R * 1.6, 5)], "power": _f(pw, 4)}
+            rim_new, rim_gain = fix["add_light"], 1.0
             hints.append("add a rim light behind the subject opposite the camera")
     # background tone: lighten when both are dark (unless a dark background is wanted), darken when both are light
     lighten = dark or yo < 0.5
@@ -855,7 +871,21 @@ def _separation_fix(scene, nodes, names, objid, ob, yi, yo, curve, L, cam, centr
         top = int(ids[np.argmax(cnt)]) if ids.size else -1
         x_o = max(pct(L[ob], 50), 1e-6)
         y_t = min(0.85, max(yi, yo) + 0.28) if lighten else max(0.08, min(yi, yo) - 0.28)
-        factor = float(min(8.0, max(1.5, curve.inv(y_t) / x_o))) if lighten else float(max(0.12, min(0.67, curve.inv(y_t) / x_o)))
+        if lighten:
+            band = ob & (objid == top) if top >= 0 else ob
+            x_rim = 0.0
+            if top >= 0 and rim_new is not None:
+                py, px = np.nonzero(band); z = depth[py, px].astype(float)
+                P = np.array([cam.unproject((a + 0.5) * S, (b + 0.5) * S, c) for a, b, c in zip(px, py, z)])
+                x_rim = rim_gain * float(np.median(_light_on_floor(rim_new, P, alb_l[py, px])))
+            # never lift the brightest part of the backdrop past display white
+            room = curve.inv(0.9) / max(pct(L[objid == top], 95) + x_rim, 1e-6)
+            factor = float(max(1.0, min(8.0, room, curve.inv(y_t) / (x_o + x_rim))))
+        else:
+            factor = float(max(0.12, min(0.67, curve.inv(y_t) / x_o)))
+        if lighten and factor < 1.05:
+            hints.append("backdrop material kept: %s" % ("it would clip" if room < 1.05 else "the rim light lifts it enough"))
+            return (fix if len(fix) > 2 else None), "; ".join(hints)
         if top >= 0:
             nd = next((n for n in nodes if n["name"] == names[top]), None)
             if nd is not None and nd.get("material"):
