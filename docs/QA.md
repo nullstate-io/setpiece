@@ -89,7 +89,7 @@ correction is moved into the light powers instead (rerender "full").
 | `add_light` | `light {...}` | append a light (`qa_key`) | full |
 | `set_focus` | `focus_dist`, `fstop` (or `aperture`) | focus on `focus_on` (else the depth that balances near/far blur), stop down until the subject depth range is inside the blur limit (max f/32). Not stopped down for macro/shallow shots | full |
 | `scale_light` | `light` (name), `factor` | multiply one light's power | full |
-| `separate` | `scale_light {light,factor}` and/or `add_light {...rect light "qa_rim"...}`, `scale_material {material,factor}` or `scale_background {factor}` | boost the existing rim light (name matching rim/back/hair/kick/edge) or add one behind the subject, and lighten/darken the backdrop material | full |
+| `separate` | `scale_light {light,factor}` and/or `add_light {...rect light "qa_rim"...}`, `scale_material {material,factor}` or `scale_background {factor}` | boost the existing rim light (name matching rim/back/hair/kick/edge) or add one behind the subject, and lighten/darken the backdrop material. The light the rim throws on the floor is estimated first, so the material is lifted only by what is still missing, never into clipping, and always with its hue kept | full |
 | `increase_samples` | `spp`, `adaptive`, `clamp` | more samples / lower adaptive threshold / firefly clamp | full |
 | `set_render` | `transmission_depth`, `max_depth` | raise path depth limits (black glass) | full |
 | `snap_to_floor` | `model` index or `primitive` name, `dz`, `follow_camera` | add `dz` to the model transform's z translation; camera and lights follow when it is the only subject | full |
@@ -105,7 +105,7 @@ Display values are sRGB-encoded 0..1 read from the PNG. "Subject" = pixels of th
 | `EXPOSURE_HOT` | warn | `blown_diffuse_frac_subject` > 0.008, or key > target + 0.14 | `exposure_ev` |
 | `EXPOSURE_UNDER` | warn / error | key < target - 0.14 / - 0.24 | `exposure_ev` (limited so the background's 90th percentile stays under display 0.93) |
 | `EXPOSURE_CRUSHED` | warn / error | light level is right but `crushed_frac_subject` > 0.45 / 0.70 (very dark finish), mood not low_key | `exposure_ev` +0.3..1 EV; real cure is in the hint (lighter material, reflected softbox) |
-| `EXPOSURE_BACKGROUND_BLOWN` | warn | `clip_frac_background` > 0.5 unless mood high_key / background light | hint |
+| `EXPOSURE_BACKGROUND_BLOWN` | warn / error | `clip_frac_background` > 0.2 / > 0.35 (any colour channel clipped) unless mood high_key / background light. An automatic fix that causes the error is reverted | hint |
 | `EXPOSURE_LOW_CONTRAST` | warn | `dynamic_range_used` (p99 - p1) < 0.22, subject >= 3% of the frame and no pending view/framing issue | `contrast` |
 | `BACKGROUND_MISMATCH` | warn | intent background light but `background_median` < 0.55, or dark but > 0.30 | hint |
 

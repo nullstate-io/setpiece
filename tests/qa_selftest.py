@@ -198,6 +198,41 @@ def synthetic_checks():
     return rows
 
 
+def backdrop_checks():
+    """The separation fix on a dark wooden table: it must keep the wood brown and unclipped, a blown-out backdrop must be
+    an error, and a fix that causes one must be reverted. (0.3.0 turned the table flat yellow and scored it 89.)"""
+    from setpiece import scene as front
+    rows = []; path = os.path.join(OUT, "wood_window.png")
+    spec = {"subject": os.path.join(ROOT, MODEL), "shot": "hero", "stage": "wood_table", "lighting": {"rig": "window_light"},
+            "quality": "draft", "size": [480, 360], "keep_aovs": True, "output": path}
+    hue = lambda c: np.array(c, float) / max(c)
+    stage = lambda sc: next(m for m in sc["materials"] if m["name"] == "stage_table")
+    check = lambda sc: qa.analyze(sc, sc["output"]["prefix"])
+
+    front.render(dict(spec, qa={"rounds": 0})); before = json.load(open(path + ".core.json")); first = check(before)
+    res, _ = front.render(dict(spec, qa={"rounds": 2})); after = json.load(open(path + ".core.json"))
+    m = check(after)["metrics"]
+    rows.append(("separation_fix_ran", any("SEPARATION_LOW" in (e.get("code") or "") for e in after.get("_autofix_log", []))))
+    rows.append(("separation_fix_keeps_hue", bool(np.allclose(hue(stage(before)["base"]), hue(stage(after)["base"]), atol=0.01))))
+    rows.append(("separation_fix_does_not_clip", m["clip_frac_background"] < 0.1 and res["status"] != "qa_errors"))
+
+    real = autofix.apply
+
+    def blow(sc, report):   # what 0.3.0 did: the rim light plus a full-strength, per-channel clamped lift of the wood
+        new, _ = real(sc, report); stage(new)["base"] = [0.9, 0.9, 0.52]
+        return new, "full"
+    blown = render(blow(before, first)[0], "wood_blown"); rep = check(blown)
+    rows.append(("blown_backdrop_is_error", any(i["code"] == "EXPOSURE_BACKGROUND_BLOWN" and i["severity"] == "error" for i in rep["issues"])))
+    try:
+        autofix.apply = blow
+        res, _ = front.render(dict(spec, qa={"rounds": 1}))
+    finally:
+        autofix.apply = real
+    kept = json.load(open(path + ".core.json"))
+    rows.append(("blown_backdrop_fix_reverted", stage(kept)["base"] == stage(before)["base"] and any(w.get("code") == "autofix_reverted" for w in res["warnings"])))
+    return rows
+
+
 def main():
     global ARGS
     ap = argparse.ArgumentParser(); ap.add_argument("--only", default=""); ap.add_argument("--size", type=int, default=330)
@@ -217,7 +252,7 @@ def main():
             "PASS" if row["pass"] else "FAIL", row["name"], row["expect"] or "(no errors)", row.get("fired", "-"), row["rounds"], row["score0"], row.get("score1", "-"),
             row.get("note", ""), ",".join("%s%s" % (c_, "" if s == "error" else "(" + s[0] + ")") for c_, s in row["codes"] if s != "info"),
             "-" if row["final"] is None else ",".join(c_ for c_, s in row["final"]) or "clean"), flush=True)
-    syn = [] if only else synthetic_checks()
+    syn = ([] if only else synthetic_checks()) + (backdrop_checks() if not only or "backdrop" in only else [])
     for n, ok in syn:
         print("%-4s %-20s" % ("PASS" if ok else "FAIL", n))
     npass = sum(r["pass"] for r in rows) + sum(ok for _, ok in syn); n = len(rows) + len(syn)
